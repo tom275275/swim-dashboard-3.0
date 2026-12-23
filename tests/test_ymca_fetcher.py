@@ -1,13 +1,16 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 import ymca_fetcher
+
+TORONTO_TZ = ZoneInfo("America/Toronto")
 
 
 def test_fetch_schedule_generates_expected_weekly_times():
     # 2026-12-21 is a Monday (weekday=0)
     with patch("ymca_fetcher.datetime") as mock_dt:
-        mock_dt.now.return_value = datetime(2026, 12, 21, 9, 0)
+        mock_dt.now.return_value = datetime(2026, 12, 21, 9, 0, tzinfo=TORONTO_TZ)
         events = ymca_fetcher.fetch_schedule(days=7)
 
     assert len(events) == 7
@@ -32,6 +35,22 @@ def test_fetch_schedule_generates_expected_weekly_times():
             "end_time": end,
             "source": "static",
         }
+
+
+def test_fetch_schedule_uses_toronto_timezone_after_utc_midnight():
+    # 2026-12-24 01:30 UTC is 2026-12-23 20:30 EST (Wednesday)
+    utc_time = datetime(2026, 12, 24, 1, 30, tzinfo=timezone.utc)
+    with patch("ymca_fetcher.datetime") as mock_dt:
+        def _fake_now(tz=None):
+            assert tz == TORONTO_TZ
+            return utc_time.astimezone(tz)
+
+        mock_dt.now.side_effect = _fake_now
+        events = ymca_fetcher.fetch_schedule(days=2)
+
+    assert [e["date"] for e in events] == ["2026-12-23", "2026-12-24"]
+    assert events[0]["start_time"] == "19:00"  # Wednesday
+    assert events[1]["start_time"] == "16:00"  # Thursday
 
 
 def test_fetch_schedule_respects_days_argument():

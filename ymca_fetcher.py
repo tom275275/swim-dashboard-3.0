@@ -9,6 +9,9 @@ Usage:
 """
 
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+TORONTO_TZ = ZoneInfo("America/Toronto")
 
 # Weekly schedule: day-of-week (0=Monday ... 6=Sunday) -> (start_time, end_time)
 # Times are in 24-hour HH:MM format.
@@ -26,7 +29,7 @@ WEEKLY_SCHEDULE = {
 def fetch_schedule(days=14):
     """Return YMCA Oakville Family Swim events for the next `days` days."""
     events = []
-    today = datetime.now().date()
+    today = datetime.now(TORONTO_TZ).date()
 
     for i in range(days):
         d = today + timedelta(days=i)

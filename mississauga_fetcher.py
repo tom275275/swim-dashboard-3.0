@@ -1,8 +1,15 @@
-import requests
 import json
+import time
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
+import requests
+
+TORONTO_TZ = ZoneInfo("America/Toronto")
 BASE_URL = "https://anc.ca.apm.activecommunities.com/activemississauga"
+DEFAULT_TIMEOUT = 30
+DEFAULT_MAX_RETRIES = 3
+DEFAULT_BACKOFF_BASE = 1.0
 
 # All 21 Mississauga centre IDs from the Drop In Programs calendar (calendar_id: 1).
 # We pass them all and filter by pool-based facilities on our side.
@@ -12,13 +19,57 @@ ALL_CENTER_IDS = [
 ]
 
 
+def _is_retryable_error(exc: requests.exceptions.RequestException) -> bool:
+    """Return True if a request error is transient and should be retried."""
+    if isinstance(exc, requests.exceptions.HTTPError):
+        response = exc.response
+        if response is None:
+            return True
+        return response.status_code == 429 or 500 <= response.status_code < 600
+    return True
+
+
+def _post_with_retry(
+    url,
+    payload,
+    *,
+    max_retries=DEFAULT_MAX_RETRIES,
+    backoff_base=DEFAULT_BACKOFF_BASE,
+):
+    """POST to Active Communities with exponential backoff on transient failures."""
+    attempts = max(1, max_retries)
+    for attempt in range(attempts):
+        try:
+            response = requests.post(
+                url,
+                headers={"Content-Type": "application/json"},
+                json=payload,
+                timeout=DEFAULT_TIMEOUT,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.exceptions.RequestException as exc:
+            should_retry = _is_retryable_error(exc) and attempt < attempts - 1
+            if should_retry:
+                delay = backoff_base * (2**attempt)
+                print(
+                    f"Transient error fetching Mississauga schedule: {exc}. "
+                    f"Retrying in {delay:.1f}s (attempt {attempt + 2}/{attempts})...",
+                    flush=True,
+                )
+                time.sleep(delay)
+                continue
+            print(f"Error fetching Mississauga schedule: {exc}", flush=True)
+            raise
+
+
 def fetch_schedule(days=14):
     """Fetch Mississauga swim schedule and return a normalized list of events.
 
     Returns a list of dicts with keys:
         city, center, facility, activity, date, start_time, end_time, source
     """
-    start = datetime.now()
+    start = datetime.now(TORONTO_TZ)
     end = start + timedelta(days=days)
 
     payload = {
@@ -42,28 +93,20 @@ def fetch_schedule(days=14):
         flush=True
     )
 
-    try:
-        response = requests.post(
-            f"{BASE_URL}/rest/onlinecalendar/multicenter/events?locale=en-US",
-            headers={"Content-Type": "application/json"},
-            json=payload,
-            timeout=30
-        )
-        response.raise_for_status()
-        data = response.json()
-    except requests.exceptions.RequestException as e:
-        print(f"Error fetching Mississauga schedule: {e}", flush=True)
-        return []
+    data = _post_with_retry(
+        f"{BASE_URL}/rest/onlinecalendar/multicenter/events?locale=en-US",
+        payload,
+    )
 
     events = []
     center_events = data.get("body", {}).get("center_events", [])
 
     for center in center_events:
-        center_name = center.get("center_name", "")
+        center_name = (center.get("center_name") or "").strip()
         for event in center.get("events", []):
             # Only keep pool-based events (excludes gyms, arenas, fitness studios, etc.)
             facilities = event.get("facilities", [])
-            pool_facilities = [f for f in facilities if "Pool" in f.get("facility_name", "")]
+            pool_facilities = [f for f in facilities if "Pool" in (f.get("facility_name") or "")]
             if not pool_facilities:
                 continue
 
@@ -81,8 +124,8 @@ def fetch_schedule(days=14):
             events.append({
                 "city": "Mississauga",
                 "center": center_name,
-                "facility": pool_facilities[0]["facility_name"],
-                "activity": event.get("title", ""),
+                "facility": (pool_facilities[0].get("facility_name") or "").strip(),
+                "activity": (event.get("title") or "").strip(),
                 "date": start_dt.strftime("%Y-%m-%d"),
                 "start_time": start_dt.strftime("%H:%M"),
                 "end_time": end_dt.strftime("%H:%M"),
