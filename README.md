@@ -18,7 +18,7 @@ Fetches swim class data from four sources — three Ontario municipalities (Oakv
 |---|---|
 | Data fetching | Python 3 + `requests` (with retries, fallback protection, and `America/Toronto` timezone handling) |
 | Frontend | Next.js 16, TypeScript, Tailwind CSS |
-| Testing | `pytest` (41 offline + 5 live tests) + Vitest & Testing Library (45 tests) |
+| Testing | `pytest` (42 offline + 5 live tests) + Vitest & Testing Library (45 tests) |
 | Hosting | Vercel (auto-deploys on push to `main`) |
 | CI & Refresh | GitHub Actions (`ci.yml`, `live-verify.yml`, `refresh-schedule.yml`) |
 
