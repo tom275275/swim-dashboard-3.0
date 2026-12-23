@@ -15,6 +15,9 @@ export interface SwimEvent {
   start_time: string  // HH:MM
   end_time: string    // HH:MM
   source: string
+  spots?: string
+  is_full?: boolean
+  booking_url?: string
 }
 
 export interface CentreInfo {

@@ -66,8 +66,9 @@ def _post_with_retry(
 def fetch_schedule(days=14):
     """Fetch Mississauga swim schedule and return a normalized list of events.
 
-    Returns a list of dicts with keys:
+    Returns a list of dicts with core keys:
         city, center, facility, activity, date, start_time, end_time, source
+    plus optional booking_url when activity_detail_url is present and uses https.
     """
     start = datetime.now(TORONTO_TZ)
     end = start + timedelta(days=days)
@@ -121,7 +122,7 @@ def fetch_schedule(days=14):
             if start_dt.date() < start.date() or start_dt.date() > end.date():
                 continue
 
-            events.append({
+            event_dict = {
                 "city": "Mississauga",
                 "center": center_name,
                 "facility": (pool_facilities[0].get("facility_name") or "").strip(),
@@ -129,8 +130,13 @@ def fetch_schedule(days=14):
                 "date": start_dt.strftime("%Y-%m-%d"),
                 "start_time": start_dt.strftime("%H:%M"),
                 "end_time": end_dt.strftime("%H:%M"),
-                "source": "active_communities"
-            })
+                "source": "active_communities",
+            }
+            booking_url = (event.get("activity_detail_url") or "").strip()
+            if booking_url.startswith("https://"):
+                event_dict["booking_url"] = booking_url
+
+            events.append(event_dict)
 
     print(
         f"Found {len(events)} pool events across {len(center_events)} centres.",

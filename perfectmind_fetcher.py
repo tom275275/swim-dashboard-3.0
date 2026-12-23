@@ -7,6 +7,7 @@ page=0), strict [start_date, end_date] filtering, whitespace normalization,
 and event deduplication.
 """
 
+import re
 import time
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -19,6 +20,16 @@ DEFAULT_TIMEOUT = 30
 DEFAULT_MAX_RETRIES = 3
 DEFAULT_BACKOFF_BASE = 1.0
 MAX_ITERATIONS = 50
+
+_ZERO_SPOTS_RE = re.compile(r"\b0\s+spot(?:\(s\)|s)?\b", re.IGNORECASE)
+
+
+def _is_spots_full(spots_raw: str) -> bool:
+    """Return True when a PerfectMind Spots string indicates the session is full."""
+    normalized = spots_raw.strip().lower()
+    if not normalized:
+        return False
+    return normalized == "full" or bool(_ZERO_SPOTS_RE.search(normalized))
 
 
 def _is_retryable_error(exc: requests.exceptions.RequestException) -> bool:
@@ -187,15 +198,22 @@ def normalize_classes(
     strip_address_suffix=False,
     start_date: date | None = None,
     end_date: date | None = None,
+    booking_url: str | None = None,
 ):
     """Normalize raw PerfectMind class dicts into the unified schedule schema.
 
     Applies strict [start_date, end_date] filtering (when bounds are provided),
-    strips leading/trailing whitespace from center, facility, and activity, and
-    deduplicates identical events across pagination boundaries.
+    populates facility from PerfectMind's Facility field (falling back to
+    center_name when missing or empty), extracts optional spots/is_full and
+    booking_url metadata, strips leading/trailing whitespace, and deduplicates
+    identical events across pagination boundaries.
     """
     events = []
     seen = set()
+
+    clean_booking_url = (booking_url or "").strip()
+    if not clean_booking_url.startswith("https://"):
+        clean_booking_url = ""
 
     for cls in raw_classes:
         occ_date = (cls.get("OccurrenceDate") or "").strip()
@@ -232,12 +250,13 @@ def normalize_classes(
         else:
             center_name = location
 
+        facility = (cls.get("Facility") or "").strip() or center_name
         activity = (cls.get("EventName") or "").strip()
 
         dedup_key = (
             city,
             center_name,
-            location,
+            facility,
             activity,
             date_str,
             start_time,
@@ -247,18 +266,27 @@ def normalize_classes(
             continue
         seen.add(dedup_key)
 
-        events.append(
-            {
-                "city": city,
-                "center": center_name,
-                "facility": location,
-                "activity": activity,
-                "date": date_str,
-                "start_time": start_time,
-                "end_time": end_time,
-                "source": "perfectmind",
-            }
-        )
+        event = {
+            "city": city,
+            "center": center_name,
+            "facility": facility,
+            "activity": activity,
+            "date": date_str,
+            "start_time": start_time,
+            "end_time": end_time,
+            "source": "perfectmind",
+        }
+
+        spots_raw = (cls.get("Spots") or "").strip()
+        if spots_raw:
+            event["spots"] = spots_raw
+        if _is_spots_full(spots_raw):
+            event["is_full"] = True
+
+        if clean_booking_url:
+            event["booking_url"] = clean_booking_url
+
+        events.append(event)
 
     return events
 
