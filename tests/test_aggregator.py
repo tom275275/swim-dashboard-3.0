@@ -230,6 +230,7 @@ def test_main_exits_nonzero_when_all_live_cities_fail_even_with_fallback(tmp_pat
             _make_event("Oakville", "Glen Abbey Community Centre", "2026-12-24", "10:00", "11:00"),
             _make_event("Burlington", "Aldershot Pool", "2026-12-24", "10:00", "11:00"),
             _make_event("Mississauga", "Clarkson Community Centre", "2026-12-24", "10:00", "11:00", source="active_communities"),
+            _make_event("YMCA", "YMCA Oakville", "2026-12-24", "09:45", "14:00", "Lane Swim", "Main Pool", "ninja_tables"),
         ],
     )
 
@@ -238,7 +239,7 @@ def test_main_exits_nonzero_when_all_live_cities_fail_even_with_fallback(tmp_pat
         patch("aggregator.fetch_oakville", side_effect=requests.exceptions.Timeout("oak down")),
         patch("aggregator.fetch_burlington", side_effect=requests.exceptions.Timeout("burl down")),
         patch("aggregator.fetch_mississauga", side_effect=requests.exceptions.Timeout("miss down")),
-        patch("aggregator.fetch_ymca", return_value=[]),
+        patch("aggregator.fetch_ymca", side_effect=requests.exceptions.Timeout("ymca down")),
     ):
         mock_dt.now.side_effect = lambda tz=None: datetime(2026, 12, 23, 8, 0, tzinfo=TORONTO_TZ).astimezone(tz) if tz else datetime(2026, 12, 23, 8, 0)
         with pytest.raises(SystemExit) as exc_info:
@@ -247,6 +248,33 @@ def test_main_exits_nonzero_when_all_live_cities_fail_even_with_fallback(tmp_pat
     assert exc_info.value.code == 1
     assert not (tmp_path / "schedule.json").exists()
     assert "All live city fetchers failed" in capsys.readouterr().err
+
+
+def test_main_falls_back_to_cached_ymca_events_when_ymca_fails(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+
+    _write_fallback_schedule(
+        tmp_path,
+        [
+            _make_event("YMCA", "YMCA Oakville", "2026-12-22", "19:00", "20:00", "Family Swim", "Leisure Pool", "ninja_tables"),
+            _make_event("YMCA", "YMCA Oakville", "2026-12-23", "19:00", "20:00", "Family Swim", "Leisure Pool", "ninja_tables"),
+        ],
+    )
+
+    with (
+        patch("aggregator.datetime") as mock_dt,
+        patch("aggregator.fetch_oakville", return_value=[_make_event("Oakville", "Glen Abbey Community Centre", "2026-12-23", "10:00", "11:00")]),
+        patch("aggregator.fetch_burlington", return_value=[_make_event("Burlington", "Aldershot Pool", "2026-12-23", "14:00", "15:30")]),
+        patch("aggregator.fetch_mississauga", return_value=[_make_event("Mississauga", "Clarkson Community Centre", "2026-12-23", "09:30", "10:30", source="active_communities")]),
+        patch("aggregator.fetch_ymca", side_effect=requests.exceptions.Timeout("ymca timeout")),
+    ):
+        mock_dt.now.side_effect = lambda tz=None: datetime(2026, 12, 23, 8, 0, tzinfo=TORONTO_TZ).astimezone(tz) if tz else datetime(2026, 12, 23, 8, 0)
+        aggregator.main(days=14)
+
+    assert "WARNING: YMCA fetch failed" in capsys.readouterr().err
+    data = json.loads((tmp_path / "schedule.json").read_text())
+    ymca_events = [e for e in data["events"] if e["city"] == "YMCA"]
+    assert [(e["date"], e["activity"]) for e in ymca_events] == [("2026-12-23", "Family Swim")]
 
 
 def test_main_preserves_earlier_today_perfectmind_sessions_on_midday_refresh(tmp_path, monkeypatch):

@@ -8,7 +8,7 @@
 
 ## 🌊 What it does
 
-Fetches swim class data from four sources — three Ontario municipalities (Oakville, Burlington, and Mississauga) via their public REST APIs plus YMCA Oakville's static weekly schedule — normalises it into a common format in `America/Toronto` time, and serves it through a Next.js dashboard. The schedule refreshes automatically every morning via GitHub Actions (`17 10 * * *` UTC — ~5:17 AM EST / 6:17 AM EDT).
+Fetches swim class data from four sources — Oakville, Burlington, Mississauga, and YMCA Oakville — via their public JSON endpoints, normalises it into a common format in `America/Toronto` time, and serves it through a Next.js dashboard. The schedule refreshes automatically every morning via GitHub Actions (`17 10 * * *` UTC — ~5:17 AM EST / 6:17 AM EDT).
 
 ---
 
@@ -18,7 +18,7 @@ Fetches swim class data from four sources — three Ontario municipalities (Oakv
 |---|---|
 | Data fetching | Python 3 + `requests` (with retries, fallback protection, and `America/Toronto` timezone handling) |
 | Frontend | Next.js 16, TypeScript, Tailwind CSS |
-| Testing | `pytest` (42 offline + 5 live tests) + Vitest & Testing Library (45 tests) |
+| Testing | `pytest` (49 offline + 6 live tests) + Vitest & Testing Library (45 tests) |
 | Hosting | Vercel (auto-deploys on push to `main`) |
 | CI & Refresh | GitHub Actions (`ci.yml`, `live-verify.yml`, `refresh-schedule.yml`) |
 
@@ -69,14 +69,14 @@ cd dashboard && npm run typecheck && npm run lint && npm test && npm run build
 
 ## 🏗️ Architecture
 
-Four fetchers pull swim schedules (with Oakville and Burlington sharing `perfectmind_fetcher.py`) → `aggregator.py` combines them with pool addresses from `centres.json`, preserves earlier-today PerfectMind sessions on mid-day runs, and falls back safely if a city API errors → the validated result is committed to `dashboard/public/schedule.json` so Vercel can serve it statically.
+Four fetchers pull swim schedules (with Oakville and Burlington sharing `perfectmind_fetcher.py`) → `aggregator.py` combines them with pool addresses from `centres.json`, preserves earlier-today PerfectMind sessions on mid-day runs, and falls back safely if a source API errors → the validated result is committed to `dashboard/public/schedule.json` so Vercel can serve it statically.
 
 | Fetcher | Source & Badge Colour | Data Source |
 |---|---|---|
 | `oakville_fetcher.py` | 🔵 Oakville (blue) | PerfectMind REST API (tenant 24974, via `perfectmind_fetcher.py`) |
 | `burlington_fetcher.py` | 🟢 Burlington (emerald) | PerfectMind REST API (tenant 22818, via `perfectmind_fetcher.py`) |
 | `mississauga_fetcher.py` | 🩷 Mississauga (rose) | Active Communities REST API |
-| `ymca_fetcher.py` | 🟡 YMCA Oakville (amber) | Static weekly schedule |
+| `ymca_fetcher.py` | 🟡 YMCA Oakville (amber) | WordPress Ninja Tables JSON + Holiday REST API (`Family Swim` & `Lane Swim`) |
 
 All fetchers return a normalised list of events with required keys `city`, `center`, `facility`, `activity`, `date`, `start_time`, `end_time`, `source`, plus optional `spots`, `is_full`, and `booking_url`.
 

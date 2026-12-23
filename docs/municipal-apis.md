@@ -43,12 +43,18 @@ Fetcher: `mississauga_fetcher.py`.
 
 ---
 
-## 3. YMCA Oakville (Static Schedule)
+## 3. YMCA of Oakville (WordPress Ninja Tables + Holiday REST API)
 
 Fetcher: `ymca_fetcher.py`.
 
-- No public drop-in calendar API exists; events are generated from `WEEKLY_SCHEDULE` for `YMCA Oakville` (`Leisure Pool`, `activity: "Family Swim"`, `source: "static"`) using `America/Toronto` dates.
-- Holiday closures and seasonal schedule changes are tracked manually (see Issue #15).
+- **Weekly schedule endpoint:** `GET https://ymcaofoakville.org/wp-admin/admin-ajax.php?action=wp_ajax_ninja_tables_public_action&table_id=37819&target_action=get-all-data&default_sorting=manual_sort`
+- **Holiday/tentative hours endpoint:** `GET https://ymcaofoakville.org/wp-json/wp/v2/pages/41470` (`https://ymcaofoakville.org/schedules/tentative/`)
+- **Headers:** Requires a standard browser `User-Agent` header (bare `python-requests` returns HTTP 403).
+- **Filtering & holiday adjustments:**
+  - Keeps only open, drop-in pool sessions matching `Family Swim` (`Leisure Pool`) and `Lane Swim` (`Main Pool`), excluding member-only reserved fitness classes (`AquaFit`, `Aqua Zumba`) and registered lessons.
+  - Expands weekly `Monday`–`Sunday` rows across the next `days` dates in `America/Toronto` (`source: "ninja_tables"`).
+  - Parses holiday closures (`Closed` → drop all sessions) and shortened facility open windows (`Open H:MM AM to H:MM PM` → clip overlapping sessions and drop out-of-hours sessions), resolving year-end rollovers automatically.
+  - Sets `booking_url` to `https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics` on regular days and `https://ymcaofoakville.org/schedules/tentative/` on holiday-modified dates.
 
 ---
 
@@ -72,8 +78,8 @@ Every event in `schedule.json` has 8 required keys and 3 optional keys:
 }
 ```
 
-- **Retries:** `perfectmind_fetcher.py` and `mississauga_fetcher.py` retry up to 3 times with exponential backoff on network errors, HTTP 429, and HTTP 5xx (fail-fast on other 4xx), raising on persistent failure.
-- **Fallback:** On a single-city fetch error, `aggregator.py` preserves that city's upcoming events (`date >= today` in `America/Toronto`) from `dashboard/public/schedule.json` and logs a warning to stderr. If no upcoming fallback exists or all live cities fail, it exits non-zero without overwriting `schedule.json`.
+- **Retries:** `perfectmind_fetcher.py`, `mississauga_fetcher.py`, and `ymca_fetcher.py` retry up to 3 times with exponential backoff on network errors, HTTP 429, and HTTP 5xx (fail-fast on other 4xx), raising on persistent failure.
+- **Fallback:** On a single-city fetch error, `aggregator.py` preserves that city's upcoming events (`date >= today` in `America/Toronto`) from `dashboard/public/schedule.json` and logs a warning to stderr. If no upcoming fallback exists or all live fetchers fail, it exits non-zero without overwriting `schedule.json`.
 - **Sorting:** Events are sorted chronologically by `(date, start_time)`.
 
 ---
@@ -84,4 +90,4 @@ Every event in `schedule.json` has 8 required keys and 3 optional keys:
 | :--- | :--- | :--- |
 | `ci.yml` | PRs & pushes to `main` | Runs `pytest -v` (offline) and `dashboard` checks (`typecheck`, `lint`, `test`, `build`). |
 | `refresh-schedule.yml` | Daily `17 10 * * *` UTC (~5:17 AM EST / 6:17 AM EDT) + `workflow_dispatch` | Runs `python aggregator.py`, copies to `dashboard/public/schedule.json`, gates on `pytest tests/test_schedule_schema.py -v`, then commits & pushes (triggering Vercel redeploy). |
-| `live-verify.yml` | After `Refresh Schedule Data` (90s Vercel wait), daily `37 15 * * *` UTC, + `workflow_dispatch` | Runs `pytest -m live -v --tb=short` verifying live site freshness, `/` HTML vs `/schedule.json` sync, live schema, and live API parity for Oakville, Burlington, and Mississauga. |
+| `live-verify.yml` | After `Refresh Schedule Data` (90s Vercel wait), daily `37 15 * * *` UTC, + `workflow_dispatch` | Runs `pytest -m live -v --tb=short` verifying live site freshness, `/` HTML vs `/schedule.json` sync, live schema, and live API parity for Oakville, Burlington, Mississauga, and YMCA Oakville. |
