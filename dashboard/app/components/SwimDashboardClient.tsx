@@ -2,13 +2,12 @@
 
 import { Fragment, useMemo, useState, useSyncExternalStore } from 'react'
 import {
-  Droplets,
   CalendarX2,
   ChevronDown,
   ChevronRight,
   Search,
+  SlidersHorizontal,
   X,
-  Building2,
 } from 'lucide-react'
 import type { Schedule } from '../page'
 import {
@@ -17,13 +16,15 @@ import {
   withUniqueEventKeys,
 } from '../lib/activities'
 import {
-  formatDateTab,
+  formatDateTileParts,
   formatUpdatedAt,
   getNextTorontoDays,
+  getTimeOfDayBucket,
   getTorontoClockSnapshot,
   getTorontoDateString,
   parseTorontoClockSnapshot,
   partitionSessionsForDay,
+  type TimeOfDayBucket,
 } from '../lib/time'
 import EventCard, { CITY_STYLES, DEFAULT_STYLE } from './EventCard'
 
@@ -76,9 +77,47 @@ function getUniqueCentresForCity(events: Schedule['events'], city: string): stri
   return Array.from(centres).sort((a, b) => a.localeCompare(b))
 }
 
-// ── Cities ────────────────────────────────────────────────────────────────────
-
 const CITIES = ['All', 'Oakville', 'Burlington', 'Mississauga', 'YMCA']
+
+const TIME_BUCKET_LABELS: Record<TimeOfDayBucket, string> = {
+  morning: 'Morning',
+  afternoon: 'Afternoon',
+  evening: 'Evening',
+}
+
+const TIME_BUCKET_ORDER: readonly TimeOfDayBucket[] = ['morning', 'afternoon', 'evening']
+
+function PoolWaveMark() {
+  return (
+    <svg
+      width="22"
+      height="16"
+      viewBox="0 0 22 16"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0 text-ink"
+    >
+      <path
+        d="M1 3.5C3.2 1.8 5.4 1.8 7.6 3.5C9.8 5.2 12 5.2 14.2 3.5C16.4 1.8 18.6 1.8 21 3.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+      <path
+        d="M1 8.5C3.2 6.8 5.4 6.8 7.6 8.5C9.8 10.2 12 10.2 14.2 8.5C16.4 6.8 18.6 6.8 21 8.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+      <path
+        d="M1 13.5C3.2 11.8 5.4 11.8 7.6 13.5C9.8 15.2 12 15.2 14.2 13.5C16.4 11.8 18.6 11.8 21 13.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
 
 // ── Main client component ─────────────────────────────────────────────────────
 
@@ -100,6 +139,7 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
   const [selectedCentre, setSelectedCentre] = useState<string>('')
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [showEarlier, setShowEarlier] = useState(false)
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
 
   const selectedDate =
     userSelectedDate && dates.includes(userSelectedDate) ? userSelectedDate : todayStr
@@ -115,6 +155,7 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
   const normalizedQuery = searchQuery.trim().toLowerCase()
   const hasSearchOrCentreFilter = Boolean(normalizedQuery || activeCentre)
   const hasAnyFilter = selectedCity !== 'All' || hasSearchOrCentreFilter
+  const activeMobileFilterCount = (normalizedQuery ? 1 : 0) + (activeCentre ? 1 : 0)
 
   function handleCitySelect(city: string) {
     setSelectedCity(city)
@@ -170,163 +211,250 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
   const hasHighlighted = activeNow.length > 0 || startingSoon.length > 0
   const hasUpcoming = hasHighlighted || upcomingLater.length > 0
 
+  // Group upcoming sessions chronologically into Morning / Afternoon / Evening
+  const groupedUpcoming = TIME_BUCKET_ORDER.map((bucket) => ({
+    bucket,
+    label: TIME_BUCKET_LABELS[bucket],
+    items: upcomingLater.filter((item) => getTimeOfDayBucket(item.event.start_time) === bucket),
+  })).filter((group) => group.items.length > 0)
+
   return (
-    <div className="max-w-7xl mx-auto px-4 py-6">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-5">
-        <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900">
-          <Droplets className="w-6 h-6 text-blue-500" />
-          Swim Dashboard
-        </h1>
+    <div className="min-h-screen bg-paper text-ink">
+      {/* Top sticky header & controls shell */}
+      <header className="sticky top-0 z-20 bg-paper/95 backdrop-blur-sm border-b border-hairline">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          {/* Masthead row */}
+          <div className="flex items-center justify-between gap-3 py-3.5 sm:py-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <PoolWaveMark />
+              <div className="min-w-0">
+                <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-ink leading-tight truncate">
+                  <span className="hidden sm:inline">Halton &amp; Peel</span>{' '}Swim Times
+                </h1>
+                <p className="font-mono text-[11px] text-ink-muted leading-tight mt-0.5 truncate">
+                  Updated {formatUpdatedAt(schedule.generated_at)} ET
+                </p>
+              </div>
+            </div>
 
-        {/* Mode toggle */}
-        <div className="bg-slate-100/80 p-1 rounded-xl flex items-center">
-          <button
-            type="button"
-            onClick={() => {
-              setMode('family')
-              setShowEarlier(false)
-            }}
-            className={`px-4 py-1.5 text-sm font-medium rounded-lg transition-all ${
-              mode === 'family'
-                ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-900/5'
-                : 'text-slate-500 hover:text-slate-700'
-            }`}
-          >
-            Family
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMode('adult')
-              setShowEarlier(false)
-            }}
-            className={`px-4 py-1.5 text-sm font-medium rounded-lg transition-all ${
-              mode === 'adult'
-                ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-900/5'
-                : 'text-slate-500 hover:text-slate-700'
-            }`}
-          >
-            Adult
-          </button>
-        </div>
-      </div>
-
-      {/* Date tabs */}
-      <nav
-        aria-label="Schedule dates"
-        className="flex items-center gap-2 mb-4 overflow-x-auto pb-1"
-      >
-        {dates.map((date, index) => (
-          <Fragment key={date}>
-            {index === 7 && (
-              <span
-                aria-hidden="true"
-                className="h-5 w-px bg-slate-200 shrink-0 mx-0.5"
-              />
-            )}
-            <button
-              type="button"
-              aria-pressed={selectedDate === date}
-              onClick={() => {
-                setUserSelectedDate(date === todayStr ? null : date)
-                setShowEarlier(false)
-              }}
-              className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                selectedDate === date
-                  ? 'bg-slate-900 text-white shadow-sm'
-                  : 'bg-slate-50 text-slate-600 hover:bg-slate-100 ring-1 ring-inset ring-slate-200'
-              }`}
+            {/* Mode segmented toggle */}
+            <div
+              role="group"
+              aria-label="Swim mode"
+              className="inline-flex items-center rounded-md border border-hairline-strong bg-subtle p-0.5 shrink-0"
             >
-              {formatDateTab(date, todayStr)}
-            </button>
-          </Fragment>
-        ))}
-      </nav>
+              <button
+                type="button"
+                aria-pressed={mode === 'family'}
+                onClick={() => {
+                  setMode('family')
+                  setShowEarlier(false)
+                }}
+                className={`px-3 sm:px-3.5 py-1 text-xs sm:text-sm font-medium rounded-[4px] transition-colors cursor-pointer ${
+                  mode === 'family'
+                    ? 'bg-ink text-paper'
+                    : 'text-ink-secondary hover:text-ink'
+                }`}
+              >
+                Family
+              </button>
+              <button
+                type="button"
+                aria-pressed={mode === 'adult'}
+                onClick={() => {
+                  setMode('adult')
+                  setShowEarlier(false)
+                }}
+                className={`px-3 sm:px-3.5 py-1 text-xs sm:text-sm font-medium rounded-[4px] transition-colors cursor-pointer ${
+                  mode === 'adult'
+                    ? 'bg-ink text-paper'
+                    : 'text-ink-secondary hover:text-ink'
+                }`}
+              >
+                Adult
+              </button>
+            </div>
+          </div>
 
-      {/* City filter chips */}
-      <div className="flex gap-2 mb-4 flex-wrap">
-        {CITIES.map((city) => {
-          const isActive = selectedCity === city
-          const style = city !== 'All' ? (CITY_STYLES[city] ?? DEFAULT_STYLE) : null
-          return (
-            <button
-              key={city}
-              type="button"
-              aria-pressed={isActive}
-              onClick={() => handleCitySelect(city)}
-              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                isActive
-                  ? city === 'All'
-                    ? 'bg-slate-900 text-white'
-                    : `${style?.badge} ring-2 ring-offset-1`
-                  : 'bg-white text-slate-600 ring-1 ring-inset ring-slate-200 hover:bg-slate-50'
-              }`}
-            >
-              {city}
-            </button>
-          )
-        })}
-      </div>
-
-      {/* Search & centre filter row */}
-      <div className="flex flex-col sm:flex-row gap-2.5 mb-4">
-        <div className="relative flex-1">
-          <Search
-            className="w-4 h-4 text-slate-400 pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2"
-            aria-hidden="true"
-          />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search activity, pool, or centre..."
-            aria-label="Search activity, pool, or centre"
-            className="w-full rounded-xl bg-white pl-10 pr-9 py-2 text-sm text-slate-900 placeholder:text-slate-400 ring-1 ring-inset ring-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery('')}
-              aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
-        </div>
-
-        <div className="relative sm:w-64 md:w-72 shrink-0">
-          <Building2
-            className="w-4 h-4 text-slate-400 pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2"
-            aria-hidden="true"
-          />
-          <select
-            aria-label="Filter by community centre"
-            value={activeCentre}
-            onChange={(e) => setSelectedCentre(e.target.value)}
-            className="w-full appearance-none rounded-xl bg-white pl-10 pr-9 py-2 text-sm text-slate-700 ring-1 ring-inset ring-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow cursor-pointer"
+          {/* 14-day architectural calendar strip */}
+          <nav
+            aria-label="Schedule dates"
+            className="flex items-stretch overflow-x-auto no-scrollbar border-t border-hairline -mx-4 px-4 sm:mx-0 sm:px-0"
           >
-            <option value="">All centres</option>
-            {availableCentres.map((centre) => (
-              <option key={centre} value={centre}>
-                {centre}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            className="w-4 h-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2"
-            aria-hidden="true"
-          />
-        </div>
-      </div>
+            {dates.map((date, index) => {
+              const tile = formatDateTileParts(date, todayStr)
+              const isSelected = selectedDate === date
+              return (
+                <Fragment key={date}>
+                  {index === 7 && (
+                    <span
+                      aria-hidden="true"
+                      className="w-px bg-hairline-strong self-stretch my-1.5 shrink-0"
+                    />
+                  )}
+                  <button
+                    type="button"
+                    aria-label={tile.ariaLabel}
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      setUserSelectedDate(date === todayStr ? null : date)
+                      setShowEarlier(false)
+                    }}
+                    className={`relative shrink-0 min-w-[56px] sm:min-w-0 sm:flex-1 flex flex-col items-center justify-center py-2 sm:py-2.5 px-2 transition-colors cursor-pointer border-r border-hairline last:border-r-0 ${
+                      isSelected
+                        ? 'bg-ink text-paper sm:bg-elevated sm:text-ink'
+                        : 'text-ink-secondary hover:bg-subtle/70 hover:text-ink'
+                    }`}
+                  >
+                    {isSelected && (
+                      <span
+                        aria-hidden="true"
+                        className="hidden sm:block absolute bottom-0 left-0 right-0 h-[2px] bg-ink"
+                      />
+                    )}
+                    <span
+                      className={`font-mono text-[10px] tracking-wider uppercase leading-none ${
+                        isSelected
+                          ? 'text-paper/80 sm:text-ink font-semibold'
+                          : 'text-ink-muted'
+                      }`}
+                    >
+                      {tile.isFirstOfMonth && index > 0
+                        ? `${tile.monthLabel}`
+                        : tile.topLabel}
+                    </span>
+                    <span
+                      className={`font-mono tabular-nums text-base sm:text-lg font-semibold leading-none mt-1 ${
+                        isSelected ? 'text-paper sm:text-ink' : 'text-ink'
+                      }`}
+                    >
+                      {tile.dayNumber}
+                    </span>
+                  </button>
+                </Fragment>
+              )
+            })}
+          </nav>
 
-      {/* Data freshness & session count */}
-      <div className="flex items-center justify-between gap-2 flex-wrap text-xs mb-5">
-        <p className="text-gray-400">
-          Updated {formatUpdatedAt(schedule.generated_at)}
-        </p>
-        <div className="flex items-center gap-3 text-slate-500">
+          {/* Unified filter bar: city tabs + desktop inline search/centre + mobile collapsible Filter button */}
+          <div className="border-t border-hairline py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar">
+                {CITIES.map((city) => {
+                  const isActive = selectedCity === city
+                  const style = city !== 'All' ? (CITY_STYLES[city] ?? DEFAULT_STYLE) : null
+                  return (
+                    <button
+                      key={city}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => handleCitySelect(city)}
+                      className={`relative shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs sm:text-[13px] font-medium transition-colors cursor-pointer rounded-[4px] ${
+                        isActive
+                          ? 'bg-subtle text-ink font-semibold'
+                          : 'text-ink-secondary hover:text-ink hover:bg-subtle/50'
+                      }`}
+                    >
+                      {style && (
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${style.dot}`}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{city}</span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-0 left-2 right-2 h-[2px] bg-ink rounded-full"
+                        />
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
+
+              {/* Mobile collapsible filter drawer toggle */}
+              <button
+                type="button"
+                aria-expanded={mobileFiltersOpen}
+                aria-controls="timetable-search-filters"
+                onClick={() => setMobileFiltersOpen((prev) => !prev)}
+                className={`sm:hidden shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] border text-xs font-medium transition-colors cursor-pointer ${
+                  mobileFiltersOpen || activeMobileFilterCount > 0
+                    ? 'border-ink bg-ink text-paper'
+                    : 'border-hairline-strong bg-elevated text-ink-secondary hover:text-ink'
+                }`}
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Filter</span>
+                {activeMobileFilterCount > 0 && (
+                  <span className="font-mono text-[10px] px-1 rounded bg-paper/20">
+                    {activeMobileFilterCount}
+                  </span>
+                )}
+              </button>
+            </div>
+
+            {/* Search & centre filter controls (always visible on desktop, collapsible on mobile) */}
+            <div
+              id="timetable-search-filters"
+              className={`${
+                mobileFiltersOpen ? 'flex' : 'hidden sm:flex'
+              } flex-col sm:flex-row items-stretch sm:items-center gap-2`}
+            >
+              <div className="relative flex-1 sm:w-52 md:w-60">
+                <Search
+                  className="w-3.5 h-3.5 text-ink-muted pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2"
+                  aria-hidden="true"
+                />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search pool or activity..."
+                  aria-label="Search activity, pool, or centre"
+                  className="w-full rounded-[4px] bg-elevated pl-8 pr-7 py-1.5 text-xs sm:text-[13px] text-ink placeholder:text-ink-muted border border-hairline-strong focus:outline-none focus:border-ink transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1 rounded text-ink-muted hover:text-ink transition-colors cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <div className="relative sm:w-48 md:w-56 shrink-0">
+                <select
+                  aria-label="Filter by community centre"
+                  value={activeCentre}
+                  onChange={(e) => setSelectedCentre(e.target.value)}
+                  className="w-full appearance-none rounded-[4px] bg-elevated pl-3 pr-7 py-1.5 text-xs sm:text-[13px] text-ink border border-hairline-strong focus:outline-none focus:border-ink transition-colors cursor-pointer"
+                >
+                  <option value="">All centres</option>
+                  {availableCentres.map((centre) => (
+                    <option key={centre} value={centre}>
+                      {centre}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  className="w-3.5 h-3.5 text-ink-muted pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Timetable Body */}
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+        {/* Session count & Clear filters bar */}
+        <div className="flex items-center justify-between gap-2 py-2.5 border-b border-hairline font-mono text-[11px] text-ink-muted">
           <span>
             {hasAnyFilter
               ? `Showing ${filteredEvents.length} of ${dayModeEvents.length} ${dayModeEvents.length === 1 ? 'session' : 'sessions'}`
@@ -336,127 +464,148 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
             <button
               type="button"
               onClick={handleClearFilters}
-              className="font-medium text-blue-600 hover:text-blue-800 hover:underline"
+              className="font-sans text-xs font-medium text-ink underline decoration-hairline-strong underline-offset-[3px] hover:decoration-ink transition-colors cursor-pointer"
             >
               Clear filters
             </button>
           )}
         </div>
-      </div>
 
-      {/* Content */}
-      {filteredEvents.length === 0 ? (
-        <div className="text-center py-16 text-slate-400">
-          <CalendarX2 className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-          <p className="font-medium text-slate-500">
-            {hasSearchOrCentreFilter
-              ? `No matching ${mode} swims`
-              : `No ${mode} swims on this day`}
-          </p>
-          <p className="text-sm mt-1">
-            {hasSearchOrCentreFilter
-              ? 'Try adjusting your search or filter selections.'
-              : 'Try a different date or city.'}
-          </p>
-          {hasAnyFilter && (
-            <button
-              type="button"
-              onClick={handleClearFilters}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-slate-800 transition-colors"
-            >
-              Clear filters
-            </button>
-          )}
-        </div>
-      ) : (
-        <>
-          {/* Open now / Starting soon section */}
-          {isToday && hasHighlighted && (
-            <section className="mb-6">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">
-                🟡 Open Now / Starting Soon
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {activeNow.map(({ key, event }) => (
-                  <EventCard
-                    key={key}
-                    event={event}
-                    highlight="now"
-                    address={schedule.centres?.[event.center]?.address}
-                  />
-                ))}
-                {startingSoon.map(({ key, event }) => (
-                  <EventCard
-                    key={key}
-                    event={event}
-                    highlight="soon"
-                    address={schedule.centres?.[event.center]?.address}
-                  />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* Upcoming / all sessions */}
-          {upcomingLater.length > 0 && (
-            <section>
-              <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">
-                {isToday && hasHighlighted ? 'Later today' : 'Sessions'}
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {upcomingLater.map(({ key, event }) => (
-                  <EventCard
-                    key={key}
-                    event={event}
-                    address={schedule.centres?.[event.center]?.address}
-                  />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* All sessions for today have ended */}
-          {isToday && !hasUpcoming && endedEarlier.length > 0 && (
-            <div className="text-center py-8 text-slate-400">
-              <p className="font-medium text-slate-500">No remaining {mode} swims today</p>
-              <p className="text-sm mt-1">
-                All sessions for today have ended. Try another date or expand Earlier today below.
-              </p>
-            </div>
-          )}
-
-          {/* Ended earlier today (collapsed by default) */}
-          {isToday && endedEarlier.length > 0 && (
-            <section className="mt-6">
+        {/* Empty state */}
+        {filteredEvents.length === 0 ? (
+          <div className="text-center py-20 text-ink-muted">
+            <CalendarX2 className="w-10 h-10 text-hairline-strong mx-auto mb-3 stroke-[1.5]" />
+            <p className="font-medium text-ink text-base">
+              {hasSearchOrCentreFilter
+                ? `No matching ${mode} swims`
+                : `No ${mode} swims on this day`}
+            </p>
+            <p className="text-sm text-ink-secondary mt-1">
+              {hasSearchOrCentreFilter
+                ? 'Try adjusting your search or filter selections.'
+                : 'Try a different date or city.'}
+            </p>
+            {hasAnyFilter && (
               <button
                 type="button"
-                aria-expanded={showEarlier}
-                onClick={() => setShowEarlier((prev) => !prev)}
-                className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-slate-600 transition-colors mb-3"
+                onClick={handleClearFilters}
+                className="mt-4 inline-flex items-center gap-1.5 rounded-[4px] bg-ink px-4 py-2 text-xs font-medium text-paper hover:opacity-90 transition-opacity cursor-pointer"
               >
-                {showEarlier ? (
-                  <ChevronDown className="w-4 h-4" />
-                ) : (
-                  <ChevronRight className="w-4 h-4" />
-                )}
-                Earlier today ({endedEarlier.length})
+                Clear filters
               </button>
-              {showEarlier && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 opacity-75">
-                  {endedEarlier.map(({ key, event }) => (
+            )}
+          </div>
+        ) : (
+          <>
+            {/* Open Now & Starting Soon (Today only) */}
+            {isToday && hasHighlighted && (
+              <section aria-labelledby="heading-now-and-next">
+                <div className="flex items-center gap-2 py-2.5 border-b border-hairline bg-subtle/40 px-2 sm:px-3">
+                  <span
+                    className="w-2 h-2 rounded-[1px] bg-[#147a5b] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <h2
+                    id="heading-now-and-next"
+                    className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-ink"
+                  >
+                    Open Now &amp; Starting Soon
+                  </h2>
+                </div>
+                <div>
+                  {activeNow.map(({ key, event }) => (
                     <EventCard
                       key={key}
                       event={event}
-                      muted
+                      highlight="now"
+                      nowMin={nowMin}
+                      address={schedule.centres?.[event.center]?.address}
+                    />
+                  ))}
+                  {startingSoon.map(({ key, event }) => (
+                    <EventCard
+                      key={key}
+                      event={event}
+                      highlight="soon"
+                      nowMin={nowMin}
                       address={schedule.centres?.[event.center]?.address}
                     />
                   ))}
                 </div>
-              )}
-            </section>
-          )}
-        </>
-      )}
+              </section>
+            )}
+
+            {/* Upcoming sessions grouped chronologically by Morning / Afternoon / Evening */}
+            {groupedUpcoming.map((group, groupIndex) => (
+              <section key={group.bucket} aria-labelledby={`heading-${group.bucket}`}>
+                <div className="flex items-center justify-between py-2.5 border-b border-hairline bg-subtle/40 px-2 sm:px-3">
+                  <h2
+                    id={`heading-${group.bucket}`}
+                    className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-secondary"
+                  >
+                    {isToday && hasHighlighted && groupIndex === 0
+                      ? `Later today · ${group.label}`
+                      : group.label}
+                  </h2>
+                  <span className="font-mono text-[10px] text-ink-muted tabular-nums">
+                    {group.items.length}
+                  </span>
+                </div>
+                <div>
+                  {group.items.map(({ key, event }) => (
+                    <EventCard
+                      key={key}
+                      event={event}
+                      address={schedule.centres?.[event.center]?.address}
+                    />
+                  ))}
+                </div>
+              </section>
+            ))}
+
+            {/* All sessions for today have ended */}
+            {isToday && !hasUpcoming && endedEarlier.length > 0 && (
+              <div className="text-center py-12 border-b border-hairline text-ink-muted">
+                <p className="font-medium text-ink">No remaining {mode} swims today</p>
+                <p className="text-sm text-ink-secondary mt-1">
+                  All sessions for today have ended. Try another date or expand Earlier today below.
+                </p>
+              </div>
+            )}
+
+            {/* Ended earlier today (collapsed by default) */}
+            {isToday && endedEarlier.length > 0 && (
+              <section className="mt-4">
+                <button
+                  type="button"
+                  aria-expanded={showEarlier}
+                  onClick={() => setShowEarlier((prev) => !prev)}
+                  className="w-full flex items-center gap-1.5 py-2.5 px-2 sm:px-3 border-b border-hairline font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted hover:text-ink transition-colors cursor-pointer text-left"
+                >
+                  {showEarlier ? (
+                    <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  ) : (
+                    <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
+                  Earlier today ({endedEarlier.length})
+                </button>
+                {showEarlier && (
+                  <div className="opacity-75">
+                    {endedEarlier.map(({ key, event }) => (
+                      <EventCard
+                        key={key}
+                        event={event}
+                        muted
+                        address={schedule.centres?.[event.center]?.address}
+                      />
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
+          </>
+        )}
+      </main>
     </div>
   )
 }

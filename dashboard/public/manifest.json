@@ -1,11 +1,11 @@
 {
-  "name": "Swim Dashboard",
-  "short_name": "SwimDash",
-  "description": "Family swim schedule for Oakville, Burlington & Mississauga",
+  "name": "Halton & Peel Swim Times",
+  "short_name": "Swim Times",
+  "description": "Public drop-in swim timetable for Oakville, Burlington, Mississauga & YMCA Oakville",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#0284c7",
+  "background_color": "#f7f6f2",
+  "theme_color": "#0f2537",
   "icons": [
     {
       "src": "/icons/icon.svg",

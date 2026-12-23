@@ -196,3 +196,72 @@ export function partitionSessionsForDay<T>(
 
   return { activeNow, startingSoon, upcomingLater, endedEarlier }
 }
+
+// ── Swiss timetable formatting & grouping helpers ─────────────────────────────
+
+const TILE_WEEKDAY_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'UTC',
+  weekday: 'short',
+})
+
+const TILE_MONTH_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'UTC',
+  month: 'short',
+})
+
+export interface DateTileParts {
+  topLabel: string
+  dayNumber: string
+  monthLabel: string
+  isFirstOfMonth: boolean
+  ariaLabel: string
+}
+
+export function formatDateTileParts(dateStr: string, todayStr: string): DateTileParts {
+  const [year, month, day] = dateStr.split('-').map(Number)
+  const noonUtc = new Date(Date.UTC(year, month - 1, day, 12, 0, 0))
+  const weekday = TILE_WEEKDAY_FORMATTER.format(noonUtc).replace(/\.$/, '').toUpperCase()
+  const monthLabel = TILE_MONTH_FORMATTER.format(noonUtc).replace(/\.$/, '').toUpperCase()
+  const isToday = dateStr === todayStr
+
+  return {
+    topLabel: isToday ? 'TODAY' : weekday,
+    dayNumber: String(day),
+    monthLabel,
+    isFirstOfMonth: day === 1,
+    ariaLabel: formatDateTab(dateStr, todayStr),
+  }
+}
+
+export function getSessionDurationMinutes(startTime: string, endTime: string): number {
+  const diff = toMinutes(endTime) - toMinutes(startTime)
+  return diff > 0 ? diff : 0
+}
+
+export function getRemainingMinutes(endTime: string, nowMin: number): number {
+  const remaining = toMinutes(endTime) - nowMin
+  return remaining > 0 ? remaining : 0
+}
+
+export function getSessionProgressPercent(
+  startTime: string,
+  endTime: string,
+  nowMin: number,
+): number {
+  const start = toMinutes(startTime)
+  const end = toMinutes(endTime)
+  const duration = end - start
+  if (duration <= 0) return 0
+  const elapsed = Math.min(Math.max(nowMin - start, 0), duration)
+  return Math.round((elapsed / duration) * 100)
+}
+
+export type TimeOfDayBucket = 'morning' | 'afternoon' | 'evening'
+
+export function getTimeOfDayBucket(startTime: string): TimeOfDayBucket {
+  const minutes = toMinutes(startTime)
+  if (minutes < 12 * 60) return 'morning'
+  if (minutes < 17 * 60) return 'afternoon'
+  return 'evening'
+}
+
