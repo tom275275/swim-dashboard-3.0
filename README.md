@@ -8,7 +8,7 @@
 
 ## 🌊 What it does
 
-Fetches swim class data from four sources — three Ontario municipalities (Oakville, Burlington, and Mississauga) via their public REST APIs plus YMCA Oakville's static weekly schedule — normalises it into a common format, and serves it through a Next.js dashboard. The schedule refreshes automatically every morning at **7 AM ET** via GitHub Actions.
+Fetches swim class data from four sources — three Ontario municipalities (Oakville, Burlington, and Mississauga) via their public REST APIs plus YMCA Oakville's static weekly schedule — normalises it into a common format in `America/Toronto` time, and serves it through a Next.js dashboard. The schedule refreshes automatically every morning via GitHub Actions (`17 10 * * *` UTC — ~5:17 AM EST / 6:17 AM EDT).
 
 ---
 
@@ -16,9 +16,9 @@ Fetches swim class data from four sources — three Ontario municipalities (Oakv
 
 | Layer | Tech |
 |---|---|
-| Data fetching | Python 3 + `requests` |
+| Data fetching | Python 3 + `requests` (with retries, fallback protection, and `America/Toronto` timezone handling) |
 | Frontend | Next.js 16, TypeScript, Tailwind CSS |
-| Testing | `pytest` (Python) + Vitest & Testing Library (Next.js) |
+| Testing | `pytest` (42 offline + 5 live tests) + Vitest & Testing Library (45 tests) |
 | Hosting | Vercel (auto-deploys on push to `main`) |
 | CI & Refresh | GitHub Actions (`ci.yml`, `live-verify.yml`, `refresh-schedule.yml`) |
 
@@ -69,30 +69,36 @@ cd dashboard && npm run typecheck && npm run lint && npm test && npm run build
 
 ## 🏗️ Architecture
 
-Four fetchers pull swim schedules → `aggregator.py` combines them with pool addresses from `centres.json` → the result is committed to `dashboard/public/schedule.json` so Vercel can serve it statically.
+Four fetchers pull swim schedules (with Oakville and Burlington sharing `perfectmind_fetcher.py`) → `aggregator.py` combines them with pool addresses from `centres.json`, preserves earlier-today PerfectMind sessions on mid-day runs, and falls back safely if a city API errors → the validated result is committed to `dashboard/public/schedule.json` so Vercel can serve it statically.
 
 | Fetcher | Source & Badge Colour | Data Source |
 |---|---|---|
-| `oakville_fetcher.py` | 🔵 Oakville (blue) | PerfectMind REST API (tenant 24974) |
-| `burlington_fetcher.py` | 🟢 Burlington (emerald) | PerfectMind REST API (tenant 22818) |
+| `oakville_fetcher.py` | 🔵 Oakville (blue) | PerfectMind REST API (tenant 24974, via `perfectmind_fetcher.py`) |
+| `burlington_fetcher.py` | 🟢 Burlington (emerald) | PerfectMind REST API (tenant 22818, via `perfectmind_fetcher.py`) |
 | `mississauga_fetcher.py` | 🩷 Mississauga (rose) | Active Communities REST API |
 | `ymca_fetcher.py` | 🟡 YMCA Oakville (amber) | Static weekly schedule |
 
-All fetchers return a normalised list of events with keys: `city`, `center`, `facility`, `activity`, `date`, `start_time`, `end_time`, `source`.
+All fetchers return a normalised list of events with required keys `city`, `center`, `facility`, `activity`, `date`, `start_time`, `end_time`, `source`, plus optional `spots`, `is_full`, and `booking_url`.
 
 ### GitHub Actions workflows
 
 - **`.github/workflows/ci.yml`** — Runs `pytest -v` and dashboard checks (`typecheck`, `lint`, `test`, `build`) on pull requests and pushes to `main`.
-- **`.github/workflows/refresh-schedule.yml`** — Runs daily at 7 AM ET (and on manual dispatch) to regenerate and commit `dashboard/public/schedule.json`, triggering a Vercel redeploy.
+- **`.github/workflows/refresh-schedule.yml`** — Runs daily at `17 10 * * *` UTC (~5:17 AM EST / 6:17 AM EDT, and on manual dispatch) to regenerate `dashboard/public/schedule.json`, validates it with `pytest tests/test_schedule_schema.py` before committing, and triggers a Vercel redeploy.
 - **`.github/workflows/live-verify.yml`** — Runs `pytest -m live -v` after schedule refreshes, on a daily schedule, or via manual dispatch to verify live municipal APIs and the deployed Vercel site.
 
 ---
 
 ## ✨ Dashboard features
 
-- 👨‍👩‍👧 **Family / Adult mode** — Family shows leisure and fun swim sessions; Adult shows fitness and lane sessions
-- 📅 **Date tabs** — 7 days (Today, Tomorrow, and the next 5 days)
-- 🏙️ **City filter** — All / Oakville (blue) / Burlington (emerald) / Mississauga (rose) / YMCA (amber)
-- ⏱️ **Open Now / Starting Soon** — highlights sessions active or starting within 90 minutes (Today only)
-- ⭐ **Sensory Swim badge** — highlights all sensory swim sessions
-- 📍 **Google Maps links** — clickable centre names powered by `centres.json`
+- 👨‍👩‍👧 **Family / Adult mode** — resilient activity classification (`dashboard/app/lib/activities.ts`) separating family/leisure/combo swims from adult fitness and lane sessions
+- 📅 **14-day date tabs** — browse Today, Tomorrow, and the full fetched 2-week window (`America/Toronto` timezone)
+- 🔍 **City, centre & search filters** — filter by All / Oakville (blue) / Burlington (emerald) / Mississauga (rose) / YMCA (amber), narrow by community centre dropdown, or search by activity, pool, or centre with one-click reset
+- ⏱️ **Live Ontario clock** — highlights **Open Now** and **Starting Soon** (within 90 minutes, updating every 60s on Today), and moves already-ended sessions into a collapsed **Earlier today** section
+- 🏊 **Pool details & availability** — displays sub-facility (`Leisure Pool`, `Lap Pool`, `Therapeutic Pool`, etc.), `"FULL"` / remaining spots badges, external booking/details links, ⭐ **Sensory Swim** badges, and 📍 **Google Maps** links powered by `centres.json`
+
+---
+
+## 📚 Further documentation
+
+- **Municipal API specs, data schema & workflow details:** [`docs/municipal-apis.md`](docs/municipal-apis.md)
+- **Coding agent guidelines:** [`AGENTS.md`](AGENTS.md) and [`dashboard/AGENTS.md`](dashboard/AGENTS.md)
