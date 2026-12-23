@@ -48,25 +48,26 @@ cd dashboard && npm run typecheck && npm run lint && npm test && npm run build
 
 ## Architecture
 
-**Four fetchers + one aggregator + centre metadata:**
+**Shared PerfectMind client + four fetchers + resilient aggregator + centre metadata:**
 
 | File | Method | API |
 |------|--------|-----|
-| `oakville_fetcher.py` | REST POST with pagination | PerfectMind (`perfectmind.com`, tenant 24974) |
-| `burlington_fetcher.py` | REST POST with pagination | PerfectMind (`perfectmind.com`, tenant 22818) |
-| `mississauga_fetcher.py` | REST POST, no pagination | Active Communities (`apm.activecommunities.com`) |
-| `ymca_fetcher.py` | Static weekly schedule generation | None (no API) |
-| `aggregator.py` | Calls all four, embeds `centres.json`, combines + sorts output | — |
+| `perfectmind_fetcher.py` | Shared PerfectMind pagination, retries, normalization & dedup | PerfectMind (`perfectmind.com`) |
+| `oakville_fetcher.py` | Thin wrapper around `perfectmind_fetcher.py` | PerfectMind (tenant 24974) |
+| `burlington_fetcher.py` | Thin wrapper around `perfectmind_fetcher.py` | PerfectMind (tenant 22818) |
+| `mississauga_fetcher.py` | REST POST with retries, no pagination | Active Communities (`apm.activecommunities.com`) |
+| `ymca_fetcher.py` | Static weekly schedule generation (`America/Toronto`) | None (no API) |
+| `aggregator.py` | Calls all four with error fallback + mid-day preservation, embeds `centres.json`, sorts output | — |
 | `centres.json` | Pool centre directory (`city` + `address` for Google Maps links) | — |
 
-**Oakville/Burlington pattern** — identical structure, different `calendarId`/`widgetId`/tenant URL:
-1. POST to PerfectMind endpoint — returns up to ~60 classes per response plus an optional `nextKey`
-2. Extract classes from `json_data['classes']`
-3. Paginate via `json_data.get('nextKey')` — pass as `after` in the next request to continue from that cursor
-4. When `nextKey` is absent, advance `dateString` to the day after the last class's `OccurrenceDate`
-5. Stop when the last class's date reaches `end_date` or when `classes` is empty
-6. Safety break at 50 iterations (not a page counter — see critical note below)
-7. `fetch_schedule(days)` wraps the raw fetch and returns normalized event dicts
+**Oakville/Burlington pattern** (shared in `perfectmind_fetcher.py`):
+1. Compute `[start_date, end_date]` in `ZoneInfo("America/Toronto")`
+2. POST to PerfectMind endpoint with exponential-backoff retries (3 attempts on transient network errors, HTTP 429, or HTTP 5xx; fail-fast on other 4xx; raises on persistent failure)
+3. Extract classes from `json_data['classes']`
+4. Paginate via `json_data.get('nextKey')` — pass as `after` in the next request with **`page=0`**
+5. When `nextKey` is absent, advance `dateString` to the day after the last class's `OccurrenceDate`
+6. Stop when `last_date_dt > end_date` (or `== end_date` with no `nextKey`) or when `classes` is empty (safety break at 50 iterations)
+7. `normalize_classes()` enforces strict `[start_date, end_date]` bounds, strips whitespace on `activity`/`center`/`facility`, populates `facility` from `cls.get("Facility")`, extracts optional `spots`/`is_full`/`booking_url`, and deduplicates across pagination boundaries
 
 **Critical PerfectMind pagination behaviour** (confirmed by live API testing):
 - `after` (nextKey) is a global cursor — it overrides `dateString` and returns the next batch of classes regardless of what `dateString` is set to
@@ -74,29 +75,31 @@ cd dashboard && npm run typecheck && npm run lint && npm test && npm run build
 - **Always send `page=0`** on every request. The `after` cursor alone is sufficient for full pagination; incrementing `page` causes data loss
 - `dateString` alone (no `after`) always returns from the first available date on or after today — it does not let you seek to a specific date mid-schedule
 
-**Mississauga pattern** — Active Communities REST API (no browser needed):
-1. POST to `/rest/onlinecalendar/multicenter/events` with all 21 centre IDs and a date range
+**Mississauga pattern** — Active Communities REST API (`mississauga_fetcher.py`):
+1. POST to `/rest/onlinecalendar/multicenter/events` with all 21 centre IDs and an `America/Toronto` date range (with 3x retry on transient errors / 429 / 5xx; raises on persistent failure)
 2. API is public and unauthenticated — confirmed to work with only `Content-Type: application/json`
 3. Filter pool-only events by checking `"Pool" in facility_name`
-4. Additional client-side date filtering (API doesn't strictly honour the date range params)
+4. Additional client-side date filtering, whitespace `.strip()`, and optional `booking_url` from `activity_detail_url`
 5. `calendar_id: 1` = "Drop In Programs" (the calendar that includes swim events)
 
 **YMCA Oakville pattern** — static weekly schedule (`ymca_fetcher.py`):
-- Generates daily `Family Swim` sessions for `YMCA Oakville` (`Leisure Pool`) for the next `days` days from `WEEKLY_SCHEDULE` (`source: "static"`).
+- Generates daily `Family Swim` sessions for `YMCA Oakville` (`Leisure Pool`) for the next `days` days in `America/Toronto` from `WEEKLY_SCHEDULE` (`source: "static"`). *(Holiday overrides tracked in Issue #15.)*
 
-**Unified data model** — all four fetchers' `fetch_schedule()` functions return lists of dicts with these keys:
+**Unified data model** — all four fetchers' `fetch_schedule()` functions return lists of dicts with required keys:
 ```
 city, center, facility, activity, date (YYYY-MM-DD), start_time (HH:MM), end_time (HH:MM), source
 ```
+Optional metadata keys (omitted when blank/absent): `spots` (str), `is_full` (bool), `booking_url` (https URL).
 
-`aggregator.py` combines these lists, sorts by `(date, start_time)`, embeds `centres.json`, and writes `schedule.json`. `tests/test_schedule_schema.py` validates both `centres.json` and `dashboard/public/schedule.json`, ensuring every centre appearing in `schedule.json` exists in `centres.json` with a non-empty address.
+`aggregator.py` combines these lists, preserves already-started earlier-today Oakville/Burlington sessions from `dashboard/public/schedule.json` on mid-day runs, falls back to cached upcoming events for a failed city (or exits non-zero if no fallback exists / all live cities fail), sorts by `(date, start_time)`, embeds `centres.json`, and writes `schedule.json`. `tests/test_schedule_schema.py` validates both `centres.json` and `dashboard/public/schedule.json`, ensuring every centre appearing in `schedule.json` exists in `centres.json` with a non-empty address.
 
 ## Key Conventions
 
 - All fetchers are self-contained with `if __name__ == "__main__"` entry points
 - Each fetcher exposes `fetch_schedule(days=14)` returning a normalized `list[dict]` — this is what `aggregator.py` imports
-- The original `fetch_all_*_schedule()` functions in the PerfectMind fetchers remain for standalone diagnostic use
+- The `fetch_all_*_schedule()` functions in the PerfectMind fetchers remain for standalone diagnostic use
 - Date format in PerfectMind API: `'%Y%m%d'` for `OccurrenceDate`, `'%I:%M %p'` for times
+- All schedule date/time calculations use `America/Toronto` (`ZoneInfo` in Python, `Intl.DateTimeFormat` in TypeScript)
 - Console output uses `flush=True` to ensure visibility during long runs
 - Generated schedule JSON files in the repo root (`schedule.json`, `mississauga_schedule.json`, etc.) are outputs — safe to overwrite when re-running
 
@@ -128,18 +131,17 @@ npm run dev   # opens localhost:3000
 
 ### Dashboard structure & features
 - `dashboard/app/page.tsx` — Server Component that reads `dashboard/public/schedule.json` with `'use cache'` (`cacheLife('days')`) and renders `<SwimDashboardClient />`
+- `dashboard/app/lib/activities.ts` — whitespace/case-normalized Family vs Adult classification (`isFamilyActivity`, `isSensoryActivity`) + collision-free composite event keys (`withUniqueEventKeys`)
+- `dashboard/app/lib/time.ts` — `America/Toronto` date/clock helpers (`Intl.DateTimeFormat`) and Today session partitioning (`activeNow`, `startingSoon`, `upcomingLater`, `endedEarlier`)
+- `dashboard/app/components/EventCard.tsx` — session card rendering sub-facility labels, `"FULL"` / spots badges, external booking/details links, Sensory Swim badge, Open Now / Starting Soon badges, and Google Maps links
 - `dashboard/app/components/SwimDashboardClient.tsx` — interactive client view with:
-  - **Family / Adult mode toggle** — Family shows leisure/fun sessions; Adult shows fitness/lane sessions
-  - **Date tabs** — 7 days (Today, Tomorrow, + next 5 days)
+  - **Family / Adult mode toggle**
+  - **14-day date tabs** — dynamic via `schedule.days_fetched ?? 14` (clamped `1..14`) with week 1 / week 2 divider
   - **City filter chips** — All / Oakville (blue) / Burlington (emerald/green) / Mississauga (rose) / YMCA (amber)
-  - **Open Now / Starting Soon** — highlights sessions active or starting within 90 min (Today only)
-  - **Sensory Swim badge** — amber highlight on sensory swim sessions (`Sensory Swim`, `Sensory Friendly Swim`, `Drop In Snoezelen Pool Program`)
-  - **Google Maps links** — clickable centre names using addresses from `centres.json`
-
-### Activity classification (in `dashboard/app/components/SwimDashboardClient.tsx`)
-Uses explicit allowlists (`FAMILY_ACTIVITIES` and `SENSORY_ACTIVITIES`) rather than substring matching; any activity not in `FAMILY_ACTIVITIES` is treated as Adult mode.
+  - **Search & centre filter** — case-insensitive substring search across activity/centre/facility + dynamic centre dropdown with one-click `Clear filters`
+  - **Hydration-safe live Ontario clock** — `useSyncExternalStore` ticking every 60s client-side (zero SSR hydration mismatch), separating already-ended sessions into a collapsed `"Earlier today (N)"` section
 
 ### CI & Data Refresh Workflows (`.github/workflows/`)
 - **`ci.yml`** — runs on PRs and pushes to `main`: Python unit/schema tests (`pytest -v`) and dashboard checks (`npm run typecheck`, `npm run lint`, `npm test`, `npm run build`).
-- **`refresh-schedule.yml`** — runs daily at 7 AM ET (and via `workflow_dispatch`): runs `python aggregator.py`, copies output to `dashboard/public/schedule.json`, commits + pushes, and Vercel auto-redeploys (~1 min). `dashboard/public/schedule.json` is committed to the repo (NOT gitignored) so Vercel can serve it statically.
-- **`live-verify.yml`** — runs after `Refresh Schedule Data` completes, on a daily cron, or via `workflow_dispatch`: runs `pytest -m live -v --tb=short` to verify live municipal APIs and the deployed Vercel site.
+- **`refresh-schedule.yml`** — runs daily at `17 10 * * *` UTC (~5:17 AM EST / 6:17 AM EDT, and via `workflow_dispatch`): runs `python aggregator.py`, copies output to `dashboard/public/schedule.json`, validates with `pytest tests/test_schedule_schema.py -v` before committing + pushing, and Vercel auto-redeploys (~1 min). `dashboard/public/schedule.json` is committed to the repo (NOT gitignored) so Vercel can serve it statically.
+- **`live-verify.yml`** — runs after `Refresh Schedule Data` completes (90s wait for Vercel deploy), on a daily cron (`37 15 * * *`), or via `workflow_dispatch`: runs `pytest -m live -v --tb=short` to verify live municipal APIs and the deployed Vercel site.

@@ -69,11 +69,13 @@
 **Status:** Complete
 
 ### Achievements
-- **Unified data model:** All four `fetch_schedule()` functions return the same dict schema: `city, center, facility, activity, date, start_time, end_time, source`.
+- **Shared PerfectMind client (`perfectmind_fetcher.py`):** Deduplicated Oakville and Burlington pagination (`page=0` + `nextKey`), `America/Toronto` date bounds, exponential-backoff retries, whitespace normalization, deduplication, sub-facility extraction (`Facility`), and optional `spots` / `is_full` / `booking_url` metadata.
+- **Unified data model:** All four `fetch_schedule()` functions return required keys (`city, center, facility, activity, date, start_time, end_time, source`) plus optional `spots`, `is_full`, and `booking_url`.
 - **Centre directory (`centres.json`):** Stores city and street address metadata for all 22 pool centres across Oakville, Burlington, Mississauga, and YMCA Oakville (including Sixteen Mile Sports Complex) for clickable Google Maps links.
-- **Aggregator script:** `aggregator.py` imports all four fetchers, embeds `centres.json`, combines and sorts results by `(date, start_time)`, and writes `schedule.json` with metadata.
+- **Resilient aggregator (`aggregator.py`):** Combines all four sources, preserves already-started earlier-today PerfectMind sessions on mid-day refreshes, falls back to cached upcoming events on single-city API failures (exiting non-zero if no fallback exists or all live cities fail), embeds `centres.json`, sorts by `(date, start_time)`, and writes `schedule.json`.
 
 ### Artifacts
+- `perfectmind_fetcher.py`: Shared PerfectMind API client and normalizer.
 - `aggregator.py`: Main aggregation script. Run with `python aggregator.py`.
 - `centres.json`: Pool centre directory with addresses.
 - `schedule.json`: Combined output (generated, safe to overwrite).
@@ -85,17 +87,17 @@
 
 ### Achievements
 - **Next.js 16 app** in `dashboard/` with TypeScript + Tailwind CSS, deployed to Vercel
-- **Server + Client split** — `dashboard/app/page.tsx` loads `dashboard/public/schedule.json` with `'use cache'` and passes data to `dashboard/app/components/SwimDashboardClient.tsx`
-- **Family / Adult mode toggle** — uses explicit `FAMILY_ACTIVITIES` and `SENSORY_ACTIVITIES` allowlists (replaced earlier keyword matching)
-- **Date tabs** — 7 days (Today, Tomorrow, and the next 5 days)
-- **City filter chips** — All / Oakville (blue) / Burlington (emerald/green) / Mississauga (rose) / YMCA (amber)
-- **Open Now / Starting Soon section** — highlights sessions active or starting within 90 minutes (Today only)
-- **Sensory Swim badge** — amber card highlight for sensory swim sessions
-- **Google Maps links** — clickable centre names backed by `centres.json`
+- **Modular client architecture:**
+  - `dashboard/app/lib/activities.ts` — whitespace/case-normalized Family vs Adult classification (with explicit adult exclusions) and collision-free composite event keys (`withUniqueEventKeys`)
+  - `dashboard/app/lib/time.ts` — `America/Toronto` clock/date helpers and 4-way Today session partitioning (`activeNow`, `startingSoon`, `upcomingLater`, `endedEarlier`)
+  - `dashboard/app/components/EventCard.tsx` — renders sub-facility labels, `"FULL"` / remaining spots badges, external booking/details links, Sensory Swim badge, Open Now / Starting Soon badges, and Google Maps links
+  - `dashboard/app/components/SwimDashboardClient.tsx` — interactive dashboard with hydration-safe 60s live Ontario clock (`useSyncExternalStore`) and collapsed `"Earlier today"` disclosure for ended sessions
+- **14-day date tabs** — dynamic via `schedule.days_fetched` (up to 14 days, with week 1 / week 2 divider)
+- **City, centre & search filtering** — city filter chips (Oakville blue, Burlington emerald, Mississauga rose, YMCA amber), dynamic community-centre dropdown, quick search input, live session count, and one-click `Clear filters`
 - **Static data serving** — `dashboard/public/schedule.json` committed to repo and refreshed daily by GitHub Actions
 
 ### Artifacts
-- `dashboard/` — Next.js app (source + `node_modules` excluded from git)
+- `dashboard/` — Next.js app (`node_modules` excluded from git)
 - `dashboard/public/schedule.json` — static data file, committed and refreshed daily by Actions
 - Vercel project: `toms-projects-6a9e29da/dashboard`, root directory set to `dashboard/`
 
@@ -105,11 +107,14 @@
 **Status:** Active
 
 ### Test Commands
-- **Python offline unit & schema tests:** `pytest -v` (validates fetchers, aggregator, `centres.json`, and ensures every centre in `dashboard/public/schedule.json` exists in `centres.json` with a non-empty address)
-- **Live municipal API & Vercel deployment tests:** `pytest -m live -v`
-- **Dashboard checks:** `cd dashboard && npm run typecheck && npm run lint && npm test && npm run build`
+- **Python offline unit & schema tests:** `pytest -v` (41 tests covering `perfectmind_fetcher.py`, all four fetchers, `aggregator.py`, `centres.json`, and `dashboard/public/schedule.json` contract + missing-centre validation)
+- **Live municipal API & Vercel deployment tests:** `pytest -m live -v` (5 live checks)
+- **Dashboard checks:** `cd dashboard && npm run typecheck && npm run lint && npm test && npm run build` (45 Vitest tests across `activities.test.ts`, `time.test.ts`, `EventCard.test.tsx`, `SwimDashboardClient.test.tsx`)
 
 ### GitHub Actions Workflows
-- `.github/workflows/ci.yml` — runs Python (`pytest -v`) and dashboard (`typecheck`, `lint`, `test`, `build`) checks on PRs and pushes to `main`
-- `.github/workflows/refresh-schedule.yml` — daily 7 AM ET schedule refresh committing `dashboard/public/schedule.json`
-- `.github/workflows/live-verify.yml` — post-refresh and daily live verification against municipal APIs and the deployed Vercel site
+- `.github/workflows/ci.yml` — runs Python (`pytest -v`) and dashboard (`typecheck`, `lint`, `test`, `build`) checks on PRs and pushes to `main` (Node 24-compatible `v7` actions)
+- `.github/workflows/refresh-schedule.yml` — runs daily at `17 10 * * *` UTC (~5:17 AM EST / 6:17 AM EDT), validates `dashboard/public/schedule.json` with `pytest tests/test_schedule_schema.py -v` before committing
+- `.github/workflows/live-verify.yml` — post-refresh (`workflow_run`, after 90s Vercel deploy wait) and daily live verification against municipal APIs and the deployed Vercel site
+
+### Open Items
+- **Issue #15:** YMCA Oakville holiday closures & static schedule overrides (requires manual verification against YMCA Oakville's published schedule/PDF).
