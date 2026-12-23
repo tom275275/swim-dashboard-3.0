@@ -1,46 +1,57 @@
 'use client'
 
-import { useState } from 'react'
-import { MapPin, Clock, Droplets, Sparkles, AlertCircle, CalendarX2 } from 'lucide-react'
+import { useState, useSyncExternalStore } from 'react'
+import {
+  MapPin,
+  Clock,
+  Droplets,
+  Sparkles,
+  AlertCircle,
+  CalendarX2,
+  ChevronDown,
+  ChevronRight,
+} from 'lucide-react'
 import type { Schedule, SwimEvent } from '../page'
+import {
+  isFamilyActivity,
+  isSensoryActivity,
+  normalizeActivityName,
+  withUniqueEventKeys,
+} from '../lib/activities'
+import {
+  formatDateTab,
+  formatTime,
+  formatUpdatedAt,
+  getNextTorontoDays,
+  getTorontoClockSnapshot,
+  getTorontoDateString,
+  parseTorontoClockSnapshot,
+  partitionSessionsForDay,
+} from '../lib/time'
 
-// ── Activity classification ────────────────────────────────────────────────────
-// Explicit lists reviewed and confirmed 2026-02-18.
-// Any activity not in FAMILY_ACTIVITIES is treated as adult.
+// ── Live Ontario clock store (hydration-safe) ─────────────────────────────────
 
-const FAMILY_ACTIVITIES = new Set([
-  'Combo Swim',
-  'Combo Swim (slide closed)',
-  'Drop In Snoezelen Pool Program',
-  'Family Swim',
-  'Free Fun Swim: Caribbean Vibes',
-  'Fun & Lane Swim For Women & Girls',
-  'Fun Swim',
-  'Fun Swim For Women and Girls',
-  'Fun Swim For Women and Girls - Therapeutic Pool',
-  'Fun Swim with Lane For Men and Boys',
-  'Fun Swim with Lane For Women and Girls',
-  'Lane & Fun Swim',
-  'Leisure Swim',
-  'Leisure Swim (leisure pool only)',
-  'Leisure Swim - Leisure Pool Only',
-  'Parent & Tot Swim',
-  'Sensory Friendly Swim',
-  'Sensory Swim',
-])
+const CLOCK_TICK_INTERVAL_MS = 60_000
 
-const SENSORY_ACTIVITIES = new Set([
-  'Sensory Swim',
-  'Sensory Friendly Swim',
-  'Drop In Snoezelen Pool Program',
-])
-
-function isFamilyActivity(activity: string): boolean {
-  return FAMILY_ACTIVITIES.has(activity)
+function subscribeToMinuteClock(onStoreChange: () => void): () => void {
+  const id = setInterval(onStoreChange, CLOCK_TICK_INTERVAL_MS)
+  return () => clearInterval(id)
 }
 
-function isSensoryActivity(activity: string): boolean {
-  return SENSORY_ACTIVITIES.has(activity)
+function getClientClockSnapshot(): string {
+  return getTorontoClockSnapshot()
+}
+
+function getServerClockSnapshot(): null {
+  return null
+}
+
+function getFallbackTorontoDate(schedule: Schedule): string {
+  const generatedDate = new Date(schedule.generated_at)
+  if (!Number.isNaN(generatedDate.getTime())) {
+    return getTorontoDateString(generatedDate)
+  }
+  return schedule.events[0]?.date ?? '1970-01-01'
 }
 
 // ── City styling ──────────────────────────────────────────────────────────────
@@ -69,74 +80,28 @@ const DEFAULT_STYLE = {
   border: 'border-l-slate-400',
 }
 
-// ── Time helpers ──────────────────────────────────────────────────────────────
-
-function formatTime(t: string): string {
-  const [h, m] = t.split(':').map(Number)
-  const period = h >= 12 ? 'PM' : 'AM'
-  const hour = h % 12 || 12
-  return `${hour}:${m.toString().padStart(2, '0')} ${period}`
-}
-
-function toMinutes(t: string): number {
-  const [h, m] = t.split(':').map(Number)
-  return h * 60 + m
-}
-
-function getNowMinutes(): number {
-  const now = new Date()
-  return now.getHours() * 60 + now.getMinutes()
-}
-
-// Returns YYYY-MM-DD using local time (not UTC)
-function getLocalDateString(d: Date = new Date()): string {
-  const year = d.getFullYear()
-  const month = String(d.getMonth() + 1).padStart(2, '0')
-  const day = String(d.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
-
-function getNextDays(n: number): string[] {
-  return Array.from({ length: n }, (_, i) => {
-    const d = new Date()
-    d.setDate(d.getDate() + i)
-    return getLocalDateString(d)
-  })
-}
-
-function formatDateTab(dateStr: string, todayStr: string): string {
-  const [year, month, day] = dateStr.split('-').map(Number)
-  const d = new Date(year, month - 1, day)
-  if (dateStr === todayStr) return 'Today'
-  const tomorrow = new Date()
-  tomorrow.setDate(tomorrow.getDate() + 1)
-  if (dateStr === getLocalDateString(tomorrow)) return 'Tomorrow'
-  return d.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' })
-}
-
-function isActiveNow(event: SwimEvent, todayStr: string, nowMin: number): boolean {
-  if (event.date !== todayStr) return false
-  const start = toMinutes(event.start_time)
-  const end = toMinutes(event.end_time)
-  return nowMin >= start && nowMin < end
-}
-
-function isStartingSoon(event: SwimEvent, todayStr: string, nowMin: number): boolean {
-  if (event.date !== todayStr) return false
-  const start = toMinutes(event.start_time)
-  return start > nowMin && start - nowMin <= 90
-}
-
 // ── Event card ────────────────────────────────────────────────────────────────
 
-function EventCard({ event, highlight, address }: { event: SwimEvent; highlight?: 'now' | 'soon'; address?: string }) {
+function EventCard({
+  event,
+  highlight,
+  muted,
+  address,
+}: {
+  event: SwimEvent
+  highlight?: 'now' | 'soon'
+  muted?: boolean
+  address?: string
+}) {
   const style = CITY_STYLES[event.city] ?? DEFAULT_STYLE
   const sensory = isSensoryActivity(event.activity)
+  const displayActivity = normalizeActivityName(event.activity)
 
   return (
     <div
       className={[
-        'rounded-xl border border-l-[6px] p-4 shadow-sm hover:shadow-md transition-shadow bg-white',
+        'rounded-xl border border-l-[6px] p-4 shadow-sm hover:shadow-md transition-shadow',
+        muted ? 'bg-slate-50/80' : 'bg-white',
         style.border,
         sensory ? 'ring-2 ring-amber-300 bg-amber-50/50' : '',
       ]
@@ -153,7 +118,7 @@ function EventCard({ event, highlight, address }: { event: SwimEvent; highlight?
 
       {/* Activity name */}
       <div className="font-semibold text-slate-900 text-base leading-tight mb-2">
-        {event.activity}
+        {displayActivity}
       </div>
 
       {/* Center name */}
@@ -208,12 +173,23 @@ const CITIES = ['All', 'Oakville', 'Burlington', 'Mississauga', 'YMCA']
 // ── Main client component ─────────────────────────────────────────────────────
 
 export default function SwimDashboardClient({ schedule }: { schedule: Schedule }) {
-  const todayStr = getLocalDateString()
-  const dates = getNextDays(7)
+  const clockSnapshot = useSyncExternalStore(
+    subscribeToMinuteClock,
+    getClientClockSnapshot,
+    getServerClockSnapshot,
+  )
+  const liveClock = parseTorontoClockSnapshot(clockSnapshot)
+  const todayStr = liveClock?.todayStr ?? getFallbackTorontoDate(schedule)
+  const nowMin = liveClock?.nowMin ?? null
+  const dates = getNextTorontoDays(7, todayStr)
 
   const [mode, setMode] = useState<'family' | 'adult'>('family')
-  const [selectedDate, setSelectedDate] = useState(todayStr)
+  const [userSelectedDate, setUserSelectedDate] = useState<string | null>(null)
   const [selectedCity, setSelectedCity] = useState<string>('All')
+  const [showEarlier, setShowEarlier] = useState(false)
+
+  const selectedDate =
+    userSelectedDate && dates.includes(userSelectedDate) ? userSelectedDate : todayStr
 
   // Filter events by date, city, and mode
   const filteredEvents = schedule.events
@@ -224,20 +200,23 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
     })
     .sort((a, b) => a.start_time.localeCompare(b.start_time))
 
-  // Partition into active/soon vs later (only relevant for Today)
-  const nowMin = getNowMinutes()
-  const isToday = selectedDate === todayStr
+  const keyedEvents = withUniqueEventKeys(filteredEvents)
 
-  const activeNow = isToday ? filteredEvents.filter((e) => isActiveNow(e, todayStr, nowMin)) : []
-  const startingSoon = isToday ? filteredEvents.filter((e) => isStartingSoon(e, todayStr, nowMin)) : []
-  const laterEvents = filteredEvents.filter(
-    (e) => !isActiveNow(e, todayStr, nowMin) && !isStartingSoon(e, todayStr, nowMin)
+  // Partition into active/soon, upcoming later, and ended earlier (only on Today once client clock is active)
+  const isToday = selectedDate === todayStr
+  const { activeNow, startingSoon, upcomingLater, endedEarlier } = partitionSessionsForDay(
+    keyedEvents,
+    (item) => item.event,
+    selectedDate,
+    todayStr,
+    nowMin,
   )
+
   const hasHighlighted = activeNow.length > 0 || startingSoon.length > 0
+  const hasUpcoming = hasHighlighted || upcomingLater.length > 0
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6">
-
       {/* Header */}
       <div className="flex items-center justify-between mb-5">
         <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900">
@@ -248,7 +227,10 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
         {/* Mode toggle */}
         <div className="bg-slate-100/80 p-1 rounded-xl flex items-center">
           <button
-            onClick={() => setMode('family')}
+            onClick={() => {
+              setMode('family')
+              setShowEarlier(false)
+            }}
             className={`px-4 py-1.5 text-sm font-medium rounded-lg transition-all ${
               mode === 'family'
                 ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-900/5'
@@ -258,7 +240,10 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
             Family
           </button>
           <button
-            onClick={() => setMode('adult')}
+            onClick={() => {
+              setMode('adult')
+              setShowEarlier(false)
+            }}
             className={`px-4 py-1.5 text-sm font-medium rounded-lg transition-all ${
               mode === 'adult'
                 ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-900/5'
@@ -275,7 +260,10 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
         {dates.map((date) => (
           <button
             key={date}
-            onClick={() => setSelectedDate(date)}
+            onClick={() => {
+              setUserSelectedDate(date === todayStr ? null : date)
+              setShowEarlier(false)
+            }}
             className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
               selectedDate === date
                 ? 'bg-slate-900 text-white shadow-sm'
@@ -312,10 +300,7 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
 
       {/* Data freshness */}
       <p className="text-xs text-gray-400 mb-5">
-        Updated {new Date(schedule.generated_at).toLocaleDateString('en-CA', {
-          month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
-          timeZone: 'America/Toronto'
-        })}
+        Updated {formatUpdatedAt(schedule.generated_at)}
       </p>
 
       {/* Content */}
@@ -334,27 +319,82 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
                 🟡 Open Now / Starting Soon
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {activeNow.map((e) => (
-                  <EventCard key={`${e.date}-${e.center}-${e.start_time}`} event={e} highlight="now" address={schedule.centres?.[e.center]?.address} />
+                {activeNow.map(({ key, event }) => (
+                  <EventCard
+                    key={key}
+                    event={event}
+                    highlight="now"
+                    address={schedule.centres?.[event.center]?.address}
+                  />
                 ))}
-                {startingSoon.map((e) => (
-                  <EventCard key={`${e.date}-${e.center}-${e.start_time}`} event={e} highlight="soon" address={schedule.centres?.[e.center]?.address} />
+                {startingSoon.map(({ key, event }) => (
+                  <EventCard
+                    key={key}
+                    event={event}
+                    highlight="soon"
+                    address={schedule.centres?.[event.center]?.address}
+                  />
                 ))}
               </div>
             </section>
           )}
 
-          {/* All other sessions */}
-          {laterEvents.length > 0 && (
+          {/* Upcoming / all sessions */}
+          {upcomingLater.length > 0 && (
             <section>
               <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">
                 {isToday && hasHighlighted ? 'Later today' : 'Sessions'}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {laterEvents.map((e) => (
-                  <EventCard key={`${e.date}-${e.center}-${e.start_time}`} event={e} address={schedule.centres?.[e.center]?.address} />
+                {upcomingLater.map(({ key, event }) => (
+                  <EventCard
+                    key={key}
+                    event={event}
+                    address={schedule.centres?.[event.center]?.address}
+                  />
                 ))}
               </div>
+            </section>
+          )}
+
+          {/* All sessions for today have ended */}
+          {isToday && !hasUpcoming && endedEarlier.length > 0 && (
+            <div className="text-center py-8 text-slate-400">
+              <p className="font-medium text-slate-500">No remaining {mode} swims today</p>
+              <p className="text-sm mt-1">
+                All sessions for today have ended. Try another date or expand Earlier today below.
+              </p>
+            </div>
+          )}
+
+          {/* Ended earlier today (collapsed by default) */}
+          {isToday && endedEarlier.length > 0 && (
+            <section className="mt-6">
+              <button
+                type="button"
+                aria-expanded={showEarlier}
+                onClick={() => setShowEarlier((prev) => !prev)}
+                className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-slate-600 transition-colors mb-3"
+              >
+                {showEarlier ? (
+                  <ChevronDown className="w-4 h-4" />
+                ) : (
+                  <ChevronRight className="w-4 h-4" />
+                )}
+                Earlier today ({endedEarlier.length})
+              </button>
+              {showEarlier && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 opacity-75">
+                  {endedEarlier.map(({ key, event }) => (
+                    <EventCard
+                      key={key}
+                      event={event}
+                      muted
+                      address={schedule.centres?.[event.center]?.address}
+                    />
+                  ))}
+                </div>
+              )}
             </section>
           )}
         </>
