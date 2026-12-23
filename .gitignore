@@ -9,6 +9,8 @@ mississauga_schedule.json
 # Python cache
 __pycache__/
 *.pyc
+.pytest_cache/
+.venv/
 
 # Claude Code and MCP runtime files
 .claude/

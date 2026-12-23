@@ -1,0 +1,48 @@
+name: Live Deployment Verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: 'Dashboard URL to verify'
+        required: false
+        default: 'https://dashboard-red-two-63.vercel.app'
+  workflow_run:
+    workflows: ['Refresh Schedule Data']
+    types: [completed]
+  schedule:
+    # Daily check at 15:37 UTC (~10:37 AM EST / 11:37 AM EDT)
+    - cron: '37 15 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  live-verify:
+    name: Verify Live Site & Municipal APIs
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - name: Wait for Vercel redeploy after schedule refresh
+        if: ${{ github.event_name == 'workflow_run' }}
+        run: sleep 90
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run live API & deployment verification tests
+        env:
+          LIVE_SITE_URL: ${{ inputs.site_url || 'https://dashboard-red-two-63.vercel.app' }}
+        run: pytest -m live -v --tb=short
