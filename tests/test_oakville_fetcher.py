@@ -151,7 +151,9 @@ def test_fetch_schedule_normalizes_strips_address_and_whitespace_and_deduplicate
             "FormattedStartTime": "8:55 AM",
             "FormattedEndTime": "9:55 AM",
             "Location": "Oakville Trafalgar Community Centre-325 Reynolds",
+            "Facility": "Leisure Pool",
             "EventName": "Leisure Swim",
+            "Spots": "16 spot(s) left",
         },
         {
             "OccurrenceDate": "20261224",
@@ -159,6 +161,7 @@ def test_fetch_schedule_normalizes_strips_address_and_whitespace_and_deduplicate
             "FormattedEndTime": "3:00 PM",
             "Location": " Sixteen Mile Sports Complex ",
             "EventName": "Combo Swim ",
+            "Spots": "Full",
         },
         # Duplicate of Combo Swim with clean string
         {
@@ -167,6 +170,7 @@ def test_fetch_schedule_normalizes_strips_address_and_whitespace_and_deduplicate
             "FormattedEndTime": "3:00 PM",
             "Location": "Sixteen Mile Sports Complex",
             "EventName": "Combo Swim",
+            "Spots": "Full",
         },
         # Out of 14-day window
         {
@@ -174,6 +178,7 @@ def test_fetch_schedule_normalizes_strips_address_and_whitespace_and_deduplicate
             "FormattedStartTime": "1:30 PM",
             "FormattedEndTime": "3:00 PM",
             "Location": "White Oaks Pool",
+            "Facility": "Pool",
             "EventName": "Length Swim",
         },
         {
@@ -181,6 +186,7 @@ def test_fetch_schedule_normalizes_strips_address_and_whitespace_and_deduplicate
             "FormattedStartTime": "10:00 AM",
             "FormattedEndTime": "11:00 AM",
             "Location": "White Oaks Pool",
+            "Facility": "Pool",
             "EventName": "Length Swim",
         },
     ]
@@ -196,12 +202,14 @@ def test_fetch_schedule_normalizes_strips_address_and_whitespace_and_deduplicate
     assert events[0] == {
         "city": "Oakville",
         "center": "Oakville Trafalgar Community Centre",
-        "facility": "Oakville Trafalgar Community Centre-325 Reynolds",
+        "facility": "Leisure Pool",
         "activity": "Leisure Swim",
         "date": "2026-12-24",
         "start_time": "08:55",
         "end_time": "09:55",
         "source": "perfectmind",
+        "spots": "16 spot(s) left",
+        "booking_url": oakville_fetcher.BOOKING_URL,
     }
     assert events[1] == {
         "city": "Oakville",
@@ -212,4 +220,7 @@ def test_fetch_schedule_normalizes_strips_address_and_whitespace_and_deduplicate
         "start_time": "13:30",
         "end_time": "15:00",
         "source": "perfectmind",
+        "spots": "Full",
+        "is_full": True,
+        "booking_url": oakville_fetcher.BOOKING_URL,
     }

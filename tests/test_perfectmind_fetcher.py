@@ -343,7 +343,7 @@ def test_normalize_classes_filters_bounds_strips_whitespace_and_deduplicates():
         {
             "city": "Oakville",
             "center": "Oakville Trafalgar Community Centre",
-            "facility": "Oakville Trafalgar Community Centre-325 Reynolds",
+            "facility": "Oakville Trafalgar Community Centre",
             "activity": "Combo Swim",
             "date": "2026-12-23",
             "start_time": "08:55",
@@ -361,3 +361,157 @@ def test_normalize_classes_filters_bounds_strips_whitespace_and_deduplicates():
             "source": "perfectmind",
         },
     ]
+
+
+def test_normalize_classes_preserves_sub_facility_and_separates_concurrent_pools():
+    raw_classes = [
+        {
+            "OccurrenceDate": "20261223",
+            "FormattedStartTime": "6:30 PM",
+            "FormattedEndTime": "8:00 PM",
+            "Location": "Oakville Trafalgar Community Centre-325 Reynolds",
+            "Facility": " Leisure Pool ",
+            "EventName": "Leisure Swim",
+        },
+        {
+            "OccurrenceDate": "20261223",
+            "FormattedStartTime": "6:30 PM",
+            "FormattedEndTime": "8:00 PM",
+            "Location": "Oakville Trafalgar Community Centre-325 Reynolds",
+            "Facility": "Pool",
+            "EventName": "Leisure Swim",
+        },
+        {
+            "OccurrenceDate": "20261223",
+            "FormattedStartTime": "8:00 PM",
+            "FormattedEndTime": "9:00 PM",
+            "Location": "White Oaks Pool",
+            "Facility": "   ",
+            "EventName": "Length Swim",
+        },
+    ]
+
+    events = perfectmind_fetcher.normalize_classes(
+        raw_classes,
+        city="Oakville",
+        strip_address_suffix=True,
+    )
+
+    assert len(events) == 3
+    assert events[0]["center"] == "Oakville Trafalgar Community Centre"
+    assert events[0]["facility"] == "Leisure Pool"
+    assert events[1]["center"] == "Oakville Trafalgar Community Centre"
+    assert events[1]["facility"] == "Pool"
+    # Blank Facility falls back to center_name
+    assert events[2]["facility"] == "White Oaks Pool"
+
+
+def test_normalize_classes_extracts_spots_is_full_and_booking_url():
+    raw_classes = [
+        {
+            "OccurrenceDate": "20261223",
+            "FormattedStartTime": "9:00 AM",
+            "FormattedEndTime": "10:00 AM",
+            "Location": "Glen Abbey Community Centre",
+            "Facility": "Leisure Pool",
+            "EventName": "Leisure Swim",
+            "Spots": " Full ",
+        },
+        {
+            "OccurrenceDate": "20261223",
+            "FormattedStartTime": "10:00 AM",
+            "FormattedEndTime": "11:00 AM",
+            "Location": "Glen Abbey Community Centre",
+            "Facility": "Pool",
+            "EventName": "Length Swim",
+            "Spots": "0 spots left",
+        },
+        {
+            "OccurrenceDate": "20261223",
+            "FormattedStartTime": "11:00 AM",
+            "FormattedEndTime": "12:00 PM",
+            "Location": "Glen Abbey Community Centre",
+            "Facility": "Pool",
+            "EventName": "Combo Swim",
+            "Spots": "0 spot(s) left",
+        },
+        {
+            "OccurrenceDate": "20261223",
+            "FormattedStartTime": "12:00 PM",
+            "FormattedEndTime": "1:00 PM",
+            "Location": "Glen Abbey Community Centre",
+            "Facility": "Pool",
+            "EventName": "Waterfit",
+            "Spots": "10 spot(s) left",
+        },
+        {
+            "OccurrenceDate": "20261223",
+            "FormattedStartTime": "1:00 PM",
+            "FormattedEndTime": "2:00 PM",
+            "Location": "Glen Abbey Community Centre",
+            "Facility": "Pool",
+            "EventName": "Fun Swim",
+            "Spots": "20 spots left",
+        },
+        {
+            "OccurrenceDate": "20261223",
+            "FormattedStartTime": "2:00 PM",
+            "FormattedEndTime": "3:00 PM",
+            "Location": "Glen Abbey Community Centre",
+            "Facility": "Pool",
+            "EventName": "Open Swim",
+            "Spots": "   ",
+        },
+    ]
+
+    booking_url = "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=test"
+    events = perfectmind_fetcher.normalize_classes(
+        raw_classes,
+        city="Oakville",
+        booking_url=booking_url,
+    )
+
+    assert len(events) == 6
+    assert events[0]["spots"] == "Full"
+    assert events[0]["is_full"] is True
+    assert events[0]["booking_url"] == booking_url
+
+    assert events[1]["spots"] == "0 spots left"
+    assert events[1]["is_full"] is True
+
+    assert events[2]["spots"] == "0 spot(s) left"
+    assert events[2]["is_full"] is True
+
+    # "10 spot(s) left" and "20 spots left" must not falsely trigger is_full
+    assert events[3]["spots"] == "10 spot(s) left"
+    assert "is_full" not in events[3]
+
+    assert events[4]["spots"] == "20 spots left"
+    assert "is_full" not in events[4]
+
+    # Blank spots omits both spots and is_full
+    assert "spots" not in events[5]
+    assert "is_full" not in events[5]
+    assert events[5]["booking_url"] == booking_url
+
+
+def test_normalize_classes_ignores_non_https_booking_url():
+    raw_classes = [
+        {
+            "OccurrenceDate": "20261223",
+            "FormattedStartTime": "9:00 AM",
+            "FormattedEndTime": "10:00 AM",
+            "Location": "Glen Abbey Community Centre",
+            "Facility": "Pool",
+            "EventName": "Length Swim",
+        }
+    ]
+
+    events = perfectmind_fetcher.normalize_classes(
+        raw_classes,
+        city="Oakville",
+        booking_url="http://insecure.example.com/book",
+    )
+
+    assert len(events) == 1
+    assert "booking_url" not in events[0]

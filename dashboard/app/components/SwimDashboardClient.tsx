@@ -2,25 +2,15 @@
 
 import { useState, useSyncExternalStore } from 'react'
 import {
-  MapPin,
-  Clock,
   Droplets,
-  Sparkles,
-  AlertCircle,
   CalendarX2,
   ChevronDown,
   ChevronRight,
 } from 'lucide-react'
-import type { Schedule, SwimEvent } from '../page'
-import {
-  isFamilyActivity,
-  isSensoryActivity,
-  normalizeActivityName,
-  withUniqueEventKeys,
-} from '../lib/activities'
+import type { Schedule } from '../page'
+import { isFamilyActivity, withUniqueEventKeys } from '../lib/activities'
 import {
   formatDateTab,
-  formatTime,
   formatUpdatedAt,
   getNextTorontoDays,
   getTorontoClockSnapshot,
@@ -28,6 +18,7 @@ import {
   parseTorontoClockSnapshot,
   partitionSessionsForDay,
 } from '../lib/time'
+import EventCard, { CITY_STYLES, DEFAULT_STYLE } from './EventCard'
 
 // ── Live Ontario clock store (hydration-safe) ─────────────────────────────────
 
@@ -52,118 +43,6 @@ function getFallbackTorontoDate(schedule: Schedule): string {
     return getTorontoDateString(generatedDate)
   }
   return schedule.events[0]?.date ?? '1970-01-01'
-}
-
-// ── City styling ──────────────────────────────────────────────────────────────
-
-const CITY_STYLES: Record<string, { badge: string; border: string }> = {
-  Oakville: {
-    badge: 'bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-700/10',
-    border: 'border-l-blue-500',
-  },
-  Burlington: {
-    badge: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/10',
-    border: 'border-l-emerald-500',
-  },
-  Mississauga: {
-    badge: 'bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-700/10',
-    border: 'border-l-rose-500',
-  },
-  YMCA: {
-    badge: 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/10',
-    border: 'border-l-amber-500',
-  },
-}
-
-const DEFAULT_STYLE = {
-  badge: 'bg-slate-50 text-slate-700 ring-1 ring-inset ring-slate-700/10',
-  border: 'border-l-slate-400',
-}
-
-// ── Event card ────────────────────────────────────────────────────────────────
-
-function EventCard({
-  event,
-  highlight,
-  muted,
-  address,
-}: {
-  event: SwimEvent
-  highlight?: 'now' | 'soon'
-  muted?: boolean
-  address?: string
-}) {
-  const style = CITY_STYLES[event.city] ?? DEFAULT_STYLE
-  const sensory = isSensoryActivity(event.activity)
-  const displayActivity = normalizeActivityName(event.activity)
-
-  return (
-    <div
-      className={[
-        'rounded-xl border border-l-[6px] p-4 shadow-sm hover:shadow-md transition-shadow',
-        muted ? 'bg-slate-50/80' : 'bg-white',
-        style.border,
-        sensory ? 'ring-2 ring-amber-300 bg-amber-50/50' : '',
-      ]
-        .filter(Boolean)
-        .join(' ')}
-    >
-      {/* Sensory badge */}
-      {sensory && (
-        <div className="mb-3 inline-flex items-center gap-1.5 rounded-md bg-amber-100 px-2 py-1 text-[10px] font-semibold tracking-wide uppercase text-amber-800 border border-amber-200">
-          <Sparkles className="w-3 h-3" />
-          SENSORY SWIM
-        </div>
-      )}
-
-      {/* Activity name */}
-      <div className="font-semibold text-slate-900 text-base leading-tight mb-2">
-        {displayActivity}
-      </div>
-
-      {/* Center name */}
-      <div className="flex items-start gap-1.5 text-slate-600 text-sm mb-4">
-        <MapPin className="w-4 h-4 shrink-0 text-slate-400 mt-0.5" />
-        {address ? (
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${event.center}, ${address}`)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="leading-snug underline decoration-dotted decoration-slate-400 hover:text-blue-600 hover:decoration-solid visited:text-slate-400"
-          >
-            {event.center}
-          </a>
-        ) : (
-          <span className="leading-snug">{event.center}</span>
-        )}
-      </div>
-
-      {/* Bottom row: city badge + time */}
-      <div className="flex items-center justify-between gap-2 flex-wrap mt-auto pt-2 border-t border-slate-100">
-        <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${style.badge}`}>
-          {event.city}
-        </span>
-        <div className="flex items-center gap-1.5 text-sm font-medium text-slate-700">
-          <Clock className="w-4 h-4 text-slate-400" />
-          {formatTime(event.start_time)} – {formatTime(event.end_time)}
-        </div>
-      </div>
-
-      {/* Status badge */}
-      {highlight === 'now' && (
-        <div className="mt-3 text-xs font-semibold text-emerald-800 bg-emerald-100 rounded-full px-2.5 py-1 inline-flex items-center gap-1.5">
-          <div className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
-          OPEN NOW
-        </div>
-      )}
-      {highlight === 'soon' && (
-        <div className="mt-3 text-xs font-semibold text-amber-800 bg-amber-100 rounded-full px-2.5 py-1 inline-flex items-center gap-1.5">
-          <AlertCircle className="w-3.5 h-3.5" />
-          STARTING SOON
-        </div>
-      )}
-    </div>
-  )
 }
 
 // ── Cities ────────────────────────────────────────────────────────────────────

@@ -24,6 +24,10 @@ BASE_DATA = {
     "calendarId": "be3ea5f4-ef36-101d-d685-729ff55fe6b0",
     "widgetId": "9defe1d4-77c5-443d-9302-4960d6d2ee7b",
 }
+BOOKING_URL = (
+    "https://townofoakville.perfectmind.com/24974/Clients/BookMe4"
+    f"?widgetId={BASE_DATA['widgetId']}"
+)
 
 
 def fetch_all_oakville_schedule(days_to_fetch=14):
@@ -41,8 +45,9 @@ def fetch_all_oakville_schedule(days_to_fetch=14):
 def fetch_schedule(days=14):
     """Fetch Oakville swim schedule and return a normalized list of events.
 
-    Returns a list of dicts with keys:
+    Returns a list of dicts with core keys:
         city, center, facility, activity, date, start_time, end_time, source
+    plus optional metadata keys (spots, is_full, booking_url) when present.
     """
     start_date = datetime.now(TORONTO_TZ).date()
     end_date = start_date + timedelta(days=days)
@@ -53,6 +58,7 @@ def fetch_schedule(days=14):
         strip_address_suffix=True,
         start_date=start_date,
         end_date=end_date,
+        booking_url=BOOKING_URL,
     )
 
 

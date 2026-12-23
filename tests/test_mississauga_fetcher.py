@@ -209,3 +209,53 @@ def test_fetch_schedule_does_not_retry_http_404():
 
     assert mock_post.call_count == 1
     mock_sleep.assert_not_called()
+
+
+def test_fetch_schedule_captures_https_booking_url_and_ignores_invalid_urls():
+    api_payload = {
+        "body": {
+            "center_events": [
+                {
+                    "center_name": "Clarkson Community Centre",
+                    "events": [
+                        {
+                            "title": "Fun Swim",
+                            "start_time": "2026-12-23 13:00:00",
+                            "end_time": "2026-12-23 14:30:00",
+                            "facilities": [{"facility_name": "Clarkson CC Main Pool"}],
+                            "activity_detail_url": " https://anc.ca.apm.activecommunities.com/activemississauga/activity/search/detail/12345 ",
+                        },
+                        {
+                            "title": "Leisure Swim",
+                            "start_time": "2026-12-23 15:00:00",
+                            "end_time": "2026-12-23 16:00:00",
+                            "facilities": [{"facility_name": "Clarkson CC Warm Water Pool"}],
+                            "activity_detail_url": "http://insecure.example.com/12345",
+                        },
+                        {
+                            "title": "Parent & Tot Swim",
+                            "start_time": "2026-12-23 16:30:00",
+                            "end_time": "2026-12-23 17:30:00",
+                            "facilities": [{"facility_name": "Clarkson CC Warm Water Pool"}],
+                            "activity_detail_url": "   ",
+                        },
+                    ],
+                }
+            ]
+        }
+    }
+
+    with (
+        patch("mississauga_fetcher.datetime") as mock_dt,
+        patch("mississauga_fetcher.requests.post", return_value=_make_response(api_payload)),
+    ):
+        mock_dt.now.return_value = datetime(2026, 12, 23, 8, 0, tzinfo=TORONTO_TZ)
+        mock_dt.strptime.side_effect = datetime.strptime
+        events = mississauga_fetcher.fetch_schedule(days=7)
+
+    assert len(events) == 3
+    assert events[0]["booking_url"] == (
+        "https://anc.ca.apm.activecommunities.com/activemississauga/activity/search/detail/12345"
+    )
+    assert "booking_url" not in events[1]
+    assert "booking_url" not in events[2]
