@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23T14:20:28Z",
+  "generated_at": "2026-12-23T20:10:21Z",
   "days_fetched": 14,
-  "total_events": 1213,
+  "total_events": 1238,
   "centres": {
     "Aldershot Pool": {
       "city": "Burlington",
@@ -175,6 +175,17 @@
       "end_time": "09:25",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/159019"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-23",
+      "start_time": "06:30",
+      "end_time": "08:45",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Mississauga",
@@ -570,6 +581,17 @@
       "end_time": "10:30",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/162388"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-23",
+      "start_time": "09:45",
+      "end_time": "12:45",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Oakville",
@@ -1104,18 +1126,6 @@
     },
     {
       "city": "Burlington",
-      "center": "Tansley Woods Community Centre",
-      "facility": "Lap Pool",
-      "activity": "Fun Swim",
-      "date": "2026-12-23",
-      "start_time": "13:35",
-      "end_time": "15:30",
-      "source": "perfectmind",
-      "spots": "271 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
       "center": "Aldershot Pool",
       "facility": "Lap Pool",
       "activity": "Water Running",
@@ -1127,6 +1137,28 @@
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
+      "city": "Burlington",
+      "center": "Tansley Woods Community Centre",
+      "facility": "Lap Pool",
+      "activity": "Fun Swim",
+      "date": "2026-12-23",
+      "start_time": "13:35",
+      "end_time": "15:30",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-23",
+      "start_time": "13:45",
+      "end_time": "16:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
       "city": "Oakville",
       "center": "Sixteen Mile Sports Complex",
       "facility": "Pool",
@@ -1135,7 +1167,6 @@
       "start_time": "14:00",
       "end_time": "15:30",
       "source": "perfectmind",
-      "spots": "35 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -1203,7 +1234,7 @@
       "start_time": "15:15",
       "end_time": "16:45",
       "source": "perfectmind",
-      "spots": "125 spots left",
+      "spots": "95 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -1270,7 +1301,7 @@
       "start_time": "17:15",
       "end_time": "18:45",
       "source": "perfectmind",
-      "spots": "26 spots left",
+      "spots": "24 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -1282,7 +1313,7 @@
       "start_time": "17:30",
       "end_time": "20:00",
       "source": "perfectmind",
-      "spots": "21 spots left",
+      "spots": "18 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -1305,7 +1336,7 @@
       "start_time": "18:00",
       "end_time": "22:00",
       "source": "perfectmind",
-      "spots": "20 spots left",
+      "spots": "16 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -1350,7 +1381,7 @@
       "start_time": "19:00",
       "end_time": "20:30",
       "source": "perfectmind",
-      "spots": "124 spots left",
+      "spots": "123 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -1383,8 +1414,9 @@
       "activity": "Family Swim",
       "date": "2026-12-23",
       "start_time": "19:00",
-      "end_time": "20:30",
-      "source": "static"
+      "end_time": "20:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Oakville",
@@ -1395,7 +1427,7 @@
       "start_time": "19:30",
       "end_time": "21:00",
       "source": "perfectmind",
-      "spots": "179 spots left",
+      "spots": "171 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -1421,6 +1453,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/therapeutic-time/159067"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-23",
+      "start_time": "19:30",
+      "end_time": "21:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
       "city": "Mississauga",
       "center": "Clarkson Community Centre",
       "facility": "Clarkson CC Warm Water Pool",
@@ -1440,7 +1483,7 @@
       "start_time": "19:45",
       "end_time": "20:30",
       "source": "perfectmind",
-      "spots": "29 spots left",
+      "spots": "27 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -1464,7 +1507,7 @@
       "start_time": "20:00",
       "end_time": "21:30",
       "source": "perfectmind",
-      "spots": "30 spots left",
+      "spots": "28 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -1499,7 +1542,7 @@
       "start_time": "20:30",
       "end_time": "22:00",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "49 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -1511,7 +1554,7 @@
       "start_time": "20:30",
       "end_time": "22:00",
       "source": "perfectmind",
-      "spots": "47 spots left",
+      "spots": "43 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -1567,7 +1610,7 @@
       "start_time": "21:05",
       "end_time": "22:05",
       "source": "perfectmind",
-      "spots": "47 spots left",
+      "spots": "43 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -1624,7 +1667,7 @@
       "start_time": "06:00",
       "end_time": "07:30",
       "source": "perfectmind",
-      "spots": "23 spots left",
+      "spots": "21 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -1648,7 +1691,7 @@
       "start_time": "06:00",
       "end_time": "08:30",
       "source": "perfectmind",
-      "spots": "19 spots left",
+      "spots": "15 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -1740,6 +1783,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/163464"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-24",
+      "start_time": "07:15",
+      "end_time": "08:45",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/tentative/"
+    },
+    {
       "city": "Oakville",
       "center": "Iroquois Ridge Community Centre",
       "facility": "Pool",
@@ -1748,7 +1802,7 @@
       "start_time": "07:30",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "19 spots left",
+      "spots": "20 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -1828,7 +1882,7 @@
       "start_time": "08:10",
       "end_time": "08:55",
       "source": "perfectmind",
-      "spots": "5 spots left",
+      "spots": "6 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -1852,7 +1906,7 @@
       "start_time": "08:30",
       "end_time": "10:00",
       "source": "perfectmind",
-      "spots": "62 spots left",
+      "spots": "61 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -1911,7 +1965,8 @@
       "start_time": "09:00",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "19 spots left",
+      "spots": "Full",
+      "is_full": true,
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2003,7 +2058,7 @@
       "start_time": "09:30",
       "end_time": "11:25",
       "source": "perfectmind",
-      "spots": "62 spots left",
+      "spots": "54 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2029,6 +2084,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/163648"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-24",
+      "start_time": "09:45",
+      "end_time": "14:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/tentative/"
+    },
+    {
       "city": "Oakville",
       "center": "Oakville Trafalgar Community Centre",
       "facility": "Leisure Pool",
@@ -2037,7 +2103,7 @@
       "start_time": "10:00",
       "end_time": "11:00",
       "source": "perfectmind",
-      "spots": "19 spots left",
+      "spots": "15 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2049,7 +2115,8 @@
       "start_time": "10:00",
       "end_time": "11:00",
       "source": "perfectmind",
-      "spots": "2 spots left",
+      "spots": "Full",
+      "is_full": true,
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2061,7 +2128,7 @@
       "start_time": "10:00",
       "end_time": "11:55",
       "source": "perfectmind",
-      "spots": "42 spots left",
+      "spots": "44 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2118,7 +2185,7 @@
       "start_time": "10:30",
       "end_time": "12:00",
       "source": "perfectmind",
-      "spots": "111 spots left",
+      "spots": "106 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2187,7 +2254,7 @@
       "start_time": "11:00",
       "end_time": "12:00",
       "source": "perfectmind",
-      "spots": "24 spots left",
+      "spots": "23 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2235,7 +2302,7 @@
       "start_time": "12:00",
       "end_time": "13:30",
       "source": "perfectmind",
-      "spots": "30 spots left",
+      "spots": "28 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2259,28 +2326,8 @@
       "start_time": "12:30",
       "end_time": "14:30",
       "source": "perfectmind",
-      "spots": "18 spots left",
+      "spots": "14 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "YMCA",
-      "center": "YMCA Oakville",
-      "facility": "Leisure Pool",
-      "activity": "Family Swim",
-      "date": "2026-12-24",
-      "start_time": "16:00",
-      "end_time": "20:30",
-      "source": "static"
-    },
-    {
-      "city": "YMCA",
-      "center": "YMCA Oakville",
-      "facility": "Leisure Pool",
-      "activity": "Family Swim",
-      "date": "2026-12-25",
-      "start_time": "19:00",
-      "end_time": "20:30",
-      "source": "static"
     },
     {
       "city": "Burlington",
@@ -2291,7 +2338,7 @@
       "start_time": "08:30",
       "end_time": "09:15",
       "source": "perfectmind",
-      "spots": "18 spots left",
+      "spots": "17 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2315,7 +2362,7 @@
       "start_time": "09:30",
       "end_time": "11:25",
       "source": "perfectmind",
-      "spots": "13 spots left",
+      "spots": "12 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2351,30 +2398,8 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "22 spots left",
+      "spots": "19 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "YMCA",
-      "center": "YMCA Oakville",
-      "facility": "Leisure Pool",
-      "activity": "Family Swim",
-      "date": "2026-12-26",
-      "start_time": "12:15",
-      "end_time": "15:00",
-      "source": "static"
-    },
-    {
-      "city": "Oakville",
-      "center": "White Oaks Pool",
-      "facility": "Pool",
-      "activity": "Length Swim (1-Lane Only)",
-      "date": "2026-12-26",
-      "start_time": "18:00",
-      "end_time": "19:30",
-      "source": "perfectmind",
-      "spots": "6 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
       "city": "Burlington",
@@ -2385,7 +2410,7 @@
       "start_time": "06:00",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "21 spots left",
+      "spots": "20 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2397,7 +2422,7 @@
       "start_time": "06:45",
       "end_time": "08:25",
       "source": "perfectmind",
-      "spots": "26 spots left",
+      "spots": "25 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2431,7 +2456,7 @@
       "start_time": "07:15",
       "end_time": "08:45",
       "source": "perfectmind",
-      "spots": "47 spots left",
+      "spots": "46 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2443,7 +2468,7 @@
       "start_time": "07:30",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "76 spots left",
+      "spots": "75 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2488,7 +2513,7 @@
       "start_time": "08:00",
       "end_time": "09:30",
       "source": "perfectmind",
-      "spots": "44 spots left",
+      "spots": "43 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2514,6 +2539,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/164252"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-27",
+      "start_time": "08:00",
+      "end_time": "16:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
       "city": "Mississauga",
       "center": "Carmen Corbasson Community Centre",
       "facility": "Carmen Corbasson CC Main & Therap. Pool",
@@ -2533,7 +2569,7 @@
       "start_time": "09:00",
       "end_time": "11:15",
       "source": "perfectmind",
-      "spots": "47 spots left",
+      "spots": "44 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2544,7 +2580,8 @@
       "date": "2026-12-27",
       "start_time": "09:00",
       "end_time": "15:00",
-      "source": "static"
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Burlington",
@@ -2567,7 +2604,7 @@
       "start_time": "09:05",
       "end_time": "09:55",
       "source": "perfectmind",
-      "spots": "24 spots left",
+      "spots": "23 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2789,7 +2826,7 @@
       "start_time": "12:30",
       "end_time": "14:00",
       "source": "perfectmind",
-      "spots": "42 spots left",
+      "spots": "41 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2962,7 +2999,7 @@
       "start_time": "14:00",
       "end_time": "15:30",
       "source": "perfectmind",
-      "spots": "120 spots left",
+      "spots": "119 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3172,7 +3209,7 @@
       "start_time": "06:00",
       "end_time": "07:30",
       "source": "perfectmind",
-      "spots": "48 spots left",
+      "spots": "47 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3196,7 +3233,7 @@
       "start_time": "06:00",
       "end_time": "08:30",
       "source": "perfectmind",
-      "spots": "27 spots left",
+      "spots": "26 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3255,6 +3292,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/159019"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-28",
+      "start_time": "06:30",
+      "end_time": "08:45",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
       "city": "Burlington",
       "center": "Angela Coughlan Pool",
       "facility": "Lap Pool",
@@ -3263,7 +3311,7 @@
       "start_time": "07:05",
       "end_time": "08:30",
       "source": "perfectmind",
-      "spots": "30 spots left",
+      "spots": "29 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3297,7 +3345,7 @@
       "start_time": "07:30",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "49 spots left",
+      "spots": "48 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3415,7 +3463,7 @@
       "start_time": "09:00",
       "end_time": "14:30",
       "source": "perfectmind",
-      "spots": "23 spots left",
+      "spots": "14 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3451,7 +3499,7 @@
       "start_time": "09:00",
       "end_time": "10:00",
       "source": "perfectmind",
-      "spots": "20 spots left",
+      "spots": "18 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3571,6 +3619,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/parent-tot-swim/159052"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-28",
+      "start_time": "09:45",
+      "end_time": "16:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
       "city": "Oakville",
       "center": "Oakville Trafalgar Community Centre",
       "facility": "Leisure Pool",
@@ -3673,7 +3732,7 @@
       "start_time": "10:30",
       "end_time": "12:00",
       "source": "perfectmind",
-      "spots": "94 spots left",
+      "spots": "93 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3846,7 +3905,7 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "40 spots left",
+      "spots": "39 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4155,7 +4214,7 @@
       "start_time": "13:15",
       "end_time": "14:30",
       "source": "perfectmind",
-      "spots": "49 spots left",
+      "spots": "47 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4191,7 +4250,7 @@
       "start_time": "14:00",
       "end_time": "15:30",
       "source": "perfectmind",
-      "spots": "148 spots left",
+      "spots": "145 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4347,8 +4406,9 @@
       "activity": "Family Swim",
       "date": "2026-12-28",
       "start_time": "19:00",
-      "end_time": "20:30",
-      "source": "static"
+      "end_time": "20:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Burlington",
@@ -4430,6 +4490,17 @@
       "end_time": "20:30",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/166651"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-28",
+      "start_time": "19:30",
+      "end_time": "21:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Burlington",
@@ -4645,7 +4716,7 @@
       "start_time": "05:30",
       "end_time": "08:30",
       "source": "perfectmind",
-      "spots": "29 spots left",
+      "spots": "28 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -4657,7 +4728,7 @@
       "start_time": "06:00",
       "end_time": "07:30",
       "source": "perfectmind",
-      "spots": "39 spots left",
+      "spots": "38 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4772,7 +4843,7 @@
       "start_time": "07:30",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "48 spots left",
+      "spots": "47 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4786,6 +4857,17 @@
       "source": "perfectmind",
       "spots": "20 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-29",
+      "start_time": "07:30",
+      "end_time": "08:45",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Mississauga",
@@ -4973,7 +5055,7 @@
       "start_time": "09:00",
       "end_time": "10:00",
       "source": "perfectmind",
-      "spots": "22 spots left",
+      "spots": "19 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -5102,6 +5184,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/159023"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-29",
+      "start_time": "09:45",
+      "end_time": "16:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
       "city": "Oakville",
       "center": "Oakville Trafalgar Community Centre",
       "facility": "Leisure Pool",
@@ -5214,7 +5307,7 @@
       "start_time": "10:05",
       "end_time": "10:50",
       "source": "perfectmind",
-      "spots": "17 spots left",
+      "spots": "16 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -5226,7 +5319,7 @@
       "start_time": "10:30",
       "end_time": "12:00",
       "source": "perfectmind",
-      "spots": "147 spots left",
+      "spots": "146 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -5366,7 +5459,7 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "47 spots left",
+      "spots": "45 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -5378,7 +5471,7 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "19 spots left",
+      "spots": "18 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -5665,7 +5758,7 @@
       "start_time": "15:15",
       "end_time": "16:45",
       "source": "perfectmind",
-      "spots": "49 spots left",
+      "spots": "48 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -5675,8 +5768,20 @@
       "activity": "Family Swim",
       "date": "2026-12-29",
       "start_time": "16:00",
-      "end_time": "20:30",
-      "source": "static"
+      "end_time": "20:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-29",
+      "start_time": "16:00",
+      "end_time": "19:30",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Oakville",
@@ -5768,7 +5873,7 @@
       "start_time": "18:45",
       "end_time": "19:45",
       "source": "perfectmind",
-      "spots": "26 spots left",
+      "spots": "25 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -5851,6 +5956,17 @@
       "end_time": "21:00",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/fun-swim/164260"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-29",
+      "start_time": "19:45",
+      "end_time": "21:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Oakville",
@@ -6032,7 +6148,7 @@
       "start_time": "05:30",
       "end_time": "08:10",
       "source": "perfectmind",
-      "spots": "29 spots left",
+      "spots": "27 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6056,7 +6172,7 @@
       "start_time": "06:00",
       "end_time": "07:30",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "47 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6117,6 +6233,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/159019"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-30",
+      "start_time": "06:30",
+      "end_time": "08:45",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
       "city": "Mississauga",
       "center": "Carmen Corbasson Community Centre",
       "facility": "Carmen Corbasson CC Main & Therap. Pool",
@@ -6147,7 +6274,7 @@
       "start_time": "07:05",
       "end_time": "08:30",
       "source": "perfectmind",
-      "spots": "30 spots left",
+      "spots": "29 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6181,7 +6308,7 @@
       "start_time": "07:30",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "49 spots left",
+      "spots": "46 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6205,7 +6332,7 @@
       "start_time": "07:35",
       "end_time": "09:05",
       "source": "perfectmind",
-      "spots": "40 spots left",
+      "spots": "39 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6239,7 +6366,7 @@
       "start_time": "08:15",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "23 spots left",
+      "spots": "22 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6311,7 +6438,7 @@
       "start_time": "09:00",
       "end_time": "09:45",
       "source": "perfectmind",
-      "spots": "18 spots left",
+      "spots": "13 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6368,7 +6495,7 @@
       "start_time": "09:10",
       "end_time": "09:55",
       "source": "perfectmind",
-      "spots": "29 spots left",
+      "spots": "28 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6380,7 +6507,7 @@
       "start_time": "09:10",
       "end_time": "09:55",
       "source": "perfectmind",
-      "spots": "20 spots left",
+      "spots": "19 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6416,7 +6543,7 @@
       "start_time": "09:30",
       "end_time": "10:30",
       "source": "perfectmind",
-      "spots": "28 spots left",
+      "spots": "27 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6454,6 +6581,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/162388"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-30",
+      "start_time": "09:45",
+      "end_time": "12:45",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
       "city": "Oakville",
       "center": "Iroquois Ridge Community Centre",
       "facility": "Pool",
@@ -6486,7 +6624,7 @@
       "start_time": "10:00",
       "end_time": "11:00",
       "source": "perfectmind",
-      "spots": "20 spots left",
+      "spots": "19 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6510,7 +6648,7 @@
       "start_time": "10:00",
       "end_time": "11:55",
       "source": "perfectmind",
-      "spots": "73 spots left",
+      "spots": "71 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6567,7 +6705,7 @@
       "start_time": "10:05",
       "end_time": "10:50",
       "source": "perfectmind",
-      "spots": "12 spots left",
+      "spots": "5 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6579,7 +6717,7 @@
       "start_time": "10:30",
       "end_time": "12:00",
       "source": "perfectmind",
-      "spots": "95 spots left",
+      "spots": "94 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6696,7 +6834,7 @@
       "start_time": "11:00",
       "end_time": "12:00",
       "source": "perfectmind",
-      "spots": "25 spots left",
+      "spots": "24 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6742,7 +6880,7 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "47 spots left",
+      "spots": "42 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6833,6 +6971,7 @@
       "start_time": "12:00",
       "end_time": "13:30",
       "source": "perfectmind",
+      "spots": "30 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6844,6 +6983,7 @@
       "start_time": "12:00",
       "end_time": "13:00",
       "source": "perfectmind",
+      "spots": "24 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6855,6 +6995,7 @@
       "start_time": "12:00",
       "end_time": "13:30",
       "source": "perfectmind",
+      "spots": "30 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -7025,6 +7166,7 @@
       "start_time": "13:35",
       "end_time": "15:30",
       "source": "perfectmind",
+      "spots": "305 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -7036,7 +7178,19 @@
       "start_time": "13:35",
       "end_time": "14:45",
       "source": "perfectmind",
+      "spots": "25 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-30",
+      "start_time": "13:45",
+      "end_time": "16:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Oakville",
@@ -7059,7 +7213,7 @@
       "start_time": "14:00",
       "end_time": "15:30",
       "source": "perfectmind",
-      "spots": "40 spots left",
+      "spots": "39 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7071,6 +7225,7 @@
       "start_time": "14:00",
       "end_time": "14:45",
       "source": "perfectmind",
+      "spots": "29 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -7247,8 +7402,9 @@
       "activity": "Family Swim",
       "date": "2026-12-30",
       "start_time": "19:00",
-      "end_time": "20:30",
-      "source": "static"
+      "end_time": "20:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Oakville",
@@ -7283,6 +7439,17 @@
       "end_time": "20:30",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/therapeutic-time/159067"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-30",
+      "start_time": "19:30",
+      "end_time": "21:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Mississauga",
@@ -7498,7 +7665,7 @@
       "start_time": "06:00",
       "end_time": "07:30",
       "source": "perfectmind",
-      "spots": "40 spots left",
+      "spots": "39 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7612,6 +7779,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/163464"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-31",
+      "start_time": "07:15",
+      "end_time": "08:45",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/tentative/"
+    },
+    {
       "city": "Oakville",
       "center": "Iroquois Ridge Community Centre",
       "facility": "Pool",
@@ -7620,7 +7798,7 @@
       "start_time": "07:30",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "47 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7743,7 +7921,7 @@
       "start_time": "08:55",
       "end_time": "09:55",
       "source": "perfectmind",
-      "spots": "24 spots left",
+      "spots": "23 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7845,6 +8023,7 @@
       "start_time": "09:30",
       "end_time": "11:00",
       "source": "perfectmind",
+      "spots": "120 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7882,6 +8061,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/163648"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2026-12-31",
+      "start_time": "09:45",
+      "end_time": "14:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/tentative/"
+    },
+    {
       "city": "Oakville",
       "center": "Oakville Trafalgar Community Centre",
       "facility": "Leisure Pool",
@@ -7890,6 +8080,7 @@
       "start_time": "10:00",
       "end_time": "11:00",
       "source": "perfectmind",
+      "spots": "30 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7901,6 +8092,7 @@
       "start_time": "10:00",
       "end_time": "11:00",
       "source": "perfectmind",
+      "spots": "24 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7967,6 +8159,7 @@
       "start_time": "10:30",
       "end_time": "12:00",
       "source": "perfectmind",
+      "spots": "149 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8011,6 +8204,7 @@
       "start_time": "11:00",
       "end_time": "12:30",
       "source": "perfectmind",
+      "spots": "100 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8022,6 +8216,7 @@
       "start_time": "11:00",
       "end_time": "12:00",
       "source": "perfectmind",
+      "spots": "19 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8033,6 +8228,7 @@
       "start_time": "11:00",
       "end_time": "12:00",
       "source": "perfectmind",
+      "spots": "50 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8044,6 +8240,7 @@
       "start_time": "11:00",
       "end_time": "12:00",
       "source": "perfectmind",
+      "spots": "30 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8099,6 +8296,7 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
+      "spots": "49 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8110,6 +8308,7 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
+      "spots": "20 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8200,6 +8399,7 @@
       "start_time": "11:45",
       "end_time": "13:15",
       "source": "perfectmind",
+      "spots": "35 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8211,6 +8411,7 @@
       "start_time": "12:00",
       "end_time": "14:00",
       "source": "perfectmind",
+      "spots": "50 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8289,6 +8490,7 @@
       "start_time": "12:15",
       "end_time": "13:45",
       "source": "perfectmind",
+      "spots": "40 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8300,6 +8502,7 @@
       "start_time": "12:15",
       "end_time": "13:45",
       "source": "perfectmind",
+      "spots": "80 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8311,6 +8514,7 @@
       "start_time": "12:30",
       "end_time": "14:00",
       "source": "perfectmind",
+      "spots": "40 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8344,6 +8548,7 @@
       "start_time": "13:15",
       "end_time": "14:30",
       "source": "perfectmind",
+      "spots": "48 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8366,6 +8571,7 @@
       "start_time": "14:00",
       "end_time": "15:00",
       "source": "perfectmind",
+      "spots": "60 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8404,12 +8610,13 @@
     {
       "city": "YMCA",
       "center": "YMCA Oakville",
-      "facility": "Leisure Pool",
-      "activity": "Family Swim",
-      "date": "2026-12-31",
-      "start_time": "16:00",
-      "end_time": "20:30",
-      "source": "static"
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-01",
+      "start_time": "08:00",
+      "end_time": "08:45",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/tentative/"
     },
     {
       "city": "Burlington",
@@ -8435,6 +8642,17 @@
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-01",
+      "start_time": "09:45",
+      "end_time": "16:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/tentative/"
+    },
+    {
       "city": "Burlington",
       "center": "Tansley Woods Community Centre",
       "facility": "Lap Pool",
@@ -8445,16 +8663,6 @@
       "source": "perfectmind",
       "spots": "305 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "YMCA",
-      "center": "YMCA Oakville",
-      "facility": "Leisure Pool",
-      "activity": "Family Swim",
-      "date": "2027-01-01",
-      "start_time": "19:00",
-      "end_time": "20:30",
-      "source": "static"
     },
     {
       "city": "Oakville",
@@ -8849,7 +9057,8 @@
       "date": "2027-01-02",
       "start_time": "12:15",
       "end_time": "15:00",
-      "source": "static"
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Oakville",
@@ -8872,6 +9081,17 @@
       "end_time": "14:00",
       "source": "perfectmind",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-02",
+      "start_time": "13:00",
+      "end_time": "16:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Burlington",
@@ -9237,6 +9457,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/164252"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-03",
+      "start_time": "08:00",
+      "end_time": "16:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
       "city": "Mississauga",
       "center": "Carmen Corbasson Community Centre",
       "facility": "Carmen Corbasson CC Main & Therap. Pool",
@@ -9266,7 +9497,8 @@
       "date": "2027-01-03",
       "start_time": "09:00",
       "end_time": "15:00",
-      "source": "static"
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Burlington",
@@ -9907,6 +10139,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/165739"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-04",
+      "start_time": "06:30",
+      "end_time": "08:45",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
       "city": "Mississauga",
       "center": "Malton Community Centre",
       "facility": "Malton CC Therapeutic Pool",
@@ -10268,6 +10511,17 @@
       "end_time": "10:30",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/165734"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-04",
+      "start_time": "09:45",
+      "end_time": "16:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Oakville",
@@ -11047,8 +11301,9 @@
       "activity": "Family Swim",
       "date": "2027-01-04",
       "start_time": "19:00",
-      "end_time": "20:30",
-      "source": "static"
+      "end_time": "20:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Burlington",
@@ -11126,6 +11381,17 @@
       "end_time": "20:30",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/171906"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-04",
+      "start_time": "19:30",
+      "end_time": "21:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Burlington",
@@ -11513,6 +11779,17 @@
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-05",
+      "start_time": "07:30",
+      "end_time": "08:45",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
       "city": "Mississauga",
       "center": "Churchill Meadows Community Centre",
       "facility": "Churchill Mdws CC Main Pool",
@@ -11852,6 +12129,17 @@
       "end_time": "10:30",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-oh-my-aching-body/165698"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-05",
+      "start_time": "09:45",
+      "end_time": "16:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Oakville",
@@ -12555,8 +12843,20 @@
       "activity": "Family Swim",
       "date": "2027-01-05",
       "start_time": "16:00",
-      "end_time": "20:30",
-      "source": "static"
+      "end_time": "20:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-05",
+      "start_time": "16:00",
+      "end_time": "19:30",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Oakville",
@@ -12722,6 +13022,17 @@
       "end_time": "20:55",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/163909"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-05",
+      "start_time": "19:45",
+      "end_time": "21:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Oakville",
