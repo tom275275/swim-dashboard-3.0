@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
@@ -269,7 +269,9 @@ describe('SwimDashboardClient', () => {
     expect(mapsLink).toHaveAttribute('target', '_blank')
 
     // Centre missing from schedule.centres renders as plain text (no link)
-    expect(screen.getByText('Sixteen Mile Sports Complex')).toBeInTheDocument()
+    expect(
+      screen.getByText('Sixteen Mile Sports Complex', { selector: 'span' }),
+    ).toBeInTheDocument()
     expect(
       screen.queryByRole('link', { name: 'Sixteen Mile Sports Complex' }),
     ).not.toBeInTheDocument()
@@ -384,5 +386,195 @@ describe('SwimDashboardClient', () => {
     expect(screen.getByText('OPEN NOW')).toBeInTheDocument()
     expect(screen.queryByText('STARTING SOON')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Earlier today \(2\)/i })).toBeInTheDocument()
+  })
+
+  it('renders 14 date tabs by default, respects days_fetched, and allows selecting a week 2 day', async () => {
+    const user = userEvent.setup()
+    const week2Schedule: Schedule = {
+      ...MOCK_SCHEDULE,
+      total_events: MOCK_SCHEDULE.events.length + 1,
+      events: [
+        ...MOCK_SCHEDULE.events,
+        // Day +10 (2027-01-02, Sat, Jan 2) - Week 2 holiday family swim
+        {
+          city: 'Oakville',
+          center: 'Glen Abbey Community Centre',
+          facility: 'Leisure Pool',
+          activity: 'Holiday Family Swim',
+          date: '2027-01-02',
+          start_time: '13:00',
+          end_time: '14:30',
+          source: 'perfectmind',
+        },
+      ],
+    }
+
+    const { rerender } = render(<SwimDashboardClient schedule={week2Schedule} />)
+
+    const dateNav = screen.getByRole('navigation', { name: 'Schedule dates' })
+    const defaultDateButtons = within(dateNav).getAllByRole('button')
+    expect(defaultDateButtons).toHaveLength(14)
+    expect(defaultDateButtons[0]).toHaveTextContent('Today')
+    expect(defaultDateButtons[1]).toHaveTextContent('Tomorrow')
+    expect(defaultDateButtons[10]).toHaveTextContent('Sat, Jan 2')
+    expect(defaultDateButtons[13]).toHaveTextContent('Tue, Jan 5')
+
+    // Click day +10 in week 2
+    await user.click(within(dateNav).getByRole('button', { name: 'Sat, Jan 2' }))
+    expect(screen.getByText('Holiday Family Swim')).toBeInTheDocument()
+    expect(screen.queryByText('Leisure Swim')).not.toBeInTheDocument()
+
+    // Respects explicit days_fetched < 14
+    rerender(<SwimDashboardClient schedule={{ ...week2Schedule, days_fetched: 10 }} />)
+    expect(within(dateNav).getAllByRole('button')).toHaveLength(10)
+
+    // Clamps days_fetched > 14 cleanly to 14
+    rerender(<SwimDashboardClient schedule={{ ...week2Schedule, days_fetched: 21 }} />)
+    expect(within(dateNav).getAllByRole('button')).toHaveLength(14)
+  })
+
+  it('filters by search query across activity, centre, and sub-facility (case-insensitive) and clears search', async () => {
+    const user = userEvent.setup()
+    render(<SwimDashboardClient schedule={MOCK_SCHEDULE} />)
+
+    const searchInput = screen.getByRole('textbox', {
+      name: /Search activity, pool, or centre/i,
+    })
+    expect(screen.queryByRole('button', { name: 'Clear search' })).not.toBeInTheDocument()
+    expect(screen.getByText('6 sessions')).toBeInTheDocument()
+
+    // Match by activity (case-insensitive)
+    await user.type(searchInput, 'sensory')
+    expect(screen.getByText('Sensory Friendly Swim')).toBeInTheDocument()
+    expect(screen.queryByText('Leisure Swim')).not.toBeInTheDocument()
+    expect(screen.queryByText('Fun Swim')).not.toBeInTheDocument()
+    expect(screen.getByText('Showing 1 of 6 sessions')).toBeInTheDocument()
+
+    // Clear button resets search input and restores all sessions
+    await user.click(screen.getByRole('button', { name: 'Clear search' }))
+    expect(searchInput).toHaveValue('')
+    expect(screen.queryByRole('button', { name: 'Clear search' })).not.toBeInTheDocument()
+    expect(screen.getByText('Leisure Swim')).toBeInTheDocument()
+    expect(screen.getByText('6 sessions')).toBeInTheDocument()
+
+    // Match by centre name (uppercase)
+    await user.type(searchInput, 'TANSLEY')
+    expect(screen.getByText('Fun Swim')).toBeInTheDocument()
+    expect(screen.getByText('Combo Swim - Lap Pool Only')).toBeInTheDocument()
+    expect(screen.queryByText('Leisure Swim')).not.toBeInTheDocument()
+    expect(screen.queryByText('Sensory Friendly Swim')).not.toBeInTheDocument()
+    expect(screen.getByText('Showing 2 of 6 sessions')).toBeInTheDocument()
+
+    // Match by sub-facility name (case-insensitive)
+    await user.click(screen.getByRole('button', { name: 'Clear search' }))
+    await user.type(searchInput, 'warm water')
+    expect(screen.getByText('Sensory Friendly Swim')).toBeInTheDocument()
+    expect(screen.queryByText('Fun Swim')).not.toBeInTheDocument()
+    expect(screen.queryByText('Leisure Swim')).not.toBeInTheDocument()
+  })
+
+  it('filters by centre dropdown, narrows centre options by city, and resets centre on incompatible city switch', async () => {
+    const user = userEvent.setup()
+    render(<SwimDashboardClient schedule={MOCK_SCHEDULE} />)
+
+    const centreSelect = screen.getByRole('combobox', {
+      name: /Filter by community centre/i,
+    })
+    expect(centreSelect).toHaveValue('')
+
+    // Sorted unique centres across all cities
+    const allOptions = within(centreSelect)
+      .getAllByRole('option')
+      .map((opt) => opt.textContent)
+    expect(allOptions).toEqual([
+      'All centres',
+      'Clarkson Community Centre',
+      'Glen Abbey Community Centre',
+      'Sixteen Mile Sports Complex',
+      'Tansley Woods Community Centre',
+      'YMCA Oakville',
+    ])
+
+    // Filter to Glen Abbey Community Centre (has Leisure Swim now + Parent & Tot earlier)
+    await user.selectOptions(centreSelect, 'Glen Abbey Community Centre')
+    expect(centreSelect).toHaveValue('Glen Abbey Community Centre')
+    expect(screen.getByText('Leisure Swim')).toBeInTheDocument()
+    expect(screen.queryByText('Fun Swim')).not.toBeInTheDocument()
+    expect(screen.queryByText('Combo Swim')).not.toBeInTheDocument()
+    expect(screen.getByText('Showing 2 of 6 sessions')).toBeInTheDocument()
+
+    // Narrow to Oakville: centre options shrink to Oakville centres while preserving Glen Abbey selection
+    await user.click(screen.getByRole('button', { name: 'Oakville' }))
+    const oakvilleOptions = within(centreSelect)
+      .getAllByRole('option')
+      .map((opt) => opt.textContent)
+    expect(oakvilleOptions).toEqual([
+      'All centres',
+      'Glen Abbey Community Centre',
+      'Sixteen Mile Sports Complex',
+    ])
+    expect(centreSelect).toHaveValue('Glen Abbey Community Centre')
+    expect(screen.getByText('Leisure Swim')).toBeInTheDocument()
+
+    // Switch to Burlington: Glen Abbey is not in Burlington, so centre resets to All centres
+    await user.click(screen.getByRole('button', { name: 'Burlington' }))
+    const burlingtonOptions = within(centreSelect)
+      .getAllByRole('option')
+      .map((opt) => opt.textContent)
+    expect(burlingtonOptions).toEqual(['All centres', 'Tansley Woods Community Centre'])
+    expect(centreSelect).toHaveValue('')
+    expect(screen.getByText('Fun Swim')).toBeInTheDocument()
+    expect(screen.getByText('Combo Swim - Lap Pool Only')).toBeInTheDocument()
+    expect(screen.queryByText('Leisure Swim')).not.toBeInTheDocument()
+
+    // Switching back to Oakville keeps All centres selected (no stale centre re-applied)
+    await user.click(screen.getByRole('button', { name: 'Oakville' }))
+    expect(centreSelect).toHaveValue('')
+    expect(screen.getByText('Leisure Swim')).toBeInTheDocument()
+    expect(screen.getByText('Combo Swim')).toBeInTheDocument()
+  })
+
+  it('combines mode, city, centre, and search filters and resets all via Clear filters in empty state', async () => {
+    const user = userEvent.setup()
+    render(<SwimDashboardClient schedule={MOCK_SCHEDULE} />)
+
+    const searchInput = screen.getByRole('textbox', {
+      name: /Search activity, pool, or centre/i,
+    })
+    const centreSelect = screen.getByRole('combobox', {
+      name: /Filter by community centre/i,
+    })
+
+    // Switch to Adult mode
+    await user.click(screen.getByRole('button', { name: 'Adult' }))
+    expect(screen.getByText('3 sessions')).toBeInTheDocument()
+
+    // Combine city + centre + search
+    await user.click(screen.getByRole('button', { name: 'Mississauga' }))
+    await user.selectOptions(centreSelect, 'Clarkson Community Centre')
+    await user.type(searchInput, 'lane')
+
+    expect(screen.getByText('Lane & Leisure Swim')).toBeInTheDocument()
+    expect(screen.queryByText('Adult Leisure Swim')).not.toBeInTheDocument()
+    expect(screen.queryByText('Length Swim')).not.toBeInTheDocument()
+    expect(screen.getByText('Showing 1 of 3 sessions')).toBeInTheDocument()
+
+    // Narrow further to 0 results -> empty state with single Clear filters button
+    await user.clear(searchInput)
+    await user.type(searchInput, 'nonexistent pool')
+    expect(screen.getByText('No matching adult swims')).toBeInTheDocument()
+    expect(screen.getByText('Showing 0 of 3 sessions')).toBeInTheDocument()
+
+    const clearFiltersButton = screen.getByRole('button', { name: 'Clear filters' })
+    await user.click(clearFiltersButton)
+
+    // All filters reset while remaining in Adult mode
+    expect(searchInput).toHaveValue('')
+    expect(centreSelect).toHaveValue('')
+    expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText('3 sessions')).toBeInTheDocument()
+    expect(screen.getByText('Length Swim')).toBeInTheDocument()
+    expect(screen.getByText('Adult Leisure Swim')).toBeInTheDocument()
+    expect(screen.getByText('Lane & Leisure Swim')).toBeInTheDocument()
   })
 })

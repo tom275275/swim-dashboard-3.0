@@ -27,6 +27,7 @@ export interface CentreInfo {
 
 export interface Schedule {
   generated_at: string
+  days_fetched?: number
   total_events: number
   centres: Record<string, CentreInfo>
   events: SwimEvent[]
