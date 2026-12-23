@@ -2,8 +2,14 @@ import { describe, expect, it } from 'vitest'
 import {
   addDaysToDateString,
   formatDateTab,
+  formatDateTileParts,
   formatTime,
+  formatUpdatedAt,
   getNextTorontoDays,
+  getRemainingMinutes,
+  getSessionDurationMinutes,
+  getSessionProgressPercent,
+  getTimeOfDayBucket,
   getTorontoClockSnapshot,
   getTorontoDateString,
   getTorontoMinutes,
@@ -30,6 +36,10 @@ describe('formatTime & toMinutes', () => {
     expect(toMinutes('00:00')).toBe(0)
     expect(toMinutes('10:30')).toBe(630)
     expect(toMinutes('23:59')).toBe(1439)
+  })
+
+  it('formats updated-at timestamps concisely in America/Toronto', () => {
+    expect(formatUpdatedAt('2026-12-23T20:10:00Z')).toBe('Dec 23, 3:10 PM')
   })
 })
 
@@ -187,5 +197,43 @@ describe('session status predicates and partitioning', () => {
     expect(ssrRender.startingSoon).toEqual([])
     expect(ssrRender.endedEarlier).toEqual([])
     expect(ssrRender.upcomingLater).toEqual(events)
+  })
+})
+
+describe('Swiss timetable helpers', () => {
+  it('formats stacked date tile parts including TODAY and first-of-month flag', () => {
+    const todayTile = formatDateTileParts('2026-12-23', '2026-12-23')
+    expect(todayTile).toEqual({
+      topLabel: 'TODAY',
+      dayNumber: '23',
+      monthLabel: 'DEC',
+      isFirstOfMonth: false,
+      ariaLabel: 'Today',
+    })
+
+    const jan1Tile = formatDateTileParts('2027-01-01', '2026-12-23')
+    expect(jan1Tile).toEqual({
+      topLabel: 'FRI',
+      dayNumber: '1',
+      monthLabel: 'JAN',
+      isFirstOfMonth: true,
+      ariaLabel: 'Fri, Jan 1',
+    })
+  })
+
+  it('computes duration, remaining minutes, progress percent, and time-of-day buckets', () => {
+    expect(getSessionDurationMinutes('12:30', '14:00')).toBe(90)
+    expect(getRemainingMinutes('14:00', 13 * 60 + 18)).toBe(42)
+    expect(getRemainingMinutes('14:00', 14 * 60 + 5)).toBe(0)
+
+    expect(getSessionProgressPercent('12:00', '14:00', 12 * 60)).toBe(0)
+    expect(getSessionProgressPercent('12:00', '14:00', 13 * 60)).toBe(50)
+    expect(getSessionProgressPercent('12:00', '14:00', 15 * 60)).toBe(100)
+
+    expect(getTimeOfDayBucket('06:30')).toBe('morning')
+    expect(getTimeOfDayBucket('11:59')).toBe('morning')
+    expect(getTimeOfDayBucket('12:00')).toBe('afternoon')
+    expect(getTimeOfDayBucket('16:59')).toBe('afternoon')
+    expect(getTimeOfDayBucket('17:00')).toBe('evening')
   })
 })

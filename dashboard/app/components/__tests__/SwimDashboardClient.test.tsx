@@ -165,7 +165,7 @@ describe('SwimDashboardClient', () => {
   it('renders Family sessions (including normalized trailing-space and combo variants) and excludes Adult sessions', () => {
     render(<SwimDashboardClient schedule={MOCK_SCHEDULE} />)
 
-    expect(screen.getByRole('heading', { name: /Swim Dashboard/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Halton & Peel Swim Times/i })).toBeInTheDocument()
     expect(screen.getByText('Leisure Swim')).toBeInTheDocument()
     expect(screen.getByText('Fun Swim')).toBeInTheDocument()
     expect(screen.getByText('Sensory Friendly Swim')).toBeInTheDocument()
@@ -414,10 +414,12 @@ describe('SwimDashboardClient', () => {
     const dateNav = screen.getByRole('navigation', { name: 'Schedule dates' })
     const defaultDateButtons = within(dateNav).getAllByRole('button')
     expect(defaultDateButtons).toHaveLength(14)
-    expect(defaultDateButtons[0]).toHaveTextContent('Today')
-    expect(defaultDateButtons[1]).toHaveTextContent('Tomorrow')
-    expect(defaultDateButtons[10]).toHaveTextContent('Sat, Jan 2')
-    expect(defaultDateButtons[13]).toHaveTextContent('Tue, Jan 5')
+    expect(defaultDateButtons[0]).toHaveAccessibleName('Today')
+    expect(defaultDateButtons[0]).toHaveTextContent('TODAY23')
+    expect(defaultDateButtons[1]).toHaveAccessibleName('Tomorrow')
+    expect(defaultDateButtons[1]).toHaveTextContent('THU24')
+    expect(defaultDateButtons[10]).toHaveAccessibleName('Sat, Jan 2')
+    expect(defaultDateButtons[13]).toHaveAccessibleName('Tue, Jan 5')
 
     // Click day +10 in week 2
     await user.click(within(dateNav).getByRole('button', { name: 'Sat, Jan 2' }))
@@ -431,6 +433,24 @@ describe('SwimDashboardClient', () => {
     // Clamps days_fetched > 14 cleanly to 14
     rerender(<SwimDashboardClient schedule={{ ...week2Schedule, days_fetched: 21 }} />)
     expect(within(dateNav).getAllByRole('button')).toHaveLength(14)
+  })
+
+  it('toggles mobile Filter drawer state and groups upcoming sessions chronologically into Afternoon and Evening', async () => {
+    const user = userEvent.setup()
+    render(<SwimDashboardClient schedule={MOCK_SCHEDULE} />)
+
+    // Chronological headings present for Today's upcoming sessions (15:00 Afternoon, 17:00 Evening)
+    expect(screen.getByRole('heading', { name: /Later today · Afternoon/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /^Evening$/i })).toBeInTheDocument()
+
+    const filterToggle = screen.getByRole('button', { name: /Filter/i })
+    expect(filterToggle).toHaveAttribute('aria-expanded', 'false')
+
+    await user.click(filterToggle)
+    expect(filterToggle).toHaveAttribute('aria-expanded', 'true')
+
+    await user.click(filterToggle)
+    expect(filterToggle).toHaveAttribute('aria-expanded', 'false')
   })
 
   it('filters by search query across activity, centre, and sub-facility (case-insensitive) and clears search', async () => {
@@ -576,5 +596,22 @@ describe('SwimDashboardClient', () => {
     expect(screen.getByText('Length Swim')).toBeInTheDocument()
     expect(screen.getByText('Adult Leisure Swim')).toBeInTheDocument()
     expect(screen.getByText('Lane & Leisure Swim')).toBeInTheDocument()
+  })
+
+  it('scrolls back to top when switching dates or modes while scrolled down', async () => {
+    const user = userEvent.setup()
+    const scrollToSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    Object.defineProperty(window, 'scrollY', { value: 420, configurable: true })
+
+    render(<SwimDashboardClient schedule={MOCK_SCHEDULE} />)
+
+    await user.click(screen.getByRole('button', { name: 'Tomorrow' }))
+    expect(scrollToSpy).toHaveBeenCalledWith({ top: 0 })
+
+    scrollToSpy.mockClear()
+    await user.click(screen.getByRole('button', { name: 'Adult' }))
+    expect(scrollToSpy).toHaveBeenCalledWith({ top: 0 })
+
+    Object.defineProperty(window, 'scrollY', { value: 0, configurable: true })
   })
 })

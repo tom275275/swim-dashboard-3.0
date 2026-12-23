@@ -131,7 +131,7 @@ describe('EventCard', () => {
     expect(screen.getByText('FULL')).toBeInTheDocument()
     // Should not redundantly duplicate "Full" as remaining-spots text
     expect(screen.queryByText('Full')).not.toBeInTheDocument()
-    expect(container.firstChild).toHaveClass('bg-slate-50/80')
+    expect(container.firstChild).toHaveClass('bg-subtle/60')
 
     // Also works when only spots: "full" is provided without is_full boolean
     rerender(<EventCard event={makeEvent({ spots: 'full' })} />)
@@ -141,7 +141,7 @@ describe('EventCard', () => {
   it('shows subtle remaining spots text when session is not full', () => {
     render(<EventCard event={makeEvent({ spots: '6 spots left' })} />)
 
-    expect(screen.getByText('6 spots left')).toBeInTheDocument()
+    expect(screen.getByText('6 spots')).toHaveTextContent('6 spots left')
     expect(screen.queryByText('FULL')).not.toBeInTheDocument()
   })
 
@@ -184,12 +184,13 @@ describe('EventCard', () => {
     expect(screen.getByRole('link', { name: 'YMCA Oakville' })).toBeInTheDocument()
     expect(screen.getByText('Leisure Pool')).toBeInTheDocument()
     expect(screen.getByText('YMCA')).toBeInTheDocument()
-    expect(screen.getByText('10:00 AM – 11:30 AM')).toBeInTheDocument()
+    expect(screen.getByText('10:00 AM')).toBeInTheDocument()
+    expect(screen.getByText(/11:30 AM/)).toBeInTheDocument()
     expect(screen.queryByText('FULL')).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Details/i })).not.toBeInTheDocument()
   })
 
-  it('supports combined sensory, full, live status, and booking link metadata', () => {
+  it('supports combined sensory, full, live status with remaining minutes, and booking link metadata', () => {
     render(
       <EventCard
         event={makeEvent({
@@ -199,12 +200,14 @@ describe('EventCard', () => {
           booking_url: 'https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=abc',
         })}
         highlight="now"
+        nowMin={19 * 60 + 15}
       />,
     )
 
     expect(screen.getByText('SENSORY SWIM')).toBeInTheDocument()
     expect(screen.getByText('FULL')).toBeInTheDocument()
     expect(screen.getByText('OPEN NOW')).toBeInTheDocument()
+    expect(screen.getByText('· 45m left')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Details/i })).toBeInTheDocument()
   })
 })
