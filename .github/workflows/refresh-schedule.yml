@@ -2,8 +2,8 @@ name: Refresh Schedule Data
 
 on:
   schedule:
-    # 7 AM ET = noon UTC (EST is UTC-5, EDT is UTC-4; noon UTC covers both)
-    - cron: '0 12 * * *'
+    # ~5:17 AM EST / 6:17 AM EDT (off top-of-the-hour to avoid GitHub Actions cron throttling, before morning swims)
+    - cron: '17 10 * * *'
   workflow_dispatch: # Allow manual trigger from GitHub Actions tab
 
 permissions:
@@ -15,15 +15,19 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
 
       - name: Install dependencies
-        run: pip install requests
+        run: pip install -r requirements-dev.txt
 
       - name: Run aggregator
         run: python aggregator.py
@@ -32,6 +36,9 @@ jobs:
         run: |
           mkdir -p dashboard/public
           cp schedule.json dashboard/public/schedule.json
+
+      - name: Validate updated schedule schema
+        run: pytest tests/test_schedule_schema.py -v
 
       - name: Commit and push updated schedule
         run: |

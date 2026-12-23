@@ -1,8 +1,13 @@
 """
 aggregator.py - Unified swim schedule aggregator
 
-Fetches swim schedules from Oakville, Burlington, and Mississauga,
+Fetches swim schedules from Oakville, Burlington, Mississauga, and YMCA,
 normalizes them to a common format, and saves to schedule.json.
+
+If a live municipal fetcher fails, falls back to preserving that city's
+upcoming events (date >= today in America/Toronto) from the existing
+dashboard/public/schedule.json. Exits with a non-zero exit code if no fallback
+data exists for a failed city or if all live city fetchers fail.
 
 Usage:
     python aggregator.py
@@ -13,11 +18,16 @@ import json
 import os
 import sys
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
-from oakville_fetcher import fetch_schedule as fetch_oakville
 from burlington_fetcher import fetch_schedule as fetch_burlington
 from mississauga_fetcher import fetch_schedule as fetch_mississauga
+from oakville_fetcher import fetch_schedule as fetch_oakville
 from ymca_fetcher import fetch_schedule as fetch_ymca
+
+TORONTO_TZ = ZoneInfo("America/Toronto")
+DEFAULT_FALLBACK_SCHEDULE_PATH = os.path.join("dashboard", "public", "schedule.json")
+PERFECTMIND_CITIES = {"Oakville", "Burlington"}
 
 
 def load_centres():
@@ -26,26 +36,168 @@ def load_centres():
         return json.load(f)
 
 
-def main(days=14):
-    print(f"=== Swim Schedule Aggregator (next {days} days) ===\n")
+def load_existing_events(fallback_path=DEFAULT_FALLBACK_SCHEDULE_PATH):
+    """Load events from an existing schedule.json file if present and valid."""
+    if not fallback_path or not os.path.exists(fallback_path):
+        return []
+    try:
+        with open(fallback_path) as f:
+            data = json.load(f)
+        events = data.get("events", [])
+        return events if isinstance(events, list) else []
+    except (OSError, json.JSONDecodeError, AttributeError) as exc:
+        print(
+            f"WARNING: Could not read fallback schedule from {fallback_path}: {exc}",
+            file=sys.stderr,
+            flush=True,
+        )
+        return []
 
-    print("--- Oakville ---")
-    oakville_events = fetch_oakville(days)
-    print(f"Oakville: {len(oakville_events)} events\n")
 
-    print("--- Burlington ---")
-    burlington_events = fetch_burlington(days)
-    print(f"Burlington: {len(burlington_events)} events\n")
+def _event_dedup_key(event):
+    return (
+        event.get("city", ""),
+        (event.get("center") or "").strip(),
+        (event.get("facility") or "").strip(),
+        (event.get("activity") or "").strip(),
+        event.get("date", ""),
+        event.get("start_time", ""),
+        event.get("end_time", ""),
+    )
 
-    print("--- Mississauga ---")
-    mississauga_events = fetch_mississauga(days)
-    print(f"Mississauga: {len(mississauga_events)} events\n")
 
-    print("--- YMCA ---")
+def _clean_preserved_event(event):
+    cleaned = dict(event)
+    for field in ("center", "facility", "activity"):
+        if isinstance(cleaned.get(field), str):
+            cleaned[field] = cleaned[field].strip()
+    return cleaned
+
+
+def _get_fallback_events(city, previous_events, today_str):
+    """Extract upcoming events (date >= today_str) for `city` from previous_events."""
+    return [
+        _clean_preserved_event(event)
+        for event in previous_events
+        if event.get("city") == city and event.get("date", "") >= today_str
+    ]
+
+
+def _merge_earlier_today_sessions(city, fresh_events, previous_events, now_toronto):
+    """Preserve earlier-today PerfectMind sessions dropped by mid-day refreshes.
+
+    PerfectMind omits sessions that have already started on the current day.
+    When refreshing mid-day, preserve sessions from `previous_events` that match
+    `today` in America/Toronto and have `start_time <= current_time`, without
+    introducing duplicates or resurrecting future sessions cancelled since the
+    prior run.
+    """
+    if city not in PERFECTMIND_CITIES or not previous_events:
+        return fresh_events
+
+    today_str = now_toronto.strftime("%Y-%m-%d")
+    current_time_str = now_toronto.strftime("%H:%M")
+
+    seen = {_event_dedup_key(event) for event in fresh_events}
+    preserved = []
+
+    for event in previous_events:
+        if (
+            event.get("city") == city
+            and event.get("date") == today_str
+            and event.get("start_time", "") <= current_time_str
+        ):
+            cleaned = _clean_preserved_event(event)
+            key = _event_dedup_key(cleaned)
+            if key not in seen:
+                seen.add(key)
+                preserved.append(cleaned)
+
+    if preserved:
+        print(
+            f"Preserved {len(preserved)} earlier-today {city} sessions from previous schedule.",
+            flush=True,
+        )
+
+    return preserved + fresh_events
+
+
+def main(days=14, fallback_path=DEFAULT_FALLBACK_SCHEDULE_PATH):
+    print(f"=== Swim Schedule Aggregator (next {days} days) ===\n", flush=True)
+
+    now_toronto = datetime.now(TORONTO_TZ)
+    today_str = now_toronto.strftime("%Y-%m-%d")
+    previous_events = load_existing_events(fallback_path)
+
+    live_fetchers = [
+        ("Oakville", fetch_oakville),
+        ("Burlington", fetch_burlington),
+        ("Mississauga", fetch_mississauga),
+    ]
+
+    city_events = {}
+    failed_live_cities = []
+    unrecoverable_failures = []
+
+    for city, fetcher in live_fetchers:
+        print(f"--- {city} ---", flush=True)
+        try:
+            events = fetcher(days)
+            events = _merge_earlier_today_sessions(
+                city, events, previous_events, now_toronto
+            )
+            city_events[city] = events
+            print(f"{city}: {len(events)} events\n", flush=True)
+        except Exception as exc:
+            failed_live_cities.append(city)
+            fallback = _get_fallback_events(city, previous_events, today_str)
+            if fallback:
+                print(
+                    f"WARNING: {city} fetch failed ({exc}). "
+                    f"Falling back to {len(fallback)} upcoming events from {fallback_path}.",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                city_events[city] = fallback
+                print(f"{city}: {len(fallback)} events (fallback)\n", flush=True)
+            else:
+                print(
+                    f"ERROR: {city} fetch failed ({exc}) and no upcoming fallback events "
+                    f"were found in {fallback_path}.",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                unrecoverable_failures.append(city)
+
+    if len(failed_live_cities) == len(live_fetchers):
+        print(
+            f"ERROR: All live city fetchers failed ({', '.join(failed_live_cities)}). "
+            "Aborting without overwriting schedule.json.",
+            file=sys.stderr,
+            flush=True,
+        )
+        sys.exit(1)
+
+    if unrecoverable_failures:
+        print(
+            f"ERROR: Unrecoverable fetch failures with no fallback data for: "
+            f"{', '.join(unrecoverable_failures)}. Aborting without overwriting schedule.json.",
+            file=sys.stderr,
+            flush=True,
+        )
+        sys.exit(1)
+
+    print("--- YMCA ---", flush=True)
     ymca_events = fetch_ymca(days)
-    print(f"YMCA: {len(ymca_events)} events\n")
+    city_events["YMCA"] = ymca_events
+    print(f"YMCA: {len(ymca_events)} events\n", flush=True)
 
-    all_events = oakville_events + burlington_events + mississauga_events + ymca_events
+    all_events = (
+        city_events["Oakville"]
+        + city_events["Burlington"]
+        + city_events["Mississauga"]
+        + city_events["YMCA"]
+    )
     all_events.sort(key=lambda e: (e["date"], e["start_time"]))
 
     output = {
@@ -53,17 +205,17 @@ def main(days=14):
         "days_fetched": days,
         "total_events": len(all_events),
         "centres": load_centres(),
-        "events": all_events
+        "events": all_events,
     }
 
     with open("schedule.json", "w") as f:
         json.dump(output, f, indent=2)
 
-    print(f"=== Done: {len(all_events)} total events saved to schedule.json ===")
-    print(f"  Oakville:    {len(oakville_events)}")
-    print(f"  Burlington:  {len(burlington_events)}")
-    print(f"  Mississauga: {len(mississauga_events)}")
-    print(f"  YMCA:        {len(ymca_events)}")
+    print(f"=== Done: {len(all_events)} total events saved to schedule.json ===", flush=True)
+    print(f"  Oakville:    {len(city_events['Oakville'])}", flush=True)
+    print(f"  Burlington:  {len(city_events['Burlington'])}", flush=True)
+    print(f"  Mississauga: {len(city_events['Mississauga'])}", flush=True)
+    print(f"  YMCA:        {len(city_events['YMCA'])}", flush=True)
 
 
 if __name__ == "__main__":
@@ -72,5 +224,5 @@ if __name__ == "__main__":
         try:
             days = int(sys.argv[2])
         except ValueError:
-            print("Invalid --days value, using default of 14.")
+            print("Invalid --days value, using default of 14.", flush=True)
     main(days)
