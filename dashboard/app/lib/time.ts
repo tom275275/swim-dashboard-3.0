@@ -24,10 +24,10 @@ const TAB_DATE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
   day: 'numeric',
 })
 
-const UPDATED_AT_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+const UPDATED_AT_FORMATTER = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',
-  hour: '2-digit',
+  hour: 'numeric',
   minute: '2-digit',
   timeZone: ONTARIO_TIME_ZONE,
 })

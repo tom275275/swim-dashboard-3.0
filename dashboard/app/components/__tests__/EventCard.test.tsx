@@ -141,7 +141,7 @@ describe('EventCard', () => {
   it('shows subtle remaining spots text when session is not full', () => {
     render(<EventCard event={makeEvent({ spots: '6 spots left' })} />)
 
-    expect(screen.getByText('6 spots left')).toBeInTheDocument()
+    expect(screen.getByText('6 spots')).toHaveTextContent('6 spots left')
     expect(screen.queryByText('FULL')).not.toBeInTheDocument()
   })
 

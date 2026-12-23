@@ -4,6 +4,7 @@ import {
   formatDateTab,
   formatDateTileParts,
   formatTime,
+  formatUpdatedAt,
   getNextTorontoDays,
   getRemainingMinutes,
   getSessionDurationMinutes,
@@ -35,6 +36,10 @@ describe('formatTime & toMinutes', () => {
     expect(toMinutes('00:00')).toBe(0)
     expect(toMinutes('10:30')).toBe(630)
     expect(toMinutes('23:59')).toBe(1439)
+  })
+
+  it('formats updated-at timestamps concisely in America/Toronto', () => {
+    expect(formatUpdatedAt('2026-12-23T20:10:00Z')).toBe('Dec 23, 3:10 PM')
   })
 })
 

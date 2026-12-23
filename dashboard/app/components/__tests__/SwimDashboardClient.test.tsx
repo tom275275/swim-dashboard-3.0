@@ -597,4 +597,21 @@ describe('SwimDashboardClient', () => {
     expect(screen.getByText('Adult Leisure Swim')).toBeInTheDocument()
     expect(screen.getByText('Lane & Leisure Swim')).toBeInTheDocument()
   })
+
+  it('scrolls back to top when switching dates or modes while scrolled down', async () => {
+    const user = userEvent.setup()
+    const scrollToSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    Object.defineProperty(window, 'scrollY', { value: 420, configurable: true })
+
+    render(<SwimDashboardClient schedule={MOCK_SCHEDULE} />)
+
+    await user.click(screen.getByRole('button', { name: 'Tomorrow' }))
+    expect(scrollToSpy).toHaveBeenCalledWith({ top: 0 })
+
+    scrollToSpy.mockClear()
+    await user.click(screen.getByRole('button', { name: 'Adult' }))
+    expect(scrollToSpy).toHaveBeenCalledWith({ top: 0 })
+
+    Object.defineProperty(window, 'scrollY', { value: 0, configurable: true })
+  })
 })

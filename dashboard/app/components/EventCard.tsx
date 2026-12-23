@@ -115,6 +115,12 @@ function getSafeBookingUrl(url?: string): string | null {
   return trimmed
 }
 
+function splitSpotsText(spotsText: string): { primary: string; desktopSuffix: string | null } {
+  const match = spotsText.match(/^(\d+\s+spot(?:\(s\)|s)?)(\s+left)$/i)
+  if (!match) return { primary: spotsText, desktopSuffix: null }
+  return { primary: match[1], desktopSuffix: match[2] }
+}
+
 // ── EventCard (Swiss Timetable Row) ───────────────────────────────────────────
 
 export interface EventCardProps {
@@ -138,7 +144,9 @@ export default function EventCard({
   const subFacility = formatSubFacility(event.facility, event.center)
   const full = isEventFull(event)
   const spotsText = !full && event.spots?.trim() ? event.spots.trim() : null
+  const spotsParts = spotsText ? splitSpotsText(spotsText) : null
   const bookingUrl = getSafeBookingUrl(event.booking_url)
+  const hasBadges = Boolean(sensory || full || highlight === 'now' || highlight === 'soon')
 
   const startFormatted = formatTime(event.start_time)
   const endFormatted = formatTime(event.end_time)
@@ -194,7 +202,7 @@ export default function EventCard({
           {displayActivity}
         </h3>
 
-        <div className="mt-0.5 text-[13px] sm:text-sm text-ink-secondary leading-snug flex items-baseline gap-x-1.5 flex-wrap">
+        <div className="mt-0.5 text-[13px] sm:text-sm text-ink-secondary leading-snug sm:flex sm:items-baseline sm:gap-x-1.5 sm:flex-wrap">
           {mapsUrl ? (
             <a
               href={mapsUrl}
@@ -209,80 +217,91 @@ export default function EventCard({
           )}
           {subFacility && (
             <>
-              <span aria-hidden="true" className="text-hairline-strong">
+              <span aria-hidden="true" className="hidden sm:inline text-hairline-strong">
                 ·
               </span>
-              <span className="text-xs sm:text-[13px] text-ink-muted">{subFacility}</span>
+              <span className="block sm:inline text-xs sm:text-[13px] text-ink-muted mt-0.5 sm:mt-0">
+                {subFacility}
+              </span>
             </>
           )}
         </div>
       </div>
 
-      {/* Metadata & actions: flows under middle column on mobile, right rail on desktop */}
-      <div className="col-start-2 sm:col-start-3 sm:row-start-1 mt-1 sm:mt-0 flex items-center justify-between sm:justify-end gap-x-3 sm:gap-x-4 gap-y-1.5 flex-wrap sm:flex-nowrap shrink-0">
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-secondary sm:order-2 sm:w-[96px]">
+      {/* Metadata & actions: stacked cleanly on mobile, fixed vertical rails on desktop */}
+      <div className="col-start-2 sm:col-start-3 sm:row-start-1 mt-1.5 sm:mt-0 flex flex-col sm:flex-row sm:items-center sm:justify-end gap-y-1.5 sm:gap-x-4 shrink-0">
+        {hasBadges && (
+          <div className="flex items-center gap-1.5 flex-wrap sm:justify-end">
+            {sensory && (
+              <span className="inline-flex items-center rounded border border-[#d6b868] bg-[#fbf3dc] px-1.5 sm:px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#7a4e0c]">
+                SENSORY SWIM
+              </span>
+            )}
+
+            {full && (
+              <span className="inline-flex items-center rounded border border-[#d9b2ab] bg-[#f5e9e6] px-1.5 sm:px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#8c3224]">
+                FULL
+              </span>
+            )}
+
+            {highlight === 'now' && (
+              <span className="relative overflow-hidden inline-flex items-center gap-1.5 rounded border border-[#147a5b]/30 bg-[#e9f5f0] px-1.5 sm:px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#0f5c45]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#147a5b]" aria-hidden="true" />
+                <span>OPEN NOW</span>
+                {remainingMin !== null && remainingMin > 0 && (
+                  <span className="text-[#147a5b]/90">· {remainingMin}m left</span>
+                )}
+                {progressPct !== null && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 h-[2px] bg-[#147a5b]"
+                    style={{ width: `${progressPct}%` }}
+                  />
+                )}
+              </span>
+            )}
+
+            {highlight === 'soon' && (
+              <span className="inline-flex items-center rounded border border-[#0f2537]/20 bg-elevated px-1.5 sm:px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-ink">
+                STARTING SOON
+              </span>
+            )}
+          </div>
+        )}
+
+        <div className="flex items-center justify-between sm:justify-end gap-x-2 sm:gap-x-4">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-secondary sm:w-[104px] shrink-0">
             <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${style.dot}`} aria-hidden="true" />
             <span>{event.city}</span>
           </span>
 
-          {sensory && (
-            <span className="inline-flex items-center rounded border border-[#d6b868] bg-[#fbf3dc] px-1.5 sm:px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#7a4e0c] sm:order-1">
-              SENSORY SWIM
-            </span>
-          )}
-
-          {full && (
-            <span className="inline-flex items-center rounded border border-[#d9b2ab] bg-[#f5e9e6] px-1.5 sm:px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#8c3224] sm:order-1">
-              FULL
-            </span>
-          )}
-
-          {highlight === 'now' && (
-            <span className="relative overflow-hidden inline-flex items-center gap-1.5 rounded border border-[#147a5b]/30 bg-[#e9f5f0] px-1.5 sm:px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#0f5c45] sm:order-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#147a5b]" aria-hidden="true" />
-              <span>OPEN NOW</span>
-              {remainingMin !== null && remainingMin > 0 && (
-                <span className="text-[#147a5b]/90">· {remainingMin}m left</span>
+          {spotsParts || bookingUrl ? (
+            <div className="flex sm:flex-col items-center sm:items-end justify-end gap-2.5 sm:gap-0.5 sm:w-[116px] shrink-0 text-right">
+              {spotsParts && (
+                <span className="font-mono text-[11px] sm:text-xs text-ink-muted sm:text-ink tabular-nums whitespace-nowrap">
+                  {spotsParts.primary}
+                  {spotsParts.desktopSuffix && (
+                    <span className="hidden sm:inline">{spotsParts.desktopSuffix}</span>
+                  )}
+                </span>
               )}
-              {progressPct !== null && (
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-0 left-0 h-[2px] bg-[#147a5b]"
-                  style={{ width: `${progressPct}%` }}
-                />
+              {bookingUrl && (
+                <a
+                  href={bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Details for ${displayActivity} at ${event.center}`}
+                  className="inline-flex items-center gap-0.5 text-xs font-medium text-ink-secondary hover:text-ink underline decoration-hairline-strong underline-offset-[3px] hover:decoration-ink transition-colors whitespace-nowrap"
+                >
+                  Details
+                  <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                </a>
               )}
-            </span>
-          )}
-
-          {highlight === 'soon' && (
-            <span className="inline-flex items-center rounded border border-[#0f2537]/20 bg-elevated px-1.5 sm:px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-ink sm:order-1">
-              STARTING SOON
-            </span>
+            </div>
+          ) : (
+            <div aria-hidden="true" className="hidden sm:block sm:w-[116px] shrink-0" />
           )}
         </div>
-
-        {(spotsText || bookingUrl) && (
-          <div className="ml-auto sm:ml-0 flex sm:flex-col items-center sm:items-end justify-end gap-2.5 sm:gap-0.5 sm:min-w-[92px] text-right">
-            {spotsText && (
-              <span className="font-mono text-[11px] sm:text-xs text-ink-muted sm:text-ink tabular-nums">
-                {spotsText}
-              </span>
-            )}
-            {bookingUrl && (
-              <a
-                href={bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Details for ${displayActivity} at ${event.center}`}
-                className="inline-flex items-center gap-0.5 text-xs font-medium text-ink-secondary hover:text-ink underline decoration-hairline-strong underline-offset-[3px] hover:decoration-ink transition-colors"
-              >
-                Details
-                <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-              </a>
-            )}
-          </div>
-        )}
       </div>
     </article>
   )

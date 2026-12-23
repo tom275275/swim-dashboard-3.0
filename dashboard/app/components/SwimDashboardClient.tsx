@@ -157,6 +157,28 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
   const hasAnyFilter = selectedCity !== 'All' || hasSearchOrCentreFilter
   const activeMobileFilterCount = (normalizedQuery ? 1 : 0) + (activeCentre ? 1 : 0)
 
+  function scrollTimetableToTop() {
+    if (
+      typeof window !== 'undefined' &&
+      window.scrollY > 0 &&
+      typeof window.scrollTo === 'function'
+    ) {
+      window.scrollTo({ top: 0 })
+    }
+  }
+
+  function handleModeSelect(nextMode: 'family' | 'adult') {
+    setMode(nextMode)
+    setShowEarlier(false)
+    scrollTimetableToTop()
+  }
+
+  function handleDateSelect(date: string) {
+    setUserSelectedDate(date === todayStr ? null : date)
+    setShowEarlier(false)
+    scrollTimetableToTop()
+  }
+
   function handleCitySelect(city: string) {
     setSelectedCity(city)
     if (selectedCentre) {
@@ -224,7 +246,7 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
       <header className="sticky top-0 z-20 bg-paper/95 backdrop-blur-sm border-b border-hairline">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           {/* Masthead row */}
-          <div className="flex items-center justify-between gap-3 py-3.5 sm:py-4">
+          <div className="flex items-center justify-between gap-3 py-3 sm:py-4">
             <div className="flex items-center gap-3 min-w-0">
               <PoolWaveMark />
               <div className="min-w-0">
@@ -232,7 +254,8 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
                   <span className="hidden sm:inline">Halton &amp; Peel</span>{' '}Swim Times
                 </h1>
                 <p className="font-mono text-[11px] text-ink-muted leading-tight mt-0.5 truncate">
-                  Updated {formatUpdatedAt(schedule.generated_at)} ET
+                  <span className="hidden sm:inline">Updated </span>
+                  {formatUpdatedAt(schedule.generated_at)} ET
                 </p>
               </div>
             </div>
@@ -246,11 +269,8 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
               <button
                 type="button"
                 aria-pressed={mode === 'family'}
-                onClick={() => {
-                  setMode('family')
-                  setShowEarlier(false)
-                }}
-                className={`px-3 sm:px-3.5 py-1 text-xs sm:text-sm font-medium rounded-[4px] transition-colors cursor-pointer ${
+                onClick={() => handleModeSelect('family')}
+                className={`px-3 sm:px-3.5 py-1.5 sm:py-1 text-xs sm:text-sm font-medium rounded-[4px] transition-colors cursor-pointer ${
                   mode === 'family'
                     ? 'bg-ink text-paper'
                     : 'text-ink-secondary hover:text-ink'
@@ -261,11 +281,8 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
               <button
                 type="button"
                 aria-pressed={mode === 'adult'}
-                onClick={() => {
-                  setMode('adult')
-                  setShowEarlier(false)
-                }}
-                className={`px-3 sm:px-3.5 py-1 text-xs sm:text-sm font-medium rounded-[4px] transition-colors cursor-pointer ${
+                onClick={() => handleModeSelect('adult')}
+                className={`px-3 sm:px-3.5 py-1.5 sm:py-1 text-xs sm:text-sm font-medium rounded-[4px] transition-colors cursor-pointer ${
                   mode === 'adult'
                     ? 'bg-ink text-paper'
                     : 'text-ink-secondary hover:text-ink'
@@ -296,10 +313,7 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
                     type="button"
                     aria-label={tile.ariaLabel}
                     aria-pressed={isSelected}
-                    onClick={() => {
-                      setUserSelectedDate(date === todayStr ? null : date)
-                      setShowEarlier(false)
-                    }}
+                    onClick={() => handleDateSelect(date)}
                     className={`relative shrink-0 min-w-[56px] sm:min-w-0 sm:flex-1 flex flex-col items-center justify-center py-2 sm:py-2.5 px-2 transition-colors cursor-pointer border-r border-hairline last:border-r-0 ${
                       isSelected
                         ? 'bg-ink text-paper sm:bg-elevated sm:text-ink'
@@ -349,7 +363,7 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => handleCitySelect(city)}
-                      className={`relative shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs sm:text-[13px] font-medium transition-colors cursor-pointer rounded-[4px] ${
+                      className={`relative shrink-0 inline-flex items-center gap-1.5 px-2.5 py-2 sm:py-1.5 text-xs sm:text-[13px] font-medium transition-colors cursor-pointer rounded-[4px] ${
                         isActive
                           ? 'bg-subtle text-ink font-semibold'
                           : 'text-ink-secondary hover:text-ink hover:bg-subtle/50'
@@ -379,7 +393,7 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
                 aria-expanded={mobileFiltersOpen}
                 aria-controls="timetable-search-filters"
                 onClick={() => setMobileFiltersOpen((prev) => !prev)}
-                className={`sm:hidden shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] border text-xs font-medium transition-colors cursor-pointer ${
+                className={`sm:hidden shrink-0 inline-flex items-center gap-1.5 px-2.5 py-2 rounded-[4px] border text-xs font-medium transition-colors cursor-pointer ${
                   mobileFiltersOpen || activeMobileFilterCount > 0
                     ? 'border-ink bg-ink text-paper'
                     : 'border-hairline-strong bg-elevated text-ink-secondary hover:text-ink'
@@ -413,7 +427,7 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search pool or activity..."
                   aria-label="Search activity, pool, or centre"
-                  className="w-full rounded-[4px] bg-elevated pl-8 pr-7 py-1.5 text-xs sm:text-[13px] text-ink placeholder:text-ink-muted border border-hairline-strong focus:outline-none focus:border-ink transition-colors"
+                  className="w-full rounded-[4px] bg-elevated pl-8 pr-7 py-2 sm:py-1.5 text-sm sm:text-[13px] text-ink placeholder:text-ink-muted border border-hairline-strong focus:outline-none focus:border-ink transition-colors"
                 />
                 {searchQuery && (
                   <button
@@ -432,7 +446,7 @@ export default function SwimDashboardClient({ schedule }: { schedule: Schedule }
                   aria-label="Filter by community centre"
                   value={activeCentre}
                   onChange={(e) => setSelectedCentre(e.target.value)}
-                  className="w-full appearance-none rounded-[4px] bg-elevated pl-3 pr-7 py-1.5 text-xs sm:text-[13px] text-ink border border-hairline-strong focus:outline-none focus:border-ink transition-colors cursor-pointer"
+                  className="w-full appearance-none rounded-[4px] bg-elevated pl-3 pr-7 py-2 sm:py-1.5 text-sm sm:text-[13px] text-ink border border-hairline-strong focus:outline-none focus:border-ink transition-colors cursor-pointer"
                 >
                   <option value="">All centres</option>
                   {availableCentres.map((centre) => (
