@@ -133,6 +133,7 @@ def main(days=14, fallback_path=DEFAULT_FALLBACK_SCHEDULE_PATH):
         ("Oakville", fetch_oakville),
         ("Burlington", fetch_burlington),
         ("Mississauga", fetch_mississauga),
+        ("YMCA", fetch_ymca),
     ]
 
     city_events = {}
@@ -186,11 +187,6 @@ def main(days=14, fallback_path=DEFAULT_FALLBACK_SCHEDULE_PATH):
             flush=True,
         )
         sys.exit(1)
-
-    print("--- YMCA ---", flush=True)
-    ymca_events = fetch_ymca(days)
-    city_events["YMCA"] = ymca_events
-    print(f"YMCA: {len(ymca_events)} events\n", flush=True)
 
     all_events = (
         city_events["Oakville"]

@@ -20,6 +20,7 @@ import requests
 import burlington_fetcher
 import mississauga_fetcher
 import oakville_fetcher
+import ymca_fetcher
 
 pytestmark = pytest.mark.live
 
@@ -166,3 +167,8 @@ def test_live_burlington_api_parity(deployed_schedule):
 def test_live_mississauga_api_parity(deployed_schedule):
     live_events = mississauga_fetcher.fetch_schedule(days=14)
     _assert_city_live_parity("Mississauga", live_events, deployed_schedule["events"])
+
+
+def test_live_ymca_api_parity(deployed_schedule):
+    live_events = ymca_fetcher.fetch_schedule(days=14)
+    _assert_city_live_parity("YMCA", live_events, deployed_schedule["events"])
