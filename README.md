@@ -95,3 +95,10 @@ All fetchers return a normalised list of events with required keys `city`, `cent
 - 🔍 **City, centre & search filters** — filter by All / Oakville (blue) / Burlington (emerald) / Mississauga (rose) / YMCA (amber), narrow by community centre dropdown, or search by activity, pool, or centre with one-click reset
 - ⏱️ **Live Ontario clock** — highlights **Open Now** and **Starting Soon** (within 90 minutes, updating every 60s on Today), and moves already-ended sessions into a collapsed **Earlier today** section
 - 🏊 **Pool details & availability** — displays sub-facility (`Leisure Pool`, `Lap Pool`, `Therapeutic Pool`, etc.), `"FULL"` / remaining spots badges, external booking/details links, ⭐ **Sensory Swim** badges, and 📍 **Google Maps** links powered by `centres.json`
+
+---
+
+## 📚 Further documentation
+
+- **Municipal API specs, data schema & workflow details:** [`docs/municipal-apis.md`](docs/municipal-apis.md)
+- **Coding agent guidelines:** [`AGENTS.md`](AGENTS.md) and [`dashboard/AGENTS.md`](dashboard/AGENTS.md)
