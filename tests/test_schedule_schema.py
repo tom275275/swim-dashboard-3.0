@@ -66,3 +66,26 @@ def test_committed_schedule_json_matches_contract():
                 f"Events out of order at index {idx}: {prev_sort_key} > {sort_key}"
             )
         prev_sort_key = sort_key
+
+
+def test_every_schedule_center_exists_in_centres_json_with_address():
+    centres = json.loads(CENTRES_PATH.read_text())
+    schedule = json.loads(SCHEDULE_PATH.read_text())
+
+    schedule_centers = sorted({event["center"] for event in schedule["events"]})
+    assert schedule_centers, "Expected at least one center in schedule.json"
+
+    missing = [center for center in schedule_centers if center not in centres]
+    assert not missing, (
+        f"Centres present in dashboard/public/schedule.json missing from centres.json: {missing}"
+    )
+
+    missing_address = [
+        center
+        for center in schedule_centers
+        if not isinstance(centres[center].get("address"), str)
+        or not centres[center]["address"].strip()
+    ]
+    assert not missing_address, (
+        f"Centres in centres.json missing a non-empty address: {missing_address}"
+    )
