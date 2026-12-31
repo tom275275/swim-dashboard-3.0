@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-30T17:42:52Z",
+  "generated_at": "2026-12-31T17:56:56Z",
   "days_fetched": 14,
-  "total_events": 1571,
+  "total_events": 1588,
   "centres": {
     "Aldershot Pool": {
       "city": "Burlington",
@@ -93,1493 +93,6 @@
     }
   },
   "events": [
-    {
-      "city": "Burlington",
-      "center": "Centennial Pool",
-      "facility": "Lap Pool",
-      "activity": "Lap Swim",
-      "date": "2026-12-30",
-      "start_time": "05:30",
-      "end_time": "08:00",
-      "source": "perfectmind",
-      "spots": "22 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
-      "center": "Tansley Woods Community Centre",
-      "facility": "Lap Pool",
-      "activity": "Lap Swim",
-      "date": "2026-12-30",
-      "start_time": "05:30",
-      "end_time": "08:10",
-      "source": "perfectmind",
-      "spots": "11 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Oakville",
-      "center": "Oakville Trafalgar Community Centre",
-      "facility": "Pool",
-      "activity": "Length Swim",
-      "date": "2026-12-30",
-      "start_time": "06:00",
-      "end_time": "07:30",
-      "source": "perfectmind",
-      "spots": "45 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Glen Abbey Community Centre",
-      "facility": "Pool",
-      "activity": "Length Swim",
-      "date": "2026-12-30",
-      "start_time": "06:00",
-      "end_time": "07:30",
-      "source": "perfectmind",
-      "spots": "49 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Burlington",
-      "center": "Aldershot Pool",
-      "facility": "Lap Pool",
-      "activity": "Lap Swim",
-      "date": "2026-12-30",
-      "start_time": "06:00",
-      "end_time": "08:30",
-      "source": "perfectmind",
-      "spots": "22 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Frank McKechnie Community Centre",
-      "facility": "Frank McKechnie CC Main Pool",
-      "activity": "Lane & Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "06:30",
-      "end_time": "12:55",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/159200"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Mississauga Valley Community Centre",
-      "facility": "Miss Valley CC Therapeutic Pool",
-      "activity": "Adult Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "06:30",
-      "end_time": "09:25",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/159033"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Mississauga Valley Community Centre",
-      "facility": "Miss Valley CC Terry Fox Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "06:30",
-      "end_time": "09:25",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/159019"
-    },
-    {
-      "city": "YMCA",
-      "center": "YMCA Oakville",
-      "facility": "Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "06:30",
-      "end_time": "08:45",
-      "source": "ninja_tables",
-      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Carmen Corbasson Community Centre",
-      "facility": "Carmen Corbasson CC Main & Therap. Pool",
-      "activity": "Lane & Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "06:45",
-      "end_time": "08:55",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/164115"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "07:00",
-      "end_time": "08:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/164453"
-    },
-    {
-      "city": "Burlington",
-      "center": "Angela Coughlan Pool",
-      "facility": "Lap Pool",
-      "activity": "Lap Swim",
-      "date": "2026-12-30",
-      "start_time": "07:05",
-      "end_time": "08:30",
-      "source": "perfectmind",
-      "spots": "27 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Meadowvale Community Centre",
-      "facility": "Meadowvale CC Therapeutic Pool",
-      "activity": "Adult Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "07:05",
-      "end_time": "09:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/163460"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Meadowvale Community Centre",
-      "facility": "Meadowvale CC Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "07:05",
-      "end_time": "09:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/163464"
-    },
-    {
-      "city": "Oakville",
-      "center": "Iroquois Ridge Community Centre",
-      "facility": "Pool",
-      "activity": "Length Swim",
-      "date": "2026-12-30",
-      "start_time": "07:30",
-      "end_time": "09:00",
-      "source": "perfectmind",
-      "spots": "39 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Iroquois Ridge Community Centre",
-      "facility": "Pool",
-      "activity": "Water Walking (2 lanes only)",
-      "date": "2026-12-30",
-      "start_time": "07:30",
-      "end_time": "09:00",
-      "source": "perfectmind",
-      "spots": "19 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Sixteen Mile Sports Complex",
-      "facility": "Pool",
-      "activity": "Length Swim",
-      "date": "2026-12-30",
-      "start_time": "07:35",
-      "end_time": "09:05",
-      "source": "perfectmind",
-      "spots": "27 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Warm Water Pool",
-      "activity": "Adult Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "08:00",
-      "end_time": "09:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/164266"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Main Pool",
-      "activity": "Lane & Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "08:00",
-      "end_time": "08:55",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/164228"
-    },
-    {
-      "city": "Burlington",
-      "center": "Tansley Woods Community Centre",
-      "facility": "Lap Pool",
-      "activity": "Shallow Aquafit 19+",
-      "date": "2026-12-30",
-      "start_time": "08:15",
-      "end_time": "09:00",
-      "source": "perfectmind",
-      "spots": "9 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
-      "center": "Centennial Pool",
-      "facility": "Lap Pool",
-      "activity": "Combo Swim",
-      "date": "2026-12-30",
-      "start_time": "08:30",
-      "end_time": "10:00",
-      "source": "perfectmind",
-      "spots": "69 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Oakville",
-      "center": "Queen Elizabeth Park Community and Cultural Centre",
-      "facility": "Pool",
-      "activity": "Combo Swim",
-      "date": "2026-12-30",
-      "start_time": "09:00",
-      "end_time": "10:30",
-      "source": "perfectmind",
-      "spots": "98 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Oakville Trafalgar Community Centre",
-      "facility": "Leisure Pool",
-      "activity": "Healing Waters",
-      "date": "2026-12-30",
-      "start_time": "09:00",
-      "end_time": "10:00",
-      "source": "perfectmind",
-      "spots": "30 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Burlington",
-      "center": "Angela Coughlan Pool",
-      "facility": "Lap Pool",
-      "activity": "Combo Swim",
-      "date": "2026-12-30",
-      "start_time": "09:00",
-      "end_time": "10:55",
-      "source": "perfectmind",
-      "spots": "20 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
-      "center": "Aldershot Pool",
-      "facility": "Lap Pool",
-      "activity": "Shallow Aquafit 19+",
-      "date": "2026-12-30",
-      "start_time": "09:00",
-      "end_time": "09:45",
-      "source": "perfectmind",
-      "spots": "Full",
-      "is_full": true,
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
-      "center": "Aldershot Pool",
-      "facility": "Lap Pool",
-      "activity": "Water Running",
-      "date": "2026-12-30",
-      "start_time": "09:00",
-      "end_time": "10:00",
-      "source": "perfectmind",
-      "spots": "7 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
-      "center": "Angela Coughlan Pool",
-      "facility": "Leisure Pool",
-      "activity": "Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "09:00",
-      "end_time": "14:00",
-      "source": "perfectmind",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Carmen Corbasson Community Centre",
-      "facility": "Carmen Corbasson CC Therapeutic Pool",
-      "activity": "Drop In Oh My Aching Body",
-      "date": "2026-12-30",
-      "start_time": "09:00",
-      "end_time": "10:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-oh-my-aching-body/166105"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Warm Water Pool",
-      "activity": "Drop In Oh My Aching Body",
-      "date": "2026-12-30",
-      "start_time": "09:00",
-      "end_time": "10:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-oh-my-aching-body/164404"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Main Pool",
-      "activity": "Lane & Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "09:00",
-      "end_time": "09:55",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/164229"
-    },
-    {
-      "city": "Burlington",
-      "center": "Tansley Woods Community Centre",
-      "facility": "Lap Pool",
-      "activity": "Deep Aquafit 19+",
-      "date": "2026-12-30",
-      "start_time": "09:10",
-      "end_time": "09:55",
-      "source": "perfectmind",
-      "spots": "22 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
-      "center": "Tansley Woods Community Centre",
-      "facility": "Lap Pool",
-      "activity": "Shallow Aquafit 19+",
-      "date": "2026-12-30",
-      "start_time": "09:10",
-      "end_time": "09:55",
-      "source": "perfectmind",
-      "spots": "12 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Oakville",
-      "center": "Sixteen Mile Sports Complex",
-      "facility": "Leisure Pool",
-      "activity": "Healing Waters",
-      "date": "2026-12-30",
-      "start_time": "09:15",
-      "end_time": "10:15",
-      "source": "perfectmind",
-      "spots": "29 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Sixteen Mile Sports Complex",
-      "facility": "Pool",
-      "activity": "Waterfit",
-      "date": "2026-12-30",
-      "start_time": "09:15",
-      "end_time": "10:15",
-      "source": "perfectmind",
-      "spots": "9 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Glen Abbey Community Centre",
-      "facility": "Pool",
-      "activity": "Waterfit",
-      "date": "2026-12-30",
-      "start_time": "09:30",
-      "end_time": "10:30",
-      "source": "perfectmind",
-      "spots": "24 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Burlington",
-      "center": "Tansley Woods Community Centre",
-      "facility": "Leisure Pool",
-      "activity": "Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "09:30",
-      "end_time": "13:30",
-      "source": "perfectmind",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Meadowvale Community Centre",
-      "facility": "Meadowvale CC Therapeutic Pool",
-      "activity": "Drop In Oh My Aching Body",
-      "date": "2026-12-30",
-      "start_time": "09:30",
-      "end_time": "10:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-oh-my-aching-body/175895"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Meadowvale Community Centre",
-      "facility": "Meadowvale CC Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "09:30",
-      "end_time": "11:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/163471"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Mississauga Valley Community Centre",
-      "facility": "Miss Valley CC Terry Fox Main Pool",
-      "activity": "Drop In Aquafitness",
-      "date": "2026-12-30",
-      "start_time": "09:30",
-      "end_time": "10:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/162388"
-    },
-    {
-      "city": "YMCA",
-      "center": "YMCA Oakville",
-      "facility": "Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "09:45",
-      "end_time": "12:45",
-      "source": "ninja_tables",
-      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
-    },
-    {
-      "city": "Oakville",
-      "center": "Iroquois Ridge Community Centre",
-      "facility": "Pool",
-      "activity": "Combo Swim",
-      "date": "2026-12-30",
-      "start_time": "10:00",
-      "end_time": "11:30",
-      "source": "perfectmind",
-      "spots": "179 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Oakville Trafalgar Community Centre",
-      "facility": "Leisure Pool",
-      "activity": "Leisure Swim - Leisure Pool Only",
-      "date": "2026-12-30",
-      "start_time": "10:00",
-      "end_time": "11:00",
-      "source": "perfectmind",
-      "spots": "22 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Oakville Trafalgar Community Centre",
-      "facility": "Pool",
-      "activity": "Waterfit",
-      "date": "2026-12-30",
-      "start_time": "10:00",
-      "end_time": "11:00",
-      "source": "perfectmind",
-      "spots": "11 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Burlington",
-      "center": "Tansley Woods Community Centre",
-      "facility": "Lap Pool",
-      "activity": "Combo Swim",
-      "date": "2026-12-30",
-      "start_time": "10:00",
-      "end_time": "11:55",
-      "source": "perfectmind",
-      "spots": "67 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
-      "center": "Aldershot Pool",
-      "facility": "Lap Pool",
-      "activity": "Combo Swim",
-      "date": "2026-12-30",
-      "start_time": "10:00",
-      "end_time": "11:55",
-      "source": "perfectmind",
-      "spots": "47 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
-      "center": "Centennial Pool",
-      "facility": "Lap Pool",
-      "activity": "Water Running",
-      "date": "2026-12-30",
-      "start_time": "10:00",
-      "end_time": "10:55",
-      "source": "perfectmind",
-      "spots": "23 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Carmen Corbasson Community Centre",
-      "facility": "Carmen Corbasson CC Therapeutic Pool",
-      "activity": "Drop In Hip & Knee",
-      "date": "2026-12-30",
-      "start_time": "10:00",
-      "end_time": "11:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-hip-knee/166104"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Main Pool",
-      "activity": "Drop In Aquafitness",
-      "date": "2026-12-30",
-      "start_time": "10:00",
-      "end_time": "11:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/164230"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Warm Water Pool",
-      "activity": "Drop In Hip & Knee",
-      "date": "2026-12-30",
-      "start_time": "10:00",
-      "end_time": "11:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-hip-knee/164328"
-    },
-    {
-      "city": "Burlington",
-      "center": "Centennial Pool",
-      "facility": "Lap Pool",
-      "activity": "Shallow Aquafit 19+",
-      "date": "2026-12-30",
-      "start_time": "10:05",
-      "end_time": "10:50",
-      "source": "perfectmind",
-      "spots": "Full",
-      "is_full": true,
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Oakville",
-      "center": "Sixteen Mile Sports Complex",
-      "facility": "Pool",
-      "activity": "Combo Swim - Lap Pool Only",
-      "date": "2026-12-30",
-      "start_time": "10:30",
-      "end_time": "12:00",
-      "source": "perfectmind",
-      "spots": "76 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Sixteen Mile Sports Complex",
-      "facility": "Leisure Pool",
-      "activity": "Gentle Waterfit",
-      "date": "2026-12-30",
-      "start_time": "10:30",
-      "end_time": "11:30",
-      "source": "perfectmind",
-      "spots": "10 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Glen Abbey Community Centre",
-      "facility": "Pool",
-      "activity": "Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "10:30",
-      "end_time": "12:00",
-      "source": "perfectmind",
-      "spots": "119 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Queen Elizabeth Park Community and Cultural Centre",
-      "facility": "Pool",
-      "activity": "Waterfit Drop-in",
-      "date": "2026-12-30",
-      "start_time": "10:30",
-      "end_time": "11:30",
-      "source": "perfectmind",
-      "spots": "31 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Meadowvale Community Centre",
-      "facility": "Meadowvale CC Therapeutic Pool",
-      "activity": "Drop In Shoulder, Back & Core H20",
-      "date": "2026-12-30",
-      "start_time": "10:30",
-      "end_time": "11:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-shoulder-back-core-h20/163734"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Mississauga Valley Community Centre",
-      "facility": "Miss Valley CC Therapeutic Pool",
-      "activity": "Adult Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "10:30",
-      "end_time": "11:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/159036"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Mississauga Valley Community Centre",
-      "facility": "Miss Valley CC Terry Fox Main Pool",
-      "activity": "Drop In Deep End Aquafitness",
-      "date": "2026-12-30",
-      "start_time": "10:30",
-      "end_time": "11:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-deep-end-aquafitness/162389"
-    },
-    {
-      "city": "Oakville",
-      "center": "Oakville Trafalgar Community Centre",
-      "facility": "Pool",
-      "activity": "Deep Water Walking",
-      "date": "2026-12-30",
-      "start_time": "11:00",
-      "end_time": "12:00",
-      "source": "perfectmind",
-      "spots": "20 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Oakville Trafalgar Community Centre",
-      "facility": "Pool",
-      "activity": "Waterfit - Shallow Water Only",
-      "date": "2026-12-30",
-      "start_time": "11:00",
-      "end_time": "12:00",
-      "source": "perfectmind",
-      "spots": "27 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Burlington",
-      "center": "Centennial Pool",
-      "facility": "Lap Pool",
-      "activity": "Lap Swim 55+",
-      "date": "2026-12-30",
-      "start_time": "11:00",
-      "end_time": "12:00",
-      "source": "perfectmind",
-      "spots": "23 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
-      "center": "Angela Coughlan Pool",
-      "facility": "Lap Pool",
-      "activity": "Lap Swim",
-      "date": "2026-12-30",
-      "start_time": "11:00",
-      "end_time": "13:00",
-      "source": "perfectmind",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Warm Water Pool",
-      "activity": "Drop In Warm Water Strength Training",
-      "date": "2026-12-30",
-      "start_time": "11:00",
-      "end_time": "12:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-warm-water-strength-training/164284"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Main Pool",
-      "activity": "Lane & Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "11:05",
-      "end_time": "13:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/164231"
-    },
-    {
-      "city": "Oakville",
-      "center": "Queen Elizabeth Park Community and Cultural Centre",
-      "facility": "Pool",
-      "activity": "Healing Waters",
-      "date": "2026-12-30",
-      "start_time": "11:30",
-      "end_time": "12:30",
-      "source": "perfectmind",
-      "spots": "99 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Iroquois Ridge Community Centre",
-      "facility": "Pool",
-      "activity": "Length Swim",
-      "date": "2026-12-30",
-      "start_time": "11:30",
-      "end_time": "13:00",
-      "source": "perfectmind",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Iroquois Ridge Community Centre",
-      "facility": "Pool",
-      "activity": "Water Walking (2 lanes only)",
-      "date": "2026-12-30",
-      "start_time": "11:30",
-      "end_time": "13:00",
-      "source": "perfectmind",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Carmen Corbasson Community Centre",
-      "facility": "Carmen Corbasson CC Main & Therap. Pool",
-      "activity": "Lane & Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "11:30",
-      "end_time": "12:55",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/164116"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Churchill Meadows Community Centre",
-      "facility": "Churchill Mdws CC Therapeutic Pool",
-      "activity": "Adult Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "11:30",
-      "end_time": "13:55",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/167147"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Churchill Meadows Community Centre",
-      "facility": "Churchill Mdws CC Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "11:30",
-      "end_time": "12:55",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/167130"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Meadowvale Community Centre",
-      "facility": "Meadowvale CC Therapeutic Pool",
-      "activity": "Adult Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "11:35",
-      "end_time": "13:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/163481"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Meadowvale Community Centre",
-      "facility": "Meadowvale CC Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "11:35",
-      "end_time": "13:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/163473"
-    },
-    {
-      "city": "Oakville",
-      "center": "Glen Abbey Community Centre",
-      "facility": "Pool",
-      "activity": "Length Swim",
-      "date": "2026-12-30",
-      "start_time": "12:00",
-      "end_time": "14:00",
-      "source": "perfectmind",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Burlington",
-      "center": "Centennial Pool",
-      "facility": "Lap Pool",
-      "activity": "Lap Swim",
-      "date": "2026-12-30",
-      "start_time": "12:00",
-      "end_time": "13:00",
-      "source": "perfectmind",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
-      "center": "Tansley Woods Community Centre",
-      "facility": "Lap Pool",
-      "activity": "Lap Swim",
-      "date": "2026-12-30",
-      "start_time": "12:00",
-      "end_time": "13:30",
-      "source": "perfectmind",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
-      "center": "Aldershot Pool",
-      "facility": "Lap Pool",
-      "activity": "Lap Swim",
-      "date": "2026-12-30",
-      "start_time": "12:00",
-      "end_time": "13:30",
-      "source": "perfectmind",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Warm Water Pool",
-      "activity": "Adult Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "12:00",
-      "end_time": "13:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/164268"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Mississauga Valley Community Centre",
-      "facility": "Miss Valley CC Therapeutic Pool",
-      "activity": "Drop In Aqua Yoga & Toning",
-      "date": "2026-12-30",
-      "start_time": "12:00",
-      "end_time": "13:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aqua-yoga-toning/162385"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Mississauga Valley Community Centre",
-      "facility": "Miss Valley CC Terry Fox Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "12:00",
-      "end_time": "15:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/159026"
-    },
-    {
-      "city": "Oakville",
-      "center": "Sixteen Mile Sports Complex",
-      "facility": "Pool",
-      "activity": "Length Swim",
-      "date": "2026-12-30",
-      "start_time": "12:15",
-      "end_time": "13:45",
-      "source": "perfectmind",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Oakville Trafalgar Community Centre",
-      "facility": "Pool",
-      "activity": "Length Swim",
-      "date": "2026-12-30",
-      "start_time": "12:15",
-      "end_time": "13:45",
-      "source": "perfectmind",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Sixteen Mile Sports Complex",
-      "facility": "Leisure Pool",
-      "activity": "Leisure Swim - Leisure Pool Only",
-      "date": "2026-12-30",
-      "start_time": "12:30",
-      "end_time": "14:00",
-      "source": "perfectmind",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Queen Elizabeth Park Community and Cultural Centre",
-      "facility": "Pool",
-      "activity": "Length Swim",
-      "date": "2026-12-30",
-      "start_time": "12:30",
-      "end_time": "14:00",
-      "source": "perfectmind",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Burlington",
-      "center": "Angela Coughlan Pool",
-      "facility": "Lap Pool",
-      "activity": "Combo Swim",
-      "date": "2026-12-30",
-      "start_time": "13:00",
-      "end_time": "14:00",
-      "source": "perfectmind",
-      "spots": "11 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Carmen Corbasson Community Centre",
-      "facility": "Carmen Corbasson CC Therapeutic Pool",
-      "activity": "Adult Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "13:00",
-      "end_time": "14:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/164111"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Carmen Corbasson Community Centre",
-      "facility": "Carmen Corbasson CC Main Pool",
-      "activity": "Drop In Water Running",
-      "date": "2026-12-30",
-      "start_time": "13:00",
-      "end_time": "14:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-water-running/166103"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Churchill Meadows Community Centre",
-      "facility": "Churchill Mdws CC Main Pool",
-      "activity": "Drop In Deep End Aquafitness",
-      "date": "2026-12-30",
-      "start_time": "13:00",
-      "end_time": "14:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-deep-end-aquafitness/167305"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Warm Water Pool",
-      "activity": "Therapeutic Time",
-      "date": "2026-12-30",
-      "start_time": "13:00",
-      "end_time": "15:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/therapeutic-time/164288"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Meadowvale Community Centre",
-      "facility": "Meadowvale CC Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "13:00",
-      "end_time": "15:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/166327"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Mississauga Valley Community Centre",
-      "facility": "Miss Valley CC Therapeutic Pool",
-      "activity": "Adult Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "13:00",
-      "end_time": "15:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/159040"
-    },
-    {
-      "city": "Burlington",
-      "center": "Tansley Woods Community Centre",
-      "facility": "Lap Pool",
-      "activity": "Fun Swim",
-      "date": "2026-12-30",
-      "start_time": "13:35",
-      "end_time": "15:30",
-      "source": "perfectmind",
-      "spots": "236 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
-      "center": "Aldershot Pool",
-      "facility": "Lap Pool",
-      "activity": "Water Running",
-      "date": "2026-12-30",
-      "start_time": "13:35",
-      "end_time": "14:45",
-      "source": "perfectmind",
-      "spots": "23 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "YMCA",
-      "center": "YMCA Oakville",
-      "facility": "Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "13:45",
-      "end_time": "16:00",
-      "source": "ninja_tables",
-      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
-    },
-    {
-      "city": "Oakville",
-      "center": "Oakville Trafalgar Community Centre",
-      "facility": "Leisure Pool",
-      "activity": "Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "14:00",
-      "end_time": "15:30",
-      "source": "perfectmind",
-      "spots": "122 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Sixteen Mile Sports Complex",
-      "facility": "Pool",
-      "activity": "Length Swim (18+)",
-      "date": "2026-12-30",
-      "start_time": "14:00",
-      "end_time": "15:30",
-      "source": "perfectmind",
-      "spots": "25 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Burlington",
-      "center": "Aldershot Pool",
-      "facility": "Lap Pool",
-      "activity": "Shallow Aquafit 19+",
-      "date": "2026-12-30",
-      "start_time": "14:00",
-      "end_time": "14:45",
-      "source": "perfectmind",
-      "spots": "23 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Carmen Corbasson Community Centre",
-      "facility": "Carmen Corbasson CC Therapeutic Pool",
-      "activity": "Drop In Shoulder, Back & Core H20",
-      "date": "2026-12-30",
-      "start_time": "14:00",
-      "end_time": "15:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-shoulder-back-core-h20/166107"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Churchill Meadows Community Centre",
-      "facility": "Churchill Mdws CC Therapeutic Pool",
-      "activity": "Drop In Oh My Aching Body",
-      "date": "2026-12-30",
-      "start_time": "14:00",
-      "end_time": "15:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-oh-my-aching-body/167307"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Meadowvale Community Centre",
-      "facility": "Meadowvale CC Therapeutic Pool",
-      "activity": "Therapeutic Time",
-      "date": "2026-12-30",
-      "start_time": "15:00",
-      "end_time": "16:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/therapeutic-time/163560"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Churchill Meadows Community Centre",
-      "facility": "Churchill Mdws CC Therapeutic Pool",
-      "activity": "Sensory Friendly Swim",
-      "date": "2026-12-30",
-      "start_time": "15:45",
-      "end_time": "16:45",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/sensory-friendly-swim/167166"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Warm Water Pool",
-      "activity": "Parent & Tot Swim",
-      "date": "2026-12-30",
-      "start_time": "16:30",
-      "end_time": "17:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/parent-tot-swim/164253"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Churchill Meadows Community Centre",
-      "facility": "Churchill Mdws CC Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "17:00",
-      "end_time": "18:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/167133"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Churchill Meadows Community Centre",
-      "facility": "Churchill Mdws CC Therapeutic Pool",
-      "activity": "Parent & Tot Swim",
-      "date": "2026-12-30",
-      "start_time": "17:00",
-      "end_time": "18:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/parent-tot-swim/167165"
-    },
-    {
-      "city": "Burlington",
-      "center": "Angela Coughlan Pool",
-      "facility": "Leisure Pool",
-      "activity": "Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "17:30",
-      "end_time": "20:00",
-      "source": "perfectmind",
-      "spots": "7 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Warm Water Pool",
-      "activity": "Drop In Aqua Cycle-Therapeutic",
-      "date": "2026-12-30",
-      "start_time": "17:30",
-      "end_time": "18:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aqua-cycle-therapeutic/164291"
-    },
-    {
-      "city": "Burlington",
-      "center": "Centennial Pool",
-      "facility": "Lap Pool",
-      "activity": "Lap Swim",
-      "date": "2026-12-30",
-      "start_time": "18:15",
-      "end_time": "19:45",
-      "source": "perfectmind",
-      "spots": "24 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Warm Water Pool",
-      "activity": "Drop In Warm Water Strength Training",
-      "date": "2026-12-30",
-      "start_time": "18:30",
-      "end_time": "19:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-warm-water-strength-training/164287"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Mississauga Valley Community Centre",
-      "facility": "Miss Valley CC Therapeutic Pool",
-      "activity": "Drop In Warm Water Strength Training",
-      "date": "2026-12-30",
-      "start_time": "18:30",
-      "end_time": "19:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-warm-water-strength-training/162383"
-    },
-    {
-      "city": "Oakville",
-      "center": "White Oaks Pool",
-      "facility": "Pool",
-      "activity": "Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "19:00",
-      "end_time": "20:30",
-      "source": "perfectmind",
-      "spots": "120 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "White Oaks Pool",
-      "facility": "Pool",
-      "activity": "Length Swim (1-Lane Only)",
-      "date": "2026-12-30",
-      "start_time": "19:00",
-      "end_time": "20:30",
-      "source": "perfectmind",
-      "spots": "3 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "YMCA",
-      "center": "YMCA Oakville",
-      "facility": "Leisure Pool",
-      "activity": "Family Swim",
-      "date": "2026-12-30",
-      "start_time": "19:00",
-      "end_time": "20:00",
-      "source": "ninja_tables",
-      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
-    },
-    {
-      "city": "Oakville",
-      "center": "Iroquois Ridge Community Centre",
-      "facility": "Pool",
-      "activity": "Combo Swim",
-      "date": "2026-12-30",
-      "start_time": "19:30",
-      "end_time": "21:00",
-      "source": "perfectmind",
-      "spots": "175 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Mississauga Valley Community Centre",
-      "facility": "Miss Valley CC Terry Fox Main Pool",
-      "activity": "Drop In Aqua Cycle",
-      "date": "2026-12-30",
-      "start_time": "19:30",
-      "end_time": "20:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aqua-cycle/162387"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Mississauga Valley Community Centre",
-      "facility": "Miss Valley CC Therapeutic Pool",
-      "activity": "Therapeutic Time",
-      "date": "2026-12-30",
-      "start_time": "19:30",
-      "end_time": "20:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/therapeutic-time/159067"
-    },
-    {
-      "city": "YMCA",
-      "center": "YMCA Oakville",
-      "facility": "Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "19:30",
-      "end_time": "21:00",
-      "source": "ninja_tables",
-      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Warm Water Pool",
-      "activity": "Adult Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "19:35",
-      "end_time": "20:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/164272"
-    },
-    {
-      "city": "Oakville",
-      "center": "Glen Abbey Community Centre",
-      "facility": "Pool",
-      "activity": "Youth Length Swim",
-      "date": "2026-12-30",
-      "start_time": "19:45",
-      "end_time": "20:30",
-      "source": "perfectmind",
-      "spots": "23 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Sixteen Mile Sports Complex",
-      "facility": "Leisure Pool",
-      "activity": "Leisure Swim - Leisure Pool Only",
-      "date": "2026-12-30",
-      "start_time": "20:00",
-      "end_time": "21:30",
-      "source": "perfectmind",
-      "spots": "24 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Sixteen Mile Sports Complex",
-      "facility": "Pool",
-      "activity": "Length Swim",
-      "date": "2026-12-30",
-      "start_time": "20:00",
-      "end_time": "21:30",
-      "source": "perfectmind",
-      "spots": "33 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Burlington",
-      "center": "Angela Coughlan Pool",
-      "facility": "Lap Pool",
-      "activity": "Lap Swim",
-      "date": "2026-12-30",
-      "start_time": "20:00",
-      "end_time": "22:00",
-      "source": "perfectmind",
-      "spots": "25 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
-      "center": "Aldershot Pool",
-      "facility": "Lap Pool",
-      "activity": "Combo Swim",
-      "date": "2026-12-30",
-      "start_time": "20:05",
-      "end_time": "21:30",
-      "source": "perfectmind",
-      "spots": "42 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Oakville",
-      "center": "Glen Abbey Community Centre",
-      "facility": "Pool",
-      "activity": "Length Swim",
-      "date": "2026-12-30",
-      "start_time": "20:30",
-      "end_time": "22:00",
-      "source": "perfectmind",
-      "spots": "50 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Oakville",
-      "center": "Oakville Trafalgar Community Centre",
-      "facility": "Pool",
-      "activity": "Length Swim",
-      "date": "2026-12-30",
-      "start_time": "20:30",
-      "end_time": "22:00",
-      "source": "perfectmind",
-      "spots": "50 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Clarkson Community Centre",
-      "facility": "Clarkson CC Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "20:30",
-      "end_time": "21:30",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/164236"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Frank McKechnie Community Centre",
-      "facility": "Frank McKechnie CC Main Pool",
-      "activity": "Lane & Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "20:35",
-      "end_time": "22:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/159203"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Mississauga Valley Community Centre",
-      "facility": "Miss Valley CC Therapeutic Pool",
-      "activity": "Adult Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "20:35",
-      "end_time": "22:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/159045"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Mississauga Valley Community Centre",
-      "facility": "Miss Valley CC Terry Fox Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "20:35",
-      "end_time": "22:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/159029"
-    },
-    {
-      "city": "Oakville",
-      "center": "Iroquois Ridge Community Centre",
-      "facility": "Pool",
-      "activity": "Length Swim",
-      "date": "2026-12-30",
-      "start_time": "21:05",
-      "end_time": "22:05",
-      "source": "perfectmind",
-      "spots": "43 spots left",
-      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Carmen Corbasson Community Centre",
-      "facility": "Carmen Corbasson CC Main & Therap. Pool",
-      "activity": "Lane & Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "21:05",
-      "end_time": "22:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/164122"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Meadowvale Community Centre",
-      "facility": "Meadowvale CC Therapeutic Pool",
-      "activity": "Adult Leisure Swim",
-      "date": "2026-12-30",
-      "start_time": "21:05",
-      "end_time": "22:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/163485"
-    },
-    {
-      "city": "Mississauga",
-      "center": "Meadowvale Community Centre",
-      "facility": "Meadowvale CC Main Pool",
-      "activity": "Lane Swim",
-      "date": "2026-12-30",
-      "start_time": "21:05",
-      "end_time": "22:00",
-      "source": "active_communities",
-      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/163477"
-    },
     {
       "city": "Burlington",
       "center": "Angela Coughlan Pool",
@@ -1893,19 +406,6 @@
     },
     {
       "city": "Burlington",
-      "center": "Angela Coughlan Pool",
-      "facility": "Leisure Pool",
-      "activity": "Leisure Swim",
-      "date": "2026-12-31",
-      "start_time": "09:00",
-      "end_time": "14:30",
-      "source": "perfectmind",
-      "spots": "Full",
-      "is_full": true,
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
-    },
-    {
-      "city": "Burlington",
       "center": "Aldershot Pool",
       "facility": "Lap Pool",
       "activity": "Water Running",
@@ -1914,6 +414,17 @@
       "end_time": "10:00",
       "source": "perfectmind",
       "spots": "19 spots left",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Burlington",
+      "center": "Angela Coughlan Pool",
+      "facility": "Leisure Pool",
+      "activity": "Leisure Swim",
+      "date": "2026-12-31",
+      "start_time": "09:00",
+      "end_time": "14:30",
+      "source": "perfectmind",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2007,6 +518,17 @@
       "source": "perfectmind",
       "spots": "59 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Churchill Meadows Community Centre",
+      "facility": "Churchill Mdws CC Therapeutic Pool",
+      "activity": "Drop In Hip & Knee",
+      "date": "2026-12-31",
+      "start_time": "09:30",
+      "end_time": "10:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-hip-knee/167309"
     },
     {
       "city": "Mississauga",
@@ -2269,7 +791,6 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "29 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2281,20 +802,7 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "14 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
-    },
-    {
-      "city": "Burlington",
-      "center": "Tansley Woods Community Centre",
-      "facility": "Lap Pool",
-      "activity": "Fun Swim",
-      "date": "2026-12-31",
-      "start_time": "11:30",
-      "end_time": "13:30",
-      "source": "perfectmind",
-      "spots": "285 spots left",
-      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
       "city": "Burlington",
@@ -2306,6 +814,17 @@
       "end_time": "12:30",
       "source": "perfectmind",
       "spots": "21 spots left",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Burlington",
+      "center": "Tansley Woods Community Centre",
+      "facility": "Lap Pool",
+      "activity": "Fun Swim",
+      "date": "2026-12-31",
+      "start_time": "11:30",
+      "end_time": "13:30",
+      "source": "perfectmind",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2372,7 +891,6 @@
       "start_time": "11:45",
       "end_time": "13:15",
       "source": "perfectmind",
-      "spots": "29 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2384,7 +902,6 @@
       "start_time": "12:00",
       "end_time": "14:00",
       "source": "perfectmind",
-      "spots": "48 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2396,7 +913,6 @@
       "start_time": "12:00",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "21 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2408,7 +924,6 @@
       "start_time": "12:00",
       "end_time": "13:30",
       "source": "perfectmind",
-      "spots": "25 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2420,7 +935,6 @@
       "start_time": "12:00",
       "end_time": "13:30",
       "source": "perfectmind",
-      "spots": "23 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2465,7 +979,6 @@
       "start_time": "12:15",
       "end_time": "13:45",
       "source": "perfectmind",
-      "spots": "27 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2477,7 +990,6 @@
       "start_time": "12:15",
       "end_time": "13:45",
       "source": "perfectmind",
-      "spots": "46 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2489,7 +1001,6 @@
       "start_time": "12:30",
       "end_time": "14:00",
       "source": "perfectmind",
-      "spots": "35 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2501,7 +1012,6 @@
       "start_time": "12:30",
       "end_time": "14:30",
       "source": "perfectmind",
-      "spots": "9 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2535,7 +1045,7 @@
       "start_time": "13:15",
       "end_time": "14:30",
       "source": "perfectmind",
-      "spots": "42 spots left",
+      "spots": "33 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2569,7 +1079,7 @@
       "start_time": "14:00",
       "end_time": "15:00",
       "source": "perfectmind",
-      "spots": "58 spots left",
+      "spots": "53 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2625,7 +1135,8 @@
       "start_time": "09:30",
       "end_time": "11:25",
       "source": "perfectmind",
-      "spots": "7 spots left",
+      "spots": "Full",
+      "is_full": true,
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2637,7 +1148,7 @@
       "start_time": "09:30",
       "end_time": "11:25",
       "source": "perfectmind",
-      "spots": "73 spots left",
+      "spots": "69 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2672,7 +1183,7 @@
       "start_time": "06:00",
       "end_time": "07:30",
       "source": "perfectmind",
-      "spots": "31 spots left",
+      "spots": "28 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2684,7 +1195,7 @@
       "start_time": "06:00",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "16 spots left",
+      "spots": "13 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2696,7 +1207,7 @@
       "start_time": "06:45",
       "end_time": "09:45",
       "source": "perfectmind",
-      "spots": "25 spots left",
+      "spots": "23 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2741,7 +1252,7 @@
       "start_time": "07:15",
       "end_time": "08:45",
       "source": "perfectmind",
-      "spots": "48 spots left",
+      "spots": "47 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -2843,7 +1354,7 @@
       "start_time": "09:05",
       "end_time": "09:50",
       "source": "perfectmind",
-      "spots": "20 spots left",
+      "spots": "19 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2880,7 +1391,7 @@
       "start_time": "09:30",
       "end_time": "13:25",
       "source": "perfectmind",
-      "spots": "75 spots left",
+      "spots": "71 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2892,7 +1403,7 @@
       "start_time": "10:00",
       "end_time": "13:30",
       "source": "perfectmind",
-      "spots": "46 spots left",
+      "spots": "44 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2904,7 +1415,7 @@
       "start_time": "10:00",
       "end_time": "11:55",
       "source": "perfectmind",
-      "spots": "71 spots left",
+      "spots": "70 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2950,7 +1461,7 @@
       "start_time": "10:30",
       "end_time": "11:45",
       "source": "perfectmind",
-      "spots": "72 spots left",
+      "spots": "71 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -2996,7 +1507,7 @@
       "start_time": "12:00",
       "end_time": "13:25",
       "source": "perfectmind",
-      "spots": "29 spots left",
+      "spots": "28 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3030,7 +1541,7 @@
       "start_time": "12:05",
       "end_time": "13:25",
       "source": "perfectmind",
-      "spots": "25 spots left",
+      "spots": "24 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3053,7 +1564,7 @@
       "start_time": "12:15",
       "end_time": "13:45",
       "source": "perfectmind",
-      "spots": "37 spots left",
+      "spots": "31 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3065,7 +1576,7 @@
       "start_time": "12:15",
       "end_time": "13:45",
       "source": "perfectmind",
-      "spots": "40 spots left",
+      "spots": "39 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3088,7 +1599,7 @@
       "start_time": "12:30",
       "end_time": "14:00",
       "source": "perfectmind",
-      "spots": "39 spots left",
+      "spots": "38 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3100,7 +1611,7 @@
       "start_time": "12:30",
       "end_time": "14:00",
       "source": "perfectmind",
-      "spots": "40 spots left",
+      "spots": "36 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3123,7 +1634,7 @@
       "start_time": "13:05",
       "end_time": "14:35",
       "source": "perfectmind",
-      "spots": "28 spots left",
+      "spots": "23 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3249,7 +1760,7 @@
       "start_time": "14:00",
       "end_time": "15:30",
       "source": "perfectmind",
-      "spots": "198 spots left",
+      "spots": "191 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3273,7 +1784,7 @@
       "start_time": "14:00",
       "end_time": "15:30",
       "source": "perfectmind",
-      "spots": "150 spots left",
+      "spots": "148 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3296,7 +1807,7 @@
       "start_time": "14:45",
       "end_time": "16:45",
       "source": "perfectmind",
-      "spots": "75 spots left",
+      "spots": "65 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3308,7 +1819,7 @@
       "start_time": "16:00",
       "end_time": "17:00",
       "source": "perfectmind",
-      "spots": "38 spots left",
+      "spots": "37 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3320,7 +1831,7 @@
       "start_time": "17:00",
       "end_time": "18:30",
       "source": "perfectmind",
-      "spots": "141 spots left",
+      "spots": "130 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3366,7 +1877,7 @@
       "start_time": "06:00",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "20 spots left",
+      "spots": "18 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3378,7 +1889,7 @@
       "start_time": "06:45",
       "end_time": "08:25",
       "source": "perfectmind",
-      "spots": "29 spots left",
+      "spots": "28 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3424,7 +1935,7 @@
       "start_time": "07:30",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "44 spots left",
+      "spots": "41 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3469,7 +1980,7 @@
       "start_time": "08:00",
       "end_time": "09:30",
       "source": "perfectmind",
-      "spots": "46 spots left",
+      "spots": "44 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3572,7 +2083,7 @@
       "start_time": "09:30",
       "end_time": "10:30",
       "source": "perfectmind",
-      "spots": "33 spots left",
+      "spots": "20 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3631,7 +2142,7 @@
       "start_time": "10:35",
       "end_time": "12:30",
       "source": "perfectmind",
-      "spots": "72 spots left",
+      "spots": "69 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3667,7 +2178,7 @@
       "start_time": "11:15",
       "end_time": "12:15",
       "source": "perfectmind",
-      "spots": "25 spots left",
+      "spots": "24 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3758,7 +2269,7 @@
       "start_time": "12:15",
       "end_time": "13:45",
       "source": "perfectmind",
-      "spots": "31 spots left",
+      "spots": "24 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3782,7 +2293,7 @@
       "start_time": "12:30",
       "end_time": "14:00",
       "source": "perfectmind",
-      "spots": "44 spots left",
+      "spots": "38 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3794,7 +2305,7 @@
       "start_time": "12:35",
       "end_time": "14:55",
       "source": "perfectmind",
-      "spots": "29 spots left",
+      "spots": "27 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3840,7 +2351,7 @@
       "start_time": "12:45",
       "end_time": "14:15",
       "source": "perfectmind",
-      "spots": "28 spots left",
+      "spots": "27 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3852,7 +2363,7 @@
       "start_time": "13:00",
       "end_time": "14:00",
       "source": "perfectmind",
-      "spots": "24 spots left",
+      "spots": "22 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -3943,7 +2454,7 @@
       "start_time": "14:00",
       "end_time": "15:30",
       "source": "perfectmind",
-      "spots": "197 spots left",
+      "spots": "196 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -3955,7 +2466,7 @@
       "start_time": "14:00",
       "end_time": "15:30",
       "source": "perfectmind",
-      "spots": "144 spots left",
+      "spots": "135 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4141,7 +2652,7 @@
       "start_time": "05:30",
       "end_time": "08:10",
       "source": "perfectmind",
-      "spots": "23 spots left",
+      "spots": "21 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -4153,7 +2664,7 @@
       "start_time": "06:00",
       "end_time": "07:30",
       "source": "perfectmind",
-      "spots": "47 spots left",
+      "spots": "46 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4165,7 +2676,7 @@
       "start_time": "06:00",
       "end_time": "07:30",
       "source": "perfectmind",
-      "spots": "46 spots left",
+      "spots": "45 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4300,7 +2811,7 @@
       "start_time": "07:30",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "47 spots left",
+      "spots": "46 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4381,7 +2892,7 @@
       "start_time": "08:30",
       "end_time": "10:00",
       "source": "perfectmind",
-      "spots": "71 spots left",
+      "spots": "69 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -4429,7 +2940,7 @@
       "start_time": "09:00",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "25 spots left",
+      "spots": "24 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -4453,7 +2964,7 @@
       "start_time": "09:00",
       "end_time": "09:45",
       "source": "perfectmind",
-      "spots": "7 spots left",
+      "spots": "1 spot left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -4465,7 +2976,7 @@
       "start_time": "09:00",
       "end_time": "10:00",
       "source": "perfectmind",
-      "spots": "18 spots left",
+      "spots": "17 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -4477,7 +2988,7 @@
       "start_time": "09:00",
       "end_time": "10:00",
       "source": "perfectmind",
-      "spots": "19 spots left",
+      "spots": "17 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -4522,8 +3033,7 @@
       "start_time": "09:10",
       "end_time": "09:55",
       "source": "perfectmind",
-      "spots": "Full",
-      "is_full": true,
+      "spots": "1 spot left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -4547,7 +3057,7 @@
       "start_time": "09:15",
       "end_time": "10:15",
       "source": "perfectmind",
-      "spots": "11 spots left",
+      "spots": "9 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4638,7 +3148,7 @@
       "start_time": "10:00",
       "end_time": "11:00",
       "source": "perfectmind",
-      "spots": "8 spots left",
+      "spots": "5 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4721,7 +3231,7 @@
       "start_time": "10:30",
       "end_time": "12:00",
       "source": "perfectmind",
-      "spots": "95 spots left",
+      "spots": "93 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4733,7 +3243,7 @@
       "start_time": "10:30",
       "end_time": "11:30",
       "source": "perfectmind",
-      "spots": "13 spots left",
+      "spots": "11 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4757,7 +3267,7 @@
       "start_time": "10:30",
       "end_time": "11:30",
       "source": "perfectmind",
-      "spots": "28 spots left",
+      "spots": "27 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4847,7 +3357,7 @@
       "start_time": "11:00",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "30 spots left",
+      "spots": "29 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -4905,7 +3415,7 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "43 spots left",
+      "spots": "40 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -4995,7 +3505,7 @@
       "start_time": "11:45",
       "end_time": "13:15",
       "source": "perfectmind",
-      "spots": "32 spots left",
+      "spots": "30 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -5007,7 +3517,7 @@
       "start_time": "12:00",
       "end_time": "14:00",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "48 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -5019,7 +3529,7 @@
       "start_time": "12:00",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "25 spots left",
+      "spots": "24 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -5043,7 +3553,7 @@
       "start_time": "12:00",
       "end_time": "13:30",
       "source": "perfectmind",
-      "spots": "29 spots left",
+      "spots": "30 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -5078,7 +3588,7 @@
       "start_time": "12:15",
       "end_time": "13:45",
       "source": "perfectmind",
-      "spots": "47 spots left",
+      "spots": "45 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -5114,7 +3624,7 @@
       "start_time": "13:00",
       "end_time": "14:30",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "48 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -5272,7 +3782,7 @@
       "start_time": "14:00",
       "end_time": "14:45",
       "source": "perfectmind",
-      "spots": "23 spots left",
+      "spots": "22 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -5462,7 +3972,7 @@
       "start_time": "19:15",
       "end_time": "20:00",
       "source": "perfectmind",
-      "spots": "29 spots left",
+      "spots": "28 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -5679,7 +4189,7 @@
       "start_time": "21:05",
       "end_time": "22:05",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "49 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -5780,7 +4290,7 @@
       "start_time": "06:00",
       "end_time": "07:30",
       "source": "perfectmind",
-      "spots": "39 spots left",
+      "spots": "36 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -5850,7 +4360,7 @@
       "start_time": "06:35",
       "end_time": "08:55",
       "source": "perfectmind",
-      "spots": "27 spots left",
+      "spots": "26 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -5906,7 +4416,7 @@
       "start_time": "07:30",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "46 spots left",
+      "spots": "45 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -5964,7 +4474,7 @@
       "start_time": "08:00",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "16 spots left",
+      "spots": "15 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -5998,8 +4508,7 @@
       "start_time": "08:10",
       "end_time": "08:55",
       "source": "perfectmind",
-      "spots": "Full",
-      "is_full": true,
+      "spots": "2 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6011,7 +4520,7 @@
       "start_time": "08:30",
       "end_time": "10:00",
       "source": "perfectmind",
-      "spots": "72 spots left",
+      "spots": "71 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6023,7 +4532,7 @@
       "start_time": "08:30",
       "end_time": "10:30",
       "source": "perfectmind",
-      "spots": "25 spots left",
+      "spots": "24 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6046,7 +4555,7 @@
       "start_time": "08:55",
       "end_time": "09:55",
       "source": "perfectmind",
-      "spots": "22 spots left",
+      "spots": "21 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6070,7 +4579,7 @@
       "start_time": "09:00",
       "end_time": "09:45",
       "source": "perfectmind",
-      "spots": "26 spots left",
+      "spots": "25 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6094,7 +4603,7 @@
       "start_time": "09:00",
       "end_time": "09:45",
       "source": "perfectmind",
-      "spots": "25 spots left",
+      "spots": "23 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6106,7 +4615,7 @@
       "start_time": "09:00",
       "end_time": "10:00",
       "source": "perfectmind",
-      "spots": "21 spots left",
+      "spots": "20 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6118,7 +4627,7 @@
       "start_time": "09:00",
       "end_time": "10:00",
       "source": "perfectmind",
-      "spots": "23 spots left",
+      "spots": "21 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6186,7 +4695,7 @@
       "start_time": "09:15",
       "end_time": "10:15",
       "source": "perfectmind",
-      "spots": "24 spots left",
+      "spots": "21 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6221,7 +4730,7 @@
       "start_time": "09:30",
       "end_time": "10:30",
       "source": "perfectmind",
-      "spots": "25 spots left",
+      "spots": "23 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6322,7 +4831,8 @@
       "start_time": "10:00",
       "end_time": "11:00",
       "source": "perfectmind",
-      "spots": "1 spot left",
+      "spots": "Full",
+      "is_full": true,
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6346,7 +4856,7 @@
       "start_time": "10:00",
       "end_time": "11:55",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "49 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6414,7 +4924,7 @@
       "start_time": "10:05",
       "end_time": "10:50",
       "source": "perfectmind",
-      "spots": "14 spots left",
+      "spots": "12 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6437,7 +4947,7 @@
       "start_time": "10:30",
       "end_time": "12:00",
       "source": "perfectmind",
-      "spots": "99 spots left",
+      "spots": "97 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6461,7 +4971,7 @@
       "start_time": "10:30",
       "end_time": "11:30",
       "source": "perfectmind",
-      "spots": "15 spots left",
+      "spots": "13 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6587,7 +5097,7 @@
       "start_time": "11:00",
       "end_time": "12:00",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "49 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6668,7 +5178,7 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "49 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6680,7 +5190,7 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "18 spots left",
+      "spots": "16 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6692,7 +5202,7 @@
       "start_time": "11:30",
       "end_time": "12:30",
       "source": "perfectmind",
-      "spots": "28 spots left",
+      "spots": "29 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6782,7 +5292,7 @@
       "start_time": "12:00",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "25 spots left",
+      "spots": "24 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -6886,7 +5396,7 @@
       "start_time": "12:15",
       "end_time": "13:45",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "48 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -6909,7 +5419,7 @@
       "start_time": "12:30",
       "end_time": "14:00",
       "source": "perfectmind",
-      "spots": "40 spots left",
+      "spots": "39 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7100,7 +5610,7 @@
       "start_time": "18:45",
       "end_time": "19:45",
       "source": "perfectmind",
-      "spots": "24 spots left",
+      "spots": "20 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7170,7 +5680,7 @@
       "start_time": "19:15",
       "end_time": "20:00",
       "source": "perfectmind",
-      "spots": "29 spots left",
+      "spots": "28 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -7237,7 +5747,7 @@
       "start_time": "20:00",
       "end_time": "21:30",
       "source": "perfectmind",
-      "spots": "40 spots left",
+      "spots": "39 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7340,7 +5850,7 @@
       "start_time": "21:05",
       "end_time": "22:05",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "49 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7397,7 +5907,7 @@
       "start_time": "05:30",
       "end_time": "08:10",
       "source": "perfectmind",
-      "spots": "27 spots left",
+      "spots": "26 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -7421,7 +5931,7 @@
       "start_time": "06:00",
       "end_time": "07:30",
       "source": "perfectmind",
-      "spots": "48 spots left",
+      "spots": "47 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7578,7 +6088,7 @@
       "start_time": "07:30",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "49 spots left",
+      "spots": "48 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7636,7 +6146,7 @@
       "start_time": "08:15",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "22 spots left",
+      "spots": "21 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -7660,7 +6170,7 @@
       "start_time": "08:30",
       "end_time": "10:00",
       "source": "perfectmind",
-      "spots": "74 spots left",
+      "spots": "72 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -7707,7 +6217,7 @@
       "start_time": "09:00",
       "end_time": "09:45",
       "source": "perfectmind",
-      "spots": "25 spots left",
+      "spots": "22 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -7719,7 +6229,7 @@
       "start_time": "09:00",
       "end_time": "10:00",
       "source": "perfectmind",
-      "spots": "15 spots left",
+      "spots": "14 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -7800,7 +6310,7 @@
       "start_time": "09:15",
       "end_time": "10:15",
       "source": "perfectmind",
-      "spots": "20 spots left",
+      "spots": "14 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7914,7 +6424,7 @@
       "start_time": "10:00",
       "end_time": "11:00",
       "source": "perfectmind",
-      "spots": "19 spots left",
+      "spots": "15 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -7995,7 +6505,7 @@
       "start_time": "10:05",
       "end_time": "10:50",
       "source": "perfectmind",
-      "spots": "9 spots left",
+      "spots": "4 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -8007,7 +6517,7 @@
       "start_time": "10:30",
       "end_time": "12:00",
       "source": "perfectmind",
-      "spots": "100 spots left",
+      "spots": "98 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8019,7 +6529,7 @@
       "start_time": "10:30",
       "end_time": "11:30",
       "source": "perfectmind",
-      "spots": "15 spots left",
+      "spots": "13 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8043,7 +6553,7 @@
       "start_time": "10:30",
       "end_time": "11:30",
       "source": "perfectmind",
-      "spots": "36 spots left",
+      "spots": "32 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8191,7 +6701,7 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "47 spots left",
+      "spots": "45 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8317,7 +6827,7 @@
       "start_time": "12:00",
       "end_time": "13:30",
       "source": "perfectmind",
-      "spots": "30 spots left",
+      "spots": "28 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -8387,7 +6897,7 @@
       "start_time": "12:30",
       "end_time": "14:00",
       "source": "perfectmind",
-      "spots": "40 spots left",
+      "spots": "39 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8476,7 +6986,7 @@
       "start_time": "13:35",
       "end_time": "15:00",
       "source": "perfectmind",
-      "spots": "75 spots left",
+      "spots": "73 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -8511,7 +7021,7 @@
       "start_time": "14:00",
       "end_time": "14:45",
       "source": "perfectmind",
-      "spots": "29 spots left",
+      "spots": "22 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -8803,7 +7313,7 @@
       "start_time": "20:00",
       "end_time": "21:30",
       "source": "perfectmind",
-      "spots": "40 spots left",
+      "spots": "39 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -8881,6 +7391,7 @@
       "start_time": "20:05",
       "end_time": "21:30",
       "source": "perfectmind",
+      "spots": "50 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -8916,6 +7427,7 @@
       "start_time": "20:30",
       "end_time": "22:00",
       "source": "perfectmind",
+      "spots": "30 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -8960,7 +7472,7 @@
       "start_time": "21:05",
       "end_time": "22:05",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "49 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -9016,6 +7528,7 @@
       "start_time": "05:30",
       "end_time": "08:30",
       "source": "perfectmind",
+      "spots": "30 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9027,7 +7540,7 @@
       "start_time": "06:00",
       "end_time": "07:30",
       "source": "perfectmind",
-      "spots": "38 spots left",
+      "spots": "36 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -9051,6 +7564,7 @@
       "start_time": "06:00",
       "end_time": "08:30",
       "source": "perfectmind",
+      "spots": "25 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9062,6 +7576,7 @@
       "start_time": "06:00",
       "end_time": "07:30",
       "source": "perfectmind",
+      "spots": "30 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9095,6 +7610,7 @@
       "start_time": "06:35",
       "end_time": "08:55",
       "source": "perfectmind",
+      "spots": "29 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9172,7 +7688,7 @@
       "start_time": "07:30",
       "end_time": "09:00",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "49 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -9207,6 +7723,7 @@
       "start_time": "08:00",
       "end_time": "08:45",
       "source": "perfectmind",
+      "spots": "22 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9218,6 +7735,7 @@
       "start_time": "08:00",
       "end_time": "09:00",
       "source": "perfectmind",
+      "spots": "16 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9262,6 +7780,7 @@
       "start_time": "08:30",
       "end_time": "10:00",
       "source": "perfectmind",
+      "spots": "74 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9273,6 +7792,7 @@
       "start_time": "08:30",
       "end_time": "10:30",
       "source": "perfectmind",
+      "spots": "24 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9295,7 +7815,7 @@
       "start_time": "08:55",
       "end_time": "09:55",
       "source": "perfectmind",
-      "spots": "23 spots left",
+      "spots": "21 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -9319,6 +7839,7 @@
       "start_time": "09:00",
       "end_time": "13:00",
       "source": "perfectmind",
+      "spots": "75 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9330,6 +7851,7 @@
       "start_time": "09:00",
       "end_time": "09:45",
       "source": "perfectmind",
+      "spots": "27 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9341,6 +7863,7 @@
       "start_time": "09:00",
       "end_time": "09:55",
       "source": "perfectmind",
+      "spots": "30 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9352,6 +7875,7 @@
       "start_time": "09:00",
       "end_time": "10:00",
       "source": "perfectmind",
+      "spots": "20 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9363,6 +7887,7 @@
       "start_time": "09:00",
       "end_time": "10:00",
       "source": "perfectmind",
+      "spots": "24 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9520,7 +8045,7 @@
       "start_time": "10:00",
       "end_time": "11:00",
       "source": "perfectmind",
-      "spots": "23 spots left",
+      "spots": "7 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -9532,6 +8057,7 @@
       "start_time": "10:00",
       "end_time": "11:55",
       "source": "perfectmind",
+      "spots": "75 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9543,6 +8069,7 @@
       "start_time": "10:00",
       "end_time": "11:55",
       "source": "perfectmind",
+      "spots": "50 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9554,6 +8081,7 @@
       "start_time": "10:00",
       "end_time": "10:55",
       "source": "perfectmind",
+      "spots": "25 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9609,6 +8137,7 @@
       "start_time": "10:05",
       "end_time": "10:50",
       "source": "perfectmind",
+      "spots": "17 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9620,7 +8149,7 @@
       "start_time": "10:30",
       "end_time": "12:00",
       "source": "perfectmind",
-      "spots": "100 spots left",
+      "spots": "98 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -9632,6 +8161,7 @@
       "start_time": "10:30",
       "end_time": "13:00",
       "source": "perfectmind",
+      "spots": "25 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9687,6 +8217,7 @@
       "start_time": "10:35",
       "end_time": "11:20",
       "source": "perfectmind",
+      "spots": "30 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9746,6 +8277,7 @@
       "start_time": "11:00",
       "end_time": "12:00",
       "source": "perfectmind",
+      "spots": "25 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9802,7 +8334,7 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "47 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -9904,7 +8436,7 @@
       "start_time": "11:45",
       "end_time": "13:15",
       "source": "perfectmind",
-      "spots": "35 spots left",
+      "spots": "32 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -9940,6 +8472,7 @@
       "start_time": "12:00",
       "end_time": "13:00",
       "source": "perfectmind",
+      "spots": "24 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9951,6 +8484,7 @@
       "start_time": "12:00",
       "end_time": "13:00",
       "source": "perfectmind",
+      "spots": "30 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -9962,6 +8496,7 @@
       "start_time": "12:00",
       "end_time": "13:30",
       "source": "perfectmind",
+      "spots": "30 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -10019,7 +8554,7 @@
       "start_time": "12:15",
       "end_time": "13:45",
       "source": "perfectmind",
-      "spots": "50 spots left",
+      "spots": "48 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10031,7 +8566,7 @@
       "start_time": "12:30",
       "end_time": "14:00",
       "source": "perfectmind",
-      "spots": "40 spots left",
+      "spots": "39 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10043,6 +8578,7 @@
       "start_time": "12:30",
       "end_time": "14:30",
       "source": "perfectmind",
+      "spots": "25 spots left",
       "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
@@ -10065,6 +8601,7 @@
       "start_time": "13:00",
       "end_time": "14:30",
       "source": "perfectmind",
+      "spots": "50 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10109,6 +8646,7 @@
       "start_time": "14:00",
       "end_time": "15:00",
       "source": "perfectmind",
+      "spots": "60 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10208,6 +8746,7 @@
       "start_time": "16:30",
       "end_time": "18:00",
       "source": "perfectmind",
+      "spots": "30 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10285,6 +8824,7 @@
       "start_time": "19:00",
       "end_time": "20:30",
       "source": "perfectmind",
+      "spots": "100 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10340,6 +8880,7 @@
       "start_time": "19:30",
       "end_time": "20:30",
       "source": "perfectmind",
+      "spots": "27 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10428,6 +8969,7 @@
       "start_time": "20:00",
       "end_time": "21:30",
       "source": "perfectmind",
+      "spots": "39 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10461,6 +9003,7 @@
       "start_time": "20:30",
       "end_time": "22:00",
       "source": "perfectmind",
+      "spots": "50 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10505,6 +9048,7 @@
       "start_time": "21:05",
       "end_time": "22:05",
       "source": "perfectmind",
+      "spots": "49 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10516,6 +9060,7 @@
       "start_time": "21:05",
       "end_time": "22:05",
       "source": "perfectmind",
+      "spots": "50 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10560,6 +9105,7 @@
       "start_time": "06:00",
       "end_time": "07:30",
       "source": "perfectmind",
+      "spots": "50 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10571,6 +9117,7 @@
       "start_time": "06:00",
       "end_time": "07:30",
       "source": "perfectmind",
+      "spots": "40 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10703,6 +9250,7 @@
       "start_time": "07:30",
       "end_time": "09:00",
       "source": "perfectmind",
+      "spots": "50 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10714,6 +9262,7 @@
       "start_time": "07:30",
       "end_time": "09:00",
       "source": "perfectmind",
+      "spots": "20 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10725,6 +9274,7 @@
       "start_time": "08:00",
       "end_time": "09:00",
       "source": "perfectmind",
+      "spots": "22 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10780,6 +9330,7 @@
       "start_time": "09:00",
       "end_time": "10:00",
       "source": "perfectmind",
+      "spots": "30 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10791,6 +9342,7 @@
       "start_time": "09:00",
       "end_time": "10:30",
       "source": "perfectmind",
+      "spots": "120 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10912,6 +9464,7 @@
       "start_time": "09:15",
       "end_time": "10:15",
       "source": "perfectmind",
+      "spots": "30 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10923,6 +9476,7 @@
       "start_time": "09:15",
       "end_time": "10:15",
       "source": "perfectmind",
+      "spots": "21 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -10934,6 +9488,7 @@
       "start_time": "09:15",
       "end_time": "10:15",
       "source": "perfectmind",
+      "spots": "29 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -11022,6 +9577,7 @@
       "start_time": "10:00",
       "end_time": "11:00",
       "source": "perfectmind",
+      "spots": "23 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -11121,6 +9677,7 @@
       "start_time": "10:30",
       "end_time": "12:00",
       "source": "perfectmind",
+      "spots": "150 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -11176,6 +9733,7 @@
       "start_time": "11:00",
       "end_time": "12:00",
       "source": "perfectmind",
+      "spots": "100 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -11187,6 +9745,7 @@
       "start_time": "11:00",
       "end_time": "12:30",
       "source": "perfectmind",
+      "spots": "100 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -11264,6 +9823,7 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
+      "spots": "50 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -11275,6 +9835,7 @@
       "start_time": "11:30",
       "end_time": "13:00",
       "source": "perfectmind",
+      "spots": "20 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -11363,6 +9924,7 @@
       "start_time": "12:00",
       "end_time": "14:00",
       "source": "perfectmind",
+      "spots": "50 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -11440,6 +10002,7 @@
       "start_time": "12:15",
       "end_time": "13:45",
       "source": "perfectmind",
+      "spots": "40 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -11451,6 +10014,7 @@
       "start_time": "12:15",
       "end_time": "13:45",
       "source": "perfectmind",
+      "spots": "50 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -11462,6 +10026,7 @@
       "start_time": "12:30",
       "end_time": "14:00",
       "source": "perfectmind",
+      "spots": "40 spots left",
       "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
@@ -16815,6 +15380,50 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/165194"
     },
     {
+      "city": "Burlington",
+      "center": "Tansley Woods Community Centre",
+      "facility": "Lap Pool",
+      "activity": "Lap Swim",
+      "date": "2027-01-13",
+      "start_time": "05:30",
+      "end_time": "08:10",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Oakville",
+      "center": "Glen Abbey Community Centre",
+      "facility": "Pool",
+      "activity": "Length Swim",
+      "date": "2027-01-13",
+      "start_time": "06:00",
+      "end_time": "07:30",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Oakville Trafalgar Community Centre",
+      "facility": "Pool",
+      "activity": "Length Swim",
+      "date": "2027-01-13",
+      "start_time": "06:00",
+      "end_time": "07:30",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Burlington",
+      "center": "Aldershot Pool",
+      "facility": "Lap Pool",
+      "activity": "Lap Swim",
+      "date": "2027-01-13",
+      "start_time": "06:00",
+      "end_time": "08:30",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
       "city": "Mississauga",
       "center": "Frank McKechnie Community Centre",
       "facility": "Frank McKechnie CC Main Pool",
@@ -16835,6 +15444,17 @@
       "end_time": "09:25",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/165739"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-13",
+      "start_time": "06:30",
+      "end_time": "08:45",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
     },
     {
       "city": "Mississauga",
@@ -16881,6 +15501,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/168226"
     },
     {
+      "city": "Burlington",
+      "center": "Angela Coughlan Pool",
+      "facility": "Lap Pool",
+      "activity": "Lap Swim",
+      "date": "2027-01-13",
+      "start_time": "07:05",
+      "end_time": "08:30",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
       "city": "Mississauga",
       "center": "Erin Meadows Community Centre",
       "facility": "Erin Meadows CC Main Pool",
@@ -16925,6 +15556,39 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/163984"
     },
     {
+      "city": "Oakville",
+      "center": "Iroquois Ridge Community Centre",
+      "facility": "Pool",
+      "activity": "Length Swim",
+      "date": "2027-01-13",
+      "start_time": "07:30",
+      "end_time": "09:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Iroquois Ridge Community Centre",
+      "facility": "Pool",
+      "activity": "Water Walking (2 lanes only)",
+      "date": "2027-01-13",
+      "start_time": "07:30",
+      "end_time": "09:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Sixteen Mile Sports Complex",
+      "facility": "Pool",
+      "activity": "Length Swim",
+      "date": "2027-01-13",
+      "start_time": "07:35",
+      "end_time": "09:05",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
       "city": "Mississauga",
       "center": "Clarkson Community Centre",
       "facility": "Clarkson CC Warm Water Pool",
@@ -16947,6 +15611,39 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/168132"
     },
     {
+      "city": "Burlington",
+      "center": "Tansley Woods Community Centre",
+      "facility": "Lap Pool",
+      "activity": "Shallow Aquafit 19+",
+      "date": "2027-01-13",
+      "start_time": "08:15",
+      "end_time": "09:00",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Burlington",
+      "center": "Angela Coughlan Pool",
+      "facility": "Lap Pool",
+      "activity": "Combo Swim",
+      "date": "2027-01-13",
+      "start_time": "08:30",
+      "end_time": "09:30",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Burlington",
+      "center": "Centennial Pool",
+      "facility": "Lap Pool",
+      "activity": "Combo Swim",
+      "date": "2027-01-13",
+      "start_time": "08:30",
+      "end_time": "10:00",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
       "city": "Mississauga",
       "center": "Malton Community Centre",
       "facility": "Malton CC Therapeutic Pool",
@@ -16956,6 +15653,50 @@
       "end_time": "09:30",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-gentle-aquafitness-warm-water/158939"
+    },
+    {
+      "city": "Oakville",
+      "center": "Queen Elizabeth Park Community and Cultural Centre",
+      "facility": "Pool",
+      "activity": "Combo Swim",
+      "date": "2027-01-13",
+      "start_time": "09:00",
+      "end_time": "10:30",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Oakville Trafalgar Community Centre",
+      "facility": "Leisure Pool",
+      "activity": "Healing Waters",
+      "date": "2027-01-13",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Burlington",
+      "center": "Aldershot Pool",
+      "facility": "Lap Pool",
+      "activity": "Shallow Aquafit 19+",
+      "date": "2027-01-13",
+      "start_time": "09:00",
+      "end_time": "09:45",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Burlington",
+      "center": "Aldershot Pool",
+      "facility": "Lap Pool",
+      "activity": "Water Running",
+      "date": "2027-01-13",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
       "city": "Mississauga",
@@ -16989,6 +15730,61 @@
       "end_time": "09:55",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/168133"
+    },
+    {
+      "city": "Burlington",
+      "center": "Tansley Woods Community Centre",
+      "facility": "Lap Pool",
+      "activity": "Deep Aquafit 19+",
+      "date": "2027-01-13",
+      "start_time": "09:10",
+      "end_time": "09:55",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Burlington",
+      "center": "Tansley Woods Community Centre",
+      "facility": "Lap Pool",
+      "activity": "Shallow Aquafit 19+",
+      "date": "2027-01-13",
+      "start_time": "09:10",
+      "end_time": "09:55",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Oakville",
+      "center": "Sixteen Mile Sports Complex",
+      "facility": "Leisure Pool",
+      "activity": "Healing Waters",
+      "date": "2027-01-13",
+      "start_time": "09:15",
+      "end_time": "10:15",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Sixteen Mile Sports Complex",
+      "facility": "Pool",
+      "activity": "Waterfit",
+      "date": "2027-01-13",
+      "start_time": "09:15",
+      "end_time": "10:15",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Glen Abbey Community Centre",
+      "facility": "Pool",
+      "activity": "Waterfit",
+      "date": "2027-01-13",
+      "start_time": "09:30",
+      "end_time": "10:30",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
       "city": "Mississauga",
@@ -17046,6 +15842,83 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/165258"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-13",
+      "start_time": "09:45",
+      "end_time": "12:45",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
+      "city": "Oakville",
+      "center": "Iroquois Ridge Community Centre",
+      "facility": "Pool",
+      "activity": "Combo Swim (slide closed)",
+      "date": "2027-01-13",
+      "start_time": "10:00",
+      "end_time": "11:30",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Oakville Trafalgar Community Centre",
+      "facility": "Leisure Pool",
+      "activity": "Leisure Swim - Leisure Pool Only",
+      "date": "2027-01-13",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Oakville Trafalgar Community Centre",
+      "facility": "Pool",
+      "activity": "Waterfit",
+      "date": "2027-01-13",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Burlington",
+      "center": "Tansley Woods Community Centre",
+      "facility": "Lap Pool",
+      "activity": "Combo Swim",
+      "date": "2027-01-13",
+      "start_time": "10:00",
+      "end_time": "11:55",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Burlington",
+      "center": "Aldershot Pool",
+      "facility": "Lap Pool",
+      "activity": "Combo Swim",
+      "date": "2027-01-13",
+      "start_time": "10:00",
+      "end_time": "11:55",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Burlington",
+      "center": "Centennial Pool",
+      "facility": "Lap Pool",
+      "activity": "Water Running",
+      "date": "2027-01-13",
+      "start_time": "10:00",
+      "end_time": "10:55",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
       "city": "Mississauga",
       "center": "Carmen Corbasson Community Centre",
       "facility": "Carmen Corbasson CC Therapeutic Pool",
@@ -17077,6 +15950,61 @@
       "end_time": "11:00",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-hip-knee/168120"
+    },
+    {
+      "city": "Burlington",
+      "center": "Centennial Pool",
+      "facility": "Lap Pool",
+      "activity": "Shallow Aquafit 19+",
+      "date": "2027-01-13",
+      "start_time": "10:05",
+      "end_time": "10:50",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Oakville",
+      "center": "Sixteen Mile Sports Complex",
+      "facility": "Pool",
+      "activity": "Combo Swim - Lap Pool Only",
+      "date": "2027-01-13",
+      "start_time": "10:30",
+      "end_time": "12:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Sixteen Mile Sports Complex",
+      "facility": "Leisure Pool",
+      "activity": "Gentle Waterfit",
+      "date": "2027-01-13",
+      "start_time": "10:30",
+      "end_time": "11:30",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Glen Abbey Community Centre",
+      "facility": "Pool",
+      "activity": "Leisure Swim",
+      "date": "2027-01-13",
+      "start_time": "10:30",
+      "end_time": "12:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Queen Elizabeth Park Community and Cultural Centre",
+      "facility": "Pool",
+      "activity": "Waterfit Drop-in",
+      "date": "2027-01-13",
+      "start_time": "10:30",
+      "end_time": "11:30",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
       "city": "Mississauga",
@@ -17145,6 +16073,39 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-deep-end-aquafitness/165736"
     },
     {
+      "city": "Oakville",
+      "center": "Oakville Trafalgar Community Centre",
+      "facility": "Pool",
+      "activity": "Deep Water Walking",
+      "date": "2027-01-13",
+      "start_time": "11:00",
+      "end_time": "12:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Oakville Trafalgar Community Centre",
+      "facility": "Pool",
+      "activity": "Waterfit - Shallow Water Only",
+      "date": "2027-01-13",
+      "start_time": "11:00",
+      "end_time": "12:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Burlington",
+      "center": "Centennial Pool",
+      "facility": "Lap Pool",
+      "activity": "Lap Swim 55+",
+      "date": "2027-01-13",
+      "start_time": "11:00",
+      "end_time": "12:00",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
       "city": "Mississauga",
       "center": "Clarkson Community Centre",
       "facility": "Clarkson CC Warm Water Pool",
@@ -17165,6 +16126,39 @@
       "end_time": "13:00",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/168134"
+    },
+    {
+      "city": "Oakville",
+      "center": "Queen Elizabeth Park Community and Cultural Centre",
+      "facility": "Pool",
+      "activity": "Healing Waters",
+      "date": "2027-01-13",
+      "start_time": "11:30",
+      "end_time": "12:30",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Iroquois Ridge Community Centre",
+      "facility": "Pool",
+      "activity": "Length Swim",
+      "date": "2027-01-13",
+      "start_time": "11:30",
+      "end_time": "13:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Iroquois Ridge Community Centre",
+      "facility": "Pool",
+      "activity": "Water Walking (2 lanes only)",
+      "date": "2027-01-13",
+      "start_time": "11:30",
+      "end_time": "13:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
       "city": "Mississauga",
@@ -17255,6 +16249,50 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/165209"
     },
     {
+      "city": "Oakville",
+      "center": "Glen Abbey Community Centre",
+      "facility": "Pool",
+      "activity": "Length Swim",
+      "date": "2027-01-13",
+      "start_time": "12:00",
+      "end_time": "14:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Burlington",
+      "center": "Centennial Pool",
+      "facility": "Lap Pool",
+      "activity": "Lap Swim",
+      "date": "2027-01-13",
+      "start_time": "12:00",
+      "end_time": "13:00",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Burlington",
+      "center": "Aldershot Pool",
+      "facility": "Lap Pool",
+      "activity": "Lap Swim",
+      "date": "2027-01-13",
+      "start_time": "12:00",
+      "end_time": "13:30",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Burlington",
+      "center": "Tansley Woods Community Centre",
+      "facility": "Lap Pool",
+      "activity": "Lap Swim",
+      "date": "2027-01-13",
+      "start_time": "12:00",
+      "end_time": "13:30",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
       "city": "Mississauga",
       "center": "Clarkson Community Centre",
       "facility": "Clarkson CC Warm Water Pool",
@@ -17275,6 +16313,50 @@
       "end_time": "13:00",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aqua-yoga-toning/165732"
+    },
+    {
+      "city": "Oakville",
+      "center": "Sixteen Mile Sports Complex",
+      "facility": "Pool",
+      "activity": "Length Swim",
+      "date": "2027-01-13",
+      "start_time": "12:15",
+      "end_time": "13:45",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Oakville Trafalgar Community Centre",
+      "facility": "Pool",
+      "activity": "Length Swim",
+      "date": "2027-01-13",
+      "start_time": "12:15",
+      "end_time": "13:45",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Sixteen Mile Sports Complex",
+      "facility": "Leisure Pool",
+      "activity": "Leisure Swim - Leisure Pool Only",
+      "date": "2027-01-13",
+      "start_time": "12:30",
+      "end_time": "14:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Queen Elizabeth Park Community and Cultural Centre",
+      "facility": "Pool",
+      "activity": "Length Swim",
+      "date": "2027-01-13",
+      "start_time": "12:30",
+      "end_time": "14:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
       "city": "Mississauga",
@@ -17363,6 +16445,50 @@
       "end_time": "14:30",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/158108"
+    },
+    {
+      "city": "Burlington",
+      "center": "Tansley Woods Community Centre",
+      "facility": "Lap Pool",
+      "activity": "Combo Swim",
+      "date": "2027-01-13",
+      "start_time": "13:35",
+      "end_time": "15:00",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Burlington",
+      "center": "Aldershot Pool",
+      "facility": "Lap Pool",
+      "activity": "Water Running",
+      "date": "2027-01-13",
+      "start_time": "13:35",
+      "end_time": "14:45",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-13",
+      "start_time": "13:45",
+      "end_time": "16:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
+      "city": "Burlington",
+      "center": "Aldershot Pool",
+      "facility": "Lap Pool",
+      "activity": "Shallow Aquafit 19+",
+      "date": "2027-01-13",
+      "start_time": "14:00",
+      "end_time": "14:45",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
     },
     {
       "city": "Mississauga",
@@ -17530,6 +16656,39 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/fun-swim/163941"
     },
     {
+      "city": "Oakville",
+      "center": "White Oaks Pool",
+      "facility": "Pool",
+      "activity": "Leisure Swim",
+      "date": "2027-01-13",
+      "start_time": "19:00",
+      "end_time": "20:30",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Iroquois Ridge Community Centre",
+      "facility": "Leisure Pool",
+      "activity": "Leisure Swim (leisure pool only)",
+      "date": "2027-01-13",
+      "start_time": "19:00",
+      "end_time": "20:30",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "White Oaks Pool",
+      "facility": "Pool",
+      "activity": "Length Swim (1-Lane Only)",
+      "date": "2027-01-13",
+      "start_time": "19:00",
+      "end_time": "20:30",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
       "city": "Mississauga",
       "center": "Burnhamthorpe Community Centre",
       "facility": "Burnhamthorpe CC Main Pool (Leisure/Lap)",
@@ -17574,6 +16733,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aqua-cycle/165312"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Leisure Pool",
+      "activity": "Family Swim",
+      "date": "2027-01-13",
+      "start_time": "19:00",
+      "end_time": "20:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
       "city": "Mississauga",
       "center": "Mississauga Valley Community Centre",
       "facility": "Miss Valley CC Therapeutic Pool",
@@ -17585,6 +16755,17 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/therapeutic-time/165752"
     },
     {
+      "city": "YMCA",
+      "center": "YMCA Oakville",
+      "facility": "Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-13",
+      "start_time": "19:30",
+      "end_time": "21:00",
+      "source": "ninja_tables",
+      "booking_url": "https://ymcaofoakville.org/schedules/online/?table_filter=Aquatics"
+    },
+    {
       "city": "Mississauga",
       "center": "Clarkson Community Centre",
       "facility": "Clarkson CC Warm Water Pool",
@@ -17594,6 +16775,39 @@
       "end_time": "20:30",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/168113"
+    },
+    {
+      "city": "Oakville",
+      "center": "Glen Abbey Community Centre",
+      "facility": "Pool",
+      "activity": "Youth Length Swim",
+      "date": "2027-01-13",
+      "start_time": "19:45",
+      "end_time": "20:30",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Sixteen Mile Sports Complex",
+      "facility": "Leisure Pool",
+      "activity": "Leisure Swim - Leisure Pool Only",
+      "date": "2027-01-13",
+      "start_time": "20:00",
+      "end_time": "21:30",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Sixteen Mile Sports Complex",
+      "facility": "Pool",
+      "activity": "Length Swim",
+      "date": "2027-01-13",
+      "start_time": "20:00",
+      "end_time": "21:30",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
       "city": "Mississauga",
@@ -17673,6 +16887,62 @@
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-deep-end-aquafitness/165322"
     },
     {
+      "city": "Burlington",
+      "center": "Aldershot Pool",
+      "facility": "Lap Pool",
+      "activity": "Combo Swim",
+      "date": "2027-01-13",
+      "start_time": "20:05",
+      "end_time": "21:30",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Oakville",
+      "center": "Oakville Trafalgar Community Centre",
+      "facility": "Pool",
+      "activity": "Length Swim",
+      "date": "2027-01-13",
+      "start_time": "20:30",
+      "end_time": "22:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Oakville",
+      "center": "Glen Abbey Community Centre",
+      "facility": "Pool",
+      "activity": "Length Swim",
+      "date": "2027-01-13",
+      "start_time": "20:30",
+      "end_time": "22:00",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
+    },
+    {
+      "city": "Burlington",
+      "center": "Angela Coughlan Pool",
+      "facility": "Lap Pool",
+      "activity": "Lap Swim",
+      "date": "2027-01-13",
+      "start_time": "20:30",
+      "end_time": "22:00",
+      "source": "perfectmind",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
+      "city": "Burlington",
+      "center": "Tansley Woods Community Centre",
+      "facility": "Lap Pool",
+      "activity": "Leadership Practice Drop In",
+      "date": "2027-01-13",
+      "start_time": "20:30",
+      "end_time": "21:30",
+      "source": "perfectmind",
+      "spots": "12 spots left",
+      "booking_url": "https://cityofburlington.perfectmind.com/22818/Clients/BookMe4?widgetId=9fa0aeb1-bf02-4386-8a83-3a6749a37571"
+    },
+    {
       "city": "Mississauga",
       "center": "Clarkson Community Centre",
       "facility": "Clarkson CC Main Pool",
@@ -17704,6 +16974,17 @@
       "end_time": "22:00",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/165749"
+    },
+    {
+      "city": "Oakville",
+      "center": "Iroquois Ridge Community Centre",
+      "facility": "Pool",
+      "activity": "Length Swim",
+      "date": "2027-01-13",
+      "start_time": "21:05",
+      "end_time": "22:05",
+      "source": "perfectmind",
+      "booking_url": "https://townofoakville.perfectmind.com/24974/Clients/BookMe4?widgetId=9defe1d4-77c5-443d-9302-4960d6d2ee7b"
     },
     {
       "city": "Mississauga",
@@ -17770,6 +17051,897 @@
       "end_time": "22:00",
       "source": "active_communities",
       "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/165194"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Frank McKechnie Community Centre",
+      "facility": "Frank McKechnie CC Main Pool",
+      "activity": "Lane & Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "06:30",
+      "end_time": "12:55",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/171904"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Mississauga Valley Community Centre",
+      "facility": "Miss Valley CC Therapeutic Pool",
+      "activity": "Adult Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "06:30",
+      "end_time": "08:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/165740"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Clarkson Community Centre",
+      "facility": "Clarkson CC Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-14",
+      "start_time": "07:00",
+      "end_time": "08:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/168226"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Carmen Corbasson Community Centre",
+      "facility": "Carmen Corbasson CC Main & Therap. Pool",
+      "activity": "Lane & Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "07:05",
+      "end_time": "08:55",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/164263"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Erin Meadows Community Centre",
+      "facility": "Erin Meadows CC Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-14",
+      "start_time": "07:05",
+      "end_time": "08:55",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/169250"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Meadowvale Community Centre",
+      "facility": "Meadowvale CC Therapeutic Pool",
+      "activity": "Adult Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "07:05",
+      "end_time": "09:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/163987"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Meadowvale Community Centre",
+      "facility": "Meadowvale CC Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-14",
+      "start_time": "07:05",
+      "end_time": "09:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/163984"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Burnhamthorpe Community Centre",
+      "facility": "Burnhamthorpe CC Therapeutic Pool",
+      "activity": "Adult Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "07:35",
+      "end_time": "09:25",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/172658"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Burnhamthorpe Community Centre",
+      "facility": "Burnhamthorpe CC Main Pool (Leisure/Lap)",
+      "activity": "Lane Swim",
+      "date": "2027-01-14",
+      "start_time": "07:35",
+      "end_time": "09:25",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/172666"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Churchill Meadows Community Centre",
+      "facility": "Churchill Mdws CC Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-14",
+      "start_time": "07:35",
+      "end_time": "09:25",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/167415"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Clarkson Community Centre",
+      "facility": "Clarkson CC Warm Water Pool",
+      "activity": "Adult Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/168110"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Clarkson Community Centre",
+      "facility": "Clarkson CC Main Pool",
+      "activity": "Lane & Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "08:00",
+      "end_time": "08:55",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/168132"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Mississauga Valley Community Centre",
+      "facility": "Miss Valley CC Therapeutic Pool",
+      "activity": "Drop In Hip & Knee",
+      "date": "2027-01-14",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-hip-knee/165700"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Meadowvale Community Centre",
+      "facility": "Meadowvale CC Therapeutic Pool",
+      "activity": "Drop In Hip & Knee",
+      "date": "2027-01-14",
+      "start_time": "08:30",
+      "end_time": "09:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-hip-knee/165206"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Carmen Corbasson Community Centre",
+      "facility": "Carmen Corbasson CC Therapeutic Pool",
+      "activity": "Parent & Tot Swim",
+      "date": "2027-01-14",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/parent-tot-swim/164321"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Clarkson Community Centre",
+      "facility": "Clarkson CC Warm Water Pool",
+      "activity": "Drop In Hip & Knee",
+      "date": "2027-01-14",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-hip-knee/168121"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Clarkson Community Centre",
+      "facility": "Clarkson CC Main Pool",
+      "activity": "Lane & Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "09:00",
+      "end_time": "09:55",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/168133"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Malton Community Centre",
+      "facility": "Malton CC Therapeutic Pool",
+      "activity": "Drop In Gentle Aquafitness Warm Water",
+      "date": "2027-01-14",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-gentle-aquafitness-warm-water/158943"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Burnhamthorpe Community Centre",
+      "facility": "Burnhamthorpe CC Main Pool (Leisure/Lap)",
+      "activity": "Drop In Aquafitness Boot Camp",
+      "date": "2027-01-14",
+      "start_time": "09:30",
+      "end_time": "10:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness-boot-camp/172661"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Churchill Meadows Community Centre",
+      "facility": "Churchill Mdws CC Main Pool",
+      "activity": "Drop In Aquafitness",
+      "date": "2027-01-14",
+      "start_time": "09:30",
+      "end_time": "10:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/172072"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Churchill Meadows Community Centre",
+      "facility": "Churchill Mdws CC Therapeutic Pool",
+      "activity": "Drop In Hip & Knee",
+      "date": "2027-01-14",
+      "start_time": "09:30",
+      "end_time": "10:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-hip-knee/172085"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Erin Meadows Community Centre",
+      "facility": "Erin Meadows CC Main Pool",
+      "activity": "Drop In Gentle Aquafitness",
+      "date": "2027-01-14",
+      "start_time": "09:30",
+      "end_time": "10:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-gentle-aquafitness/168249"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Erin Meadows Community Centre",
+      "facility": "Erin Meadows CC Play Pool",
+      "activity": "Parent & Tot Swim",
+      "date": "2027-01-14",
+      "start_time": "09:30",
+      "end_time": "10:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/parent-tot-swim/169257"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Meadowvale Community Centre",
+      "facility": "Meadowvale CC Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-14",
+      "start_time": "09:30",
+      "end_time": "10:25",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/165259"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Carmen Corbasson Community Centre",
+      "facility": "Carmen Corbasson CC Therapeutic Pool",
+      "activity": "Therapeutic Time",
+      "date": "2027-01-14",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/therapeutic-time/164316"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Clarkson Community Centre",
+      "facility": "Clarkson CC Main Pool",
+      "activity": "Drop In Aquafitness",
+      "date": "2027-01-14",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/168118"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Clarkson Community Centre",
+      "facility": "Clarkson CC Warm Water Pool",
+      "activity": "Parent & Tot Swim",
+      "date": "2027-01-14",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/parent-tot-swim/168230"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Malton Community Centre",
+      "facility": "Malton CC Therapeutic Pool",
+      "activity": "Drop In Ai Chi",
+      "date": "2027-01-14",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-ai-chi/158945"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Burnhamthorpe Community Centre",
+      "facility": "Burnhamthorpe CC Main Pool (Leisure/Lap)",
+      "activity": "Drop In Guts & Butts H2O",
+      "date": "2027-01-14",
+      "start_time": "10:30",
+      "end_time": "11:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-guts-butts-h2o/172662"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Churchill Meadows Community Centre",
+      "facility": "Churchill Mdws CC Main Pool",
+      "activity": "Drop In Gentle Aquafitness",
+      "date": "2027-01-14",
+      "start_time": "10:30",
+      "end_time": "11:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-gentle-aquafitness/174261"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Churchill Meadows Community Centre",
+      "facility": "Churchill Mdws CC Therapeutic Pool",
+      "activity": "Drop In Oh My Aching Body",
+      "date": "2027-01-14",
+      "start_time": "10:30",
+      "end_time": "11:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-oh-my-aching-body/172057"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Erin Meadows Community Centre",
+      "facility": "Erin Meadows CC Main Pool",
+      "activity": "Drop In Aquafitness",
+      "date": "2027-01-14",
+      "start_time": "10:30",
+      "end_time": "11:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/168247"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Malton Community Centre",
+      "facility": "Malton CC Main Pool",
+      "activity": "Lane & Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "10:30",
+      "end_time": "13:25",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/163901"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Meadowvale Community Centre",
+      "facility": "Meadowvale CC Main Pool",
+      "activity": "Drop In Aqua Cycle",
+      "date": "2027-01-14",
+      "start_time": "10:30",
+      "end_time": "11:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aqua-cycle/165315"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Burnhamthorpe Community Centre",
+      "facility": "Burnhamthorpe CC Therapeutic Pool",
+      "activity": "Parent & Tot Swim",
+      "date": "2027-01-14",
+      "start_time": "10:35",
+      "end_time": "11:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/parent-tot-swim/172668"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Clarkson Community Centre",
+      "facility": "Clarkson CC Warm Water Pool",
+      "activity": "Drop In Gentle Aquafitness Warm Water",
+      "date": "2027-01-14",
+      "start_time": "11:00",
+      "end_time": "12:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-gentle-aquafitness-warm-water/168119"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Malton Community Centre",
+      "facility": "Malton CC Therapeutic Pool",
+      "activity": "Adult Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "11:00",
+      "end_time": "13:25",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/163921"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Clarkson Community Centre",
+      "facility": "Clarkson CC Main Pool",
+      "activity": "Lane & Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "11:05",
+      "end_time": "13:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/168134"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Carmen Corbasson Community Centre",
+      "facility": "Carmen Corbasson CC Main & Therap. Pool",
+      "activity": "Lane & Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "11:30",
+      "end_time": "13:55",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/164293"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Huron Park Recreation Centre",
+      "facility": "Huron Park RC Main & Therapeutic Pool",
+      "activity": "Lane & Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "11:30",
+      "end_time": "13:25",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/174056"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Burnhamthorpe Community Centre",
+      "facility": "Burnhamthorpe CC Therapeutic Pool",
+      "activity": "Adult Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "11:35",
+      "end_time": "13:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/172659"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Burnhamthorpe Community Centre",
+      "facility": "Burnhamthorpe CC Main Pool (Leisure/Lap)",
+      "activity": "Lane Swim",
+      "date": "2027-01-14",
+      "start_time": "11:35",
+      "end_time": "14:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/172667"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Churchill Meadows Community Centre",
+      "facility": "Churchill Mdws CC Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-14",
+      "start_time": "11:35",
+      "end_time": "15:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/167416"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Erin Meadows Community Centre",
+      "facility": "Erin Meadows CC Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-14",
+      "start_time": "11:35",
+      "end_time": "15:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/169251"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Meadowvale Community Centre",
+      "facility": "Meadowvale CC Therapeutic Pool",
+      "activity": "Adult Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "11:35",
+      "end_time": "13:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/165201"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Meadowvale Community Centre",
+      "facility": "Meadowvale CC Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-14",
+      "start_time": "11:40",
+      "end_time": "12:25",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/165260"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Clarkson Community Centre",
+      "facility": "Clarkson CC Warm Water Pool",
+      "activity": "Adult Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "12:00",
+      "end_time": "13:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/168111"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Mississauga Valley Community Centre",
+      "facility": "Miss Valley CC Therapeutic Pool",
+      "activity": "Adult Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "12:00",
+      "end_time": "14:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/165744"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Meadowvale Community Centre",
+      "facility": "Meadowvale CC Main Pool",
+      "activity": "Drop In Aquafitness",
+      "date": "2027-01-14",
+      "start_time": "12:30",
+      "end_time": "13:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/165253"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Burnhamthorpe Community Centre",
+      "facility": "Burnhamthorpe CC Therapeutic Pool",
+      "activity": "Drop In Warm Water Strength Training",
+      "date": "2027-01-14",
+      "start_time": "13:00",
+      "end_time": "14:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-warm-water-strength-training/172664"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Churchill Meadows Community Centre",
+      "facility": "Churchill Mdws CC Therapeutic Pool",
+      "activity": "Drop In Aqua Yoga & Toning",
+      "date": "2027-01-14",
+      "start_time": "13:00",
+      "end_time": "14:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aqua-yoga-toning/172064"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Huron Park Recreation Centre",
+      "facility": "Huron Park RC Main Pool",
+      "activity": "Drop In Aquafitness",
+      "date": "2027-01-14",
+      "start_time": "13:30",
+      "end_time": "14:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/158108"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Meadowvale Community Centre",
+      "facility": "Meadowvale CC Main Pool",
+      "activity": "Drop In Deep End Aquafitness",
+      "date": "2027-01-14",
+      "start_time": "13:30",
+      "end_time": "14:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-deep-end-aquafitness/165324"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Burnhamthorpe Community Centre",
+      "facility": "Burnhamthorpe CC Therapeutic Pool",
+      "activity": "Drop In Oh My Aching Body-Advanced",
+      "date": "2027-01-14",
+      "start_time": "14:00",
+      "end_time": "15:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-oh-my-aching-body-advanced/172663"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Carmen Corbasson Community Centre",
+      "facility": "Carmen Corbasson CC Therapeutic Pool",
+      "activity": "Drop In Shoulder, Back & Core H20",
+      "date": "2027-01-14",
+      "start_time": "14:00",
+      "end_time": "15:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-shoulder-back-core-h20/166318"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Meadowvale Community Centre",
+      "facility": "Meadowvale CC Therapeutic Pool",
+      "activity": "Therapeutic Time",
+      "date": "2027-01-14",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/therapeutic-time/165347"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Mississauga Valley Community Centre",
+      "facility": "Miss Valley CC Therapeutic Pool",
+      "activity": "Therapeutic Time",
+      "date": "2027-01-14",
+      "start_time": "14:00",
+      "end_time": "15:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/therapeutic-time/165706"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Huron Park Recreation Centre",
+      "facility": "Huron Park RC Main Pool",
+      "activity": "Drop In Deep End Aquafitness",
+      "date": "2027-01-14",
+      "start_time": "14:30",
+      "end_time": "15:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-deep-end-aquafitness/158110"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Burnhamthorpe Community Centre",
+      "facility": "Burnhamthorpe CC Therapeutic Pool",
+      "activity": "Therapeutic Time",
+      "date": "2027-01-14",
+      "start_time": "15:00",
+      "end_time": "15:55",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/therapeutic-time/172669"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Mississauga Valley Community Centre",
+      "facility": "Miss Valley CC Terry Fox Main Pool",
+      "activity": "Drop In Youth Sauga At Play Swim",
+      "date": "2027-01-14",
+      "start_time": "15:30",
+      "end_time": "16:15",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-youth-sauga-at-play-swim/165667"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Huron Park Recreation Centre",
+      "facility": "Huron Park RC Therapeutic Pool",
+      "activity": "Parent & Tot Swim",
+      "date": "2027-01-14",
+      "start_time": "16:00",
+      "end_time": "17:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/parent-tot-swim/158128"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Churchill Meadows Community Centre",
+      "facility": "Churchill Mdws CC Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-14",
+      "start_time": "17:00",
+      "end_time": "17:55",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/167417"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Huron Park Recreation Centre",
+      "facility": "Huron Park RC Therapeutic Pool",
+      "activity": "Therapeutic Time",
+      "date": "2027-01-14",
+      "start_time": "17:00",
+      "end_time": "18:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/therapeutic-time/158141"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Meadowvale Community Centre",
+      "facility": "Meadowvale CC Therapeutic Pool",
+      "activity": "Drop In Gentle Aquafitness Warm Water",
+      "date": "2027-01-14",
+      "start_time": "18:00",
+      "end_time": "19:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-gentle-aquafitness-warm-water/165356"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Meadowvale Community Centre",
+      "facility": "Meadowvale CC Therapeutic Pool",
+      "activity": "Gentle Aquafitness Warm Water",
+      "date": "2027-01-14",
+      "start_time": "18:00",
+      "end_time": "19:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/gentle-aquafitness-warm-water/166240"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Mississauga Valley Community Centre",
+      "facility": "Miss Valley CC Therapeutic Pool",
+      "activity": "Drop In Hip & Knee",
+      "date": "2027-01-14",
+      "start_time": "18:30",
+      "end_time": "19:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-hip-knee/165701"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Carmen Corbasson Community Centre",
+      "facility": "Carmen Corbasson CC Main Pool",
+      "activity": "Drop In Deep End Aquafitness",
+      "date": "2027-01-14",
+      "start_time": "19:00",
+      "end_time": "20:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-deep-end-aquafitness/166308"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Meadowvale Community Centre",
+      "facility": "Meadowvale CC Therapeutic Pool",
+      "activity": "Therapeutic Time",
+      "date": "2027-01-14",
+      "start_time": "19:00",
+      "end_time": "20:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/therapeutic-time/165349"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Frank McKechnie Community Centre",
+      "facility": "Frank McKechnie CC Main Pool",
+      "activity": "Drop In Aquafitness",
+      "date": "2027-01-14",
+      "start_time": "19:30",
+      "end_time": "20:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/171907"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Mississauga Valley Community Centre",
+      "facility": "Miss Valley CC Therapeutic Pool",
+      "activity": "Drop In Gentle Aquafitness Warm Water",
+      "date": "2027-01-14",
+      "start_time": "19:30",
+      "end_time": "20:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-gentle-aquafitness-warm-water/165733"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Clarkson Community Centre",
+      "facility": "Clarkson CC Main + Warm Water Pool",
+      "activity": "Fun Swim",
+      "date": "2027-01-14",
+      "start_time": "19:35",
+      "end_time": "21:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/fun-swim/168130"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Erin Meadows Community Centre",
+      "facility": "Erin Meadows CC Main + Play Pool",
+      "activity": "Fun Swim",
+      "date": "2027-01-14",
+      "start_time": "19:35",
+      "end_time": "21:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/fun-swim/169238"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Malton Community Centre",
+      "facility": "Malton CC Therapeutic Pool",
+      "activity": "Adult Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "19:35",
+      "end_time": "20:55",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/163927"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Malton Community Centre",
+      "facility": "Malton CC Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-14",
+      "start_time": "19:35",
+      "end_time": "20:55",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/163909"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Carmen Corbasson Community Centre",
+      "facility": "Carmen Corbasson CC Main Pool",
+      "activity": "Drop In Aquafitness",
+      "date": "2027-01-14",
+      "start_time": "20:00",
+      "end_time": "21:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/drop-in-aquafitness/166307"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Burnhamthorpe Community Centre",
+      "facility": "Burnhamthorpe CC Therapeutic Pool",
+      "activity": "Adult Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "20:30",
+      "end_time": "21:30",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/172660"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Frank McKechnie Community Centre",
+      "facility": "Frank McKechnie CC Main Pool",
+      "activity": "Lane & Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "20:35",
+      "end_time": "22:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/171909"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Mississauga Valley Community Centre",
+      "facility": "Miss Valley CC Therapeutic Pool",
+      "activity": "Adult Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "20:35",
+      "end_time": "22:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/adult-leisure-swim/165749"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Clarkson Community Centre",
+      "facility": "Clarkson CC Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-14",
+      "start_time": "21:00",
+      "end_time": "22:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/168224"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Carmen Corbasson Community Centre",
+      "facility": "Carmen Corbasson CC Main & Therap. Pool",
+      "activity": "Lane & Leisure Swim",
+      "date": "2027-01-14",
+      "start_time": "21:05",
+      "end_time": "22:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-leisure-swim/164295"
+    },
+    {
+      "city": "Mississauga",
+      "center": "Erin Meadows Community Centre",
+      "facility": "Erin Meadows CC Main Pool",
+      "activity": "Lane Swim",
+      "date": "2027-01-14",
+      "start_time": "21:05",
+      "end_time": "22:00",
+      "source": "active_communities",
+      "booking_url": "https://ca.apm.activecommunities.com/activemississauga/Activity_Search/lane-swim/169252"
     }
   ]
 }
